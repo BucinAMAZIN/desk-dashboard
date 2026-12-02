@@ -1,5 +1,5 @@
 {
- "generated": 1796170336.6668646,
+ "generated": 1796170909.8173604,
  "today": {
   "title": "Dec 1 picks (Hard Rock)",
   "tickets": [
@@ -54,7 +54,7 @@
        "odds": "-1100",
        "game": "Cavaliers vs Pacers 07:00 PM ET",
        "status": "Pending",
-       "why": "Volume: min L5 38,26,38,32,26 | Hit: 10/10 at line, 5/5 (L10 avg 2.4 vs 0.5 line) · H2H vs CLE at O0.5: n/a. Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: CLE 16/30 vs rebounds (53.1/g allowed, TeamRankings; 1 = best for the over, neutral). Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It hit in all of the last 10, but at this price one miss costs a lot.",
+       "why": "Volume: min L5 38,26,38,32,26 | Hit: 10/10 at line, 5/5 (L10 avg 2.4 vs 0.5 line) · H2H vs CLE at O0.5: n/a. Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: CLE 16/30 vs rebounds (53.1/g allowed, TeamRankings; 1 = best for the over, neutral). Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It hit in all of the last 10, but at this price one miss costs a lot.",
        "why_not": null,
        "why_src": "Hit: 10/10 at O0.5, 5/5 | Season 16/16 (L10 avg 2.4) | Hard Rock -1100 | Filters waived per user (Nov 20 6:08 AM ET): \"Extend the NBA and NHL picks to the top 12 leaders...\"",
        "ctx": {
@@ -76,11 +76,11 @@
          "gp": 20
         },
         "fav": "CLE",
-        "spread": -1.5,
-        "total": 235.5,
+        "spread": -5.5,
+        "total": 237.5,
         "team_totals": {
-         "CLE": 118.5,
-         "IND": 117.5
+         "IND": 116.5,
+         "CLE": 121.5
         },
         "home": "CLE",
         "away": "IND",
@@ -126,7 +126,7 @@
         "Volume: min L5 38,26,38,32,26 | Hit: 10/10 at line, 5/5 (L10 avg 2.4 vs 0.5 line) · H2H vs CLE at O0.5: n/a",
         "Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET)",
         "Matchup: CLE 16/30 vs rebounds (53.1/g allowed, TeamRankings; 1 = best for the over, neutral)",
-        "Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away",
+        "Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away",
         "Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out)",
         "Risk: It hit in all of the last 10, but at this price one miss costs a lot"
        ],
@@ -180,32 +180,36 @@
          ]
         ]
        },
-       "hr_sid": null,
-       "hr_link": null,
-       "hr_live": "-1100",
-       "hr_live_label": {
-        "label": "Live HR price -1100 as of 19:12 ET (game started; posted odds unchanged)",
+       "hr_sid": "1959355225926140322",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1959355225926140322",
+       "hr_live": {
+        "label": "Live HR price -1100 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
         "price": "-1100",
-        "at": "2026-12-01T19:12:59-05:00"
+        "at": "2026-12-01T19:27:15-05:00",
+        "paused": true
+       },
+       "hr_live_label": {
+        "label": "Live HR price -1100 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
+        "price": "-1100",
+        "at": "2026-12-01T19:27:15-05:00",
+        "paused": true
        },
        "leg_id": "L1",
        "swap_candidates": [],
        "swap_note": "a leg has started (§24)",
        "dk_sid": null,
        "dk_link": null,
-       "hr_why": "Unverified link: unverified: selection id not in the fresh Hard Rock feed (closed, started, or unknown)",
-       "hr_absent": false,
-       "dk_why": "line/side not offered on DraftKings Predictions right now (DK has 2+, 4+, 5+, 6+, 7+, 8+, 9+, 10+, not Over 0.5)",
+       "dk_why": "line/side not offered on DraftKings Predictions right now (DK has Over 2.5, 3+, 4+, 5+, 6+, 7+, 8+, 9+, not Over 0.5)",
        "dk_absent": true,
        "bk_start": "2026-12-01T19:00-05:00",
        "bk_started": true,
        "bk_started_why": "game started",
-       "link_status": "started",
-       "link_reason": "game started",
+       "link_status": "linked",
+       "link_reason": "",
        "link_books": {
         "hr": {
-         "status": "started",
-         "reason": "game started"
+         "status": "linked",
+         "reason": ""
         },
         "dk": {
          "status": "started",
@@ -218,7 +222,7 @@
        "odds": "-120",
        "game": "Rockets vs Raptors 08:30 PM ET",
        "status": "Pending",
-       "why": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -6.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
+       "why": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -5.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
        "why_not": "It missed in 1 of the last 10 games.",
        "why_src": "Hit: 9/10 at O0.5, 4/5 | Season 16/19 (L10 avg 1.1) | Hard Rock -120 | Filters waived per user (Nov 20 6:08 AM ET): \"Extend the NBA and NHL picks to the top 12 leaders...\"",
        "ctx": {
@@ -240,7 +244,7 @@
          "gp": 19
         },
         "fav": "HOU",
-        "spread": -6.5,
+        "spread": -5.5,
         "total": 215.5,
         "team_totals": {
          "HOU": 110.5,
@@ -298,7 +302,7 @@
         "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a",
         "Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET)",
         "Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable)",
-        "Context: HOU -6.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B",
+        "Context: HOU -5.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B",
         "Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out)",
         "Risk: HOU on a back-to-back"
        ],
@@ -328,6 +332,10 @@
          ],
          [
           "6+",
+          "+2222"
+         ],
+         [
+          "7+",
           "+2222"
          ]
         ]
@@ -362,12 +370,9 @@
      "sport": "NBA",
      "dk_odds": "-127",
      "hr_ticket": {
-      "n": 1,
+      "n": 2,
       "of": 2,
-      "link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5375075298333295004",
-      "unverified": [
-       "1959355225926140322"
-      ]
+      "link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1959355225926140322,5375075298333295004"
      },
      "legswap": {
       "schema": "legswap1110",
@@ -382,7 +387,7 @@
         2.4
        ]
       },
-      "built_at": "2026-12-01T19:15:09-05:00",
+      "built_at": "2026-12-01T19:24:19-05:00",
       "open": false,
       "closed_reason": "a leg has started (§24)",
       "valid_until": "2026-12-01T19:00:00-05:00",
@@ -718,7 +723,7 @@
          "hr_sid": "1579896987038384551",
          "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1579896987038384551",
          "link_status": "VERIFIED",
-         "link_checked_at": "2026-12-01T19:15:09-05:00",
+         "link_checked_at": "2026-12-01T19:24:20-05:00",
          "game": "Ducks vs. Wild",
          "start_iso": "2026-12-01T22:00:00-05:00",
          "start_et": "Tue 12/01 10:00 PM ET",
@@ -756,7 +761,7 @@
          "dk_sid": "0QA394307107#2389396164_13L42133Q11726824154Q20",
          "dk_eid": "35106868",
          "dk_link": "https://sportsbook.draftkings.com/event/35106868?outcomes=0QA394307107%232389396164_13L42133Q11726824154Q20",
-         "dk_live": "-150",
+         "dk_live": "-156",
          "bk_start": "2026-12-01T22:00-05:00"
         },
         {
@@ -782,7 +787,7 @@
          "hr_sid": "6997895564044140967",
          "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6997895564044140967",
          "link_status": "VERIFIED",
-         "link_checked_at": "2026-12-01T19:15:09-05:00",
+         "link_checked_at": "2026-12-01T19:24:20-05:00",
          "game": "Kraken vs. Stars",
          "start_iso": "2026-12-01T21:40:00-05:00",
          "start_et": "Tue 12/01 09:40 PM ET",
@@ -846,7 +851,7 @@
          "hr_sid": "410395946596303268",
          "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/410395946596303268",
          "link_status": "VERIFIED",
-         "link_checked_at": "2026-12-01T19:15:09-05:00",
+         "link_checked_at": "2026-12-01T19:24:20-05:00",
          "game": "Oilers vs. Sabres",
          "start_iso": "2026-12-01T20:00:00-05:00",
          "start_et": "Tue 12/01 08:00 PM ET",
@@ -1109,7 +1114,7 @@
          "dk_sid": "0QA394307107#2389396164_13L42133Q11726824154Q20",
          "dk_eid": "35106868",
          "dk_link": "https://sportsbook.draftkings.com/event/35106868?outcomes=0QA394307107%232389396164_13L42133Q11726824154Q20",
-         "dk_live": "-150",
+         "dk_live": "-156",
          "bk_start": "2026-12-01T22:00-05:00"
         },
         {
@@ -1135,7 +1140,7 @@
          "hr_sid": "6997895564044140967",
          "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6997895564044140967",
          "link_status": "VERIFIED",
-         "link_checked_at": "2026-12-01T19:15:09-05:00",
+         "link_checked_at": "2026-12-01T19:24:20-05:00",
          "game": "Kraken vs. Stars",
          "start_iso": "2026-12-01T21:40:00-05:00",
          "start_et": "Tue 12/01 09:40 PM ET",
@@ -1199,7 +1204,7 @@
          "hr_sid": "8806935239363527078",
          "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8806935239363527078",
          "link_status": "VERIFIED",
-         "link_checked_at": "2026-12-01T19:15:09-05:00",
+         "link_checked_at": "2026-12-01T19:24:20-05:00",
          "game": "Devils vs. Sharks",
          "start_iso": "2026-12-01T19:30:00-05:00",
          "start_et": "Tue 12/01 07:30 PM ET",
@@ -1278,7 +1283,7 @@
         2.4
        ]
       },
-      "built_at": "2026-12-01T19:15:10-05:00",
+      "built_at": "2026-12-01T19:24:20-05:00",
       "open": true,
       "closed_reason": null,
       "valid_until": "2026-12-01T20:00:00-05:00",
@@ -11668,7 +11673,7 @@
      "dk_sid": "0QA394123585#2388526143_13L92483Q1-731199202Q20",
      "dk_eid": "35119783",
      "dk_link": "https://sportsbook.draftkings.com/event/35119783?outcomes=0QA394123585%232388526143_13L92483Q1-731199202Q20",
-     "dk_live": "-113",
+     "dk_live": "-117",
      "bk_start": "2026-12-01T21:30-05:00",
      "link_status": "linked",
      "link_reason": "",
@@ -12272,7 +12277,7 @@
      "status": "Pending",
      "legs": [],
      "fam": "Spread",
-     "hr_why": "Unverified link: market or line not offered on Hard Rock right now",
+     "hr_why": "Unverified link: no Hard Rock event found for this player/team",
      "hr_sid": null,
      "hr_link": null,
      "started": true,
@@ -12608,11 +12613,15 @@
      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7346124382758109601",
      "hr_live": "-125",
      "hr_now": "-125",
-     "dk_sid": "0QA394234995#2389128819_13L42648Q1-550428997Q20",
+     "dk_sid": null,
      "dk_eid": "35109947",
-     "dk_link": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234995%232389128819_13L42648Q1-550428997Q20",
+     "dk_link": null,
      "dk_live": "-138",
      "bk_start": "2026-12-01T21:00-05:00",
+     "game": "LAC @ PHX",
+     "kick": "9:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -12621,10 +12630,12 @@
        "reason": ""
       },
       "dk": {
-       "status": "linked",
-       "reason": ""
+       "status": "lookup_failed",
+       "reason": "unverified link"
       }
-     }
+     },
+     "dk_why": "Unverified link: unverified: DK Predictions resolver returned nothing for this id (resolver call failed: URLError: <urlopen error timed out>)",
+     "dk_absent": false
     },
     {
      "sport": "NBA",
@@ -12641,8 +12652,12 @@
      "dk_sid": "0QA394237514#2389143795_13L42648Q11928712016Q20",
      "dk_eid": "35109945",
      "dk_link": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394237514%232389143795_13L42648Q11928712016Q20",
-     "dk_live": "-117",
+     "dk_live": "-113",
      "bk_start": "2026-12-01T20:00-05:00",
+     "game": "NY @ CHI",
+     "kick": "8:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -12673,6 +12688,10 @@
      "dk_why": "line/side not offered on DraftKings Predictions right now (DK has Under 5.5, 3+, 4+, 5+, 6+, 7+, 8+, 9+, not Under 6.5)",
      "dk_absent": true,
      "bk_start": "2026-12-01T22:00-05:00",
+     "game": "UTAH @ GS",
+     "kick": "10:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "not_offered",
      "link_reason": "not offered at HR or DK",
      "link_books": {
@@ -12703,6 +12722,10 @@
      "dk_why": "player/market not on DraftKings Predictions",
      "dk_absent": true,
      "bk_start": "2026-12-01T23:00-05:00",
+     "game": "MIN @ POR",
+     "kick": "11:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -12733,6 +12756,10 @@
      "dk_why": "player/market not on DraftKings Predictions",
      "dk_absent": true,
      "bk_start": "2026-12-01T21:00-05:00",
+     "game": "LAC @ PHX",
+     "kick": "9:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "not_offered",
      "link_reason": "not offered at HR or DK",
      "link_books": {
@@ -12855,6 +12882,10 @@
      "dk_link": "https://sportsbook.draftkings.com/event/35106863?outcomes=0QA394314592%232389421711_13L42133Q11726824154Q20",
      "dk_live": "-127",
      "bk_start": "2026-12-01T20:00-05:00",
+     "game": "BUF @ EDM",
+     "kick": "8:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -12885,6 +12916,10 @@
      "dk_link": "https://sportsbook.draftkings.com/event/35106861?outcomes=0QA394276182%232389290394_13L42133Q11726824154Q20",
      "dk_live": "+117",
      "bk_start": "2026-12-01T20:00-05:00",
+     "game": "COL @ BOS",
+     "kick": "8:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -12909,18 +12944,18 @@
      "hr_sid": "4692649090354381228",
      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4692649090354381228",
      "hr_live": {
-      "label": "Live HR price -135 as of 19:16 ET (game started; posted odds unchanged)",
-      "price": "-135",
-      "at": "2026-12-01T19:16:47-05:00",
+      "label": "Live HR price -650 as of 19:27 ET (game started; posted odds unchanged)",
+      "price": "-650",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": false
      },
      "hr_live_label": {
-      "label": "Live HR price -135 as of 19:16 ET (game started; posted odds unchanged)",
-      "price": "-135",
-      "at": "2026-12-01T19:16:47-05:00",
+      "label": "Live HR price -650 as of 19:27 ET (game started; posted odds unchanged)",
+      "price": "-650",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": false
      },
-     "hr_now": "-140",
+     "hr_now": "-135",
      "started": true,
      "dk_sid": null,
      "dk_link": null,
@@ -12929,6 +12964,9 @@
      "bk_started": true,
      "bk_started_why": "game started",
      "bk_start": "2026-12-01T19:00-05:00",
+     "game": "FLA @ NYI",
+     "kick": "7:00 PM ET",
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -12959,6 +12997,10 @@
      "dk_link": "https://sportsbook.draftkings.com/event/35106870?outcomes=0QA394106451%232388458884_13L42133Q1-1024569148Q20",
      "dk_live": "+104",
      "bk_start": "2026-12-01T22:00-05:00",
+     "game": "VGK @ LA",
+     "kick": "10:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -13728,25 +13770,28 @@
      "hr_sid": "2912160293887017381",
      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2912160293887017381",
      "hr_live": {
-      "label": "Live HR price -170 as of 19:16 ET (game started; posted odds unchanged)",
-      "price": "-170",
-      "at": "2026-12-01T19:16:47-05:00",
+      "label": "Live HR price -300 as of 19:27 ET (game started; posted odds unchanged)",
+      "price": "-300",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": false
      },
      "hr_live_label": {
-      "label": "Live HR price -170 as of 19:16 ET (game started; posted odds unchanged)",
-      "price": "-170",
-      "at": "2026-12-01T19:16:47-05:00",
+      "label": "Live HR price -300 as of 19:27 ET (game started; posted odds unchanged)",
+      "price": "-300",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": false
      },
      "started": true,
      "dk_sid": null,
      "dk_link": null,
-     "dk_why": "line/side not offered on DraftKings Predictions right now (DK has Over 9.5, 6+, 7+, 8+, 10+, 11+, 12+, 13+, not Over 8.5)",
-     "dk_absent": true,
-     "bk_start": "2026-12-01T19:00-05:00",
+     "dk_why": "game already started (DraftKings Predictions market closed)",
+     "dk_absent": false,
      "bk_started": true,
      "bk_started_why": "game started",
+     "bk_start": "2026-12-01T19:00-05:00",
+     "game": "IND @ CLE",
+     "kick": "7:00 PM ET",
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -13777,6 +13822,10 @@
      "dk_live": "-170",
      "hr_absent": false,
      "bk_start": "2026-12-01T20:30-05:00",
+     "game": "TOR @ HOU",
+     "kick": "8:30 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -13806,6 +13855,10 @@
      "dk_link": "https://sportsbook.draftkings.com/event/35109948?outcomes=0QA394257743%232389227109_13L42648Q1234198304Q20",
      "dk_live": "-133",
      "bk_start": "2026-12-01T22:00-05:00",
+     "game": "UTAH @ GS",
+     "kick": "10:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -13835,6 +13888,10 @@
      "dk_link": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394236301%232389135675_13L42648Q1-867848430Q20",
      "dk_live": "-156",
      "bk_start": "2026-12-01T20:00-05:00",
+     "game": "NY @ CHI",
+     "kick": "8:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -14063,15 +14120,15 @@
      "hr_sid": "6114246321095442854",
      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6114246321095442854",
      "hr_live": {
-      "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged)",
-      "price": "-125",
-      "at": "2026-12-01T19:16:47-05:00",
+      "label": "Live HR price +110 as of 19:27 ET (game started; posted odds unchanged)",
+      "price": "+110",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": false
      },
      "hr_live_label": {
-      "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged)",
-      "price": "-125",
-      "at": "2026-12-01T19:16:47-05:00",
+      "label": "Live HR price +110 as of 19:27 ET (game started; posted odds unchanged)",
+      "price": "+110",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": false
      },
      "started": true,
@@ -14082,6 +14139,9 @@
      "bk_started": true,
      "bk_started_why": "game started",
      "bk_start": "2026-12-01T19:00-05:00",
+     "game": "IND @ CLE",
+     "kick": "7:00 PM ET",
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -14510,6 +14570,10 @@
      "dk_link": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234840%232389128331_13L42648Q1762411311Q20",
      "dk_live": "-127",
      "bk_start": "2026-12-01T21:00-05:00",
+     "game": "LAC @ PHX",
+     "kick": "9:00 PM ET",
+     "started": false,
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -14534,15 +14598,15 @@
      "hr_sid": "6524183534479999393",
      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6524183534479999393",
      "hr_live": {
-      "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged) (market paused)",
+      "label": "Live HR price -125 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
       "price": "-125",
-      "at": "2026-12-01T19:16:47-05:00",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": true
      },
      "hr_live_label": {
-      "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged) (market paused)",
+      "label": "Live HR price -125 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
       "price": "-125",
-      "at": "2026-12-01T19:16:47-05:00",
+      "at": "2026-12-01T19:27:15-05:00",
       "paused": true
      },
      "hr_now": "-125",
@@ -14554,6 +14618,9 @@
      "bk_start": "2026-12-01T19:00-05:00",
      "bk_started": true,
      "bk_started_why": "game started",
+     "game": "IND @ CLE",
+     "kick": "7:00 PM ET",
+     "final": false,
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
@@ -14939,21 +15006,21 @@
      "status": "Pending",
      "legs": [],
      "fam": "Spread",
-     "hr_why": "Unverified link: no Hard Rock event found for this player/team",
-     "hr_sid": null,
-     "hr_link": null,
+     "hr_sid": "4035450181316116900",
+     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4035450181316116900",
+     "hr_live": "-125",
+     "hr_now": "-125",
      "dk_sid": "0QA394149992#2388674075_13L92483Q1946865700Q20",
      "dk_eid": "35119848",
      "dk_link": "https://sportsbook.draftkings.com/event/35119848?outcomes=0QA394149992%232388674075_13L92483Q1946865700Q20",
      "dk_live": "-127",
-     "hr_absent": false,
      "bk_start": "2026-12-01T21:30-05:00",
      "link_status": "linked",
      "link_reason": "",
      "link_books": {
       "hr": {
-       "status": "lookup_failed",
-       "reason": "no game match"
+       "status": "linked",
+       "reason": ""
       },
       "dk": {
        "status": "linked",
@@ -15493,7 +15560,7 @@
  },
  "runners_up_record": {},
  "standings": {
-  "updated": "2026-12-01 07:12 PM ET",
+  "updated": "2026-12-01 07:21 PM ET",
   "leagues": {
    "NFL": {
     "groups": [
@@ -16507,14 +16574,14 @@
      {
       "a": "IND",
       "h": "CLE",
-      "st": "11:53 - 1st",
+      "st": "7:01 - 1st",
       "div": true,
       "stake": "IND : 4th Central (7 GB), East #12 seed (outside playoffs) · CLE : 2nd Central (4 GB), East #8 seed (in playoff spot)"
      },
      {
       "a": "MEM",
       "h": "PHI",
-      "st": "10:27 - 1st",
+      "st": "6:30 - 1st",
       "div": false,
       "stake": "MEM : 3rd Southwest (1.5 GB), West #5 seed (in playoff spot) · PHI : 1st Atlantic, East #1 seed (in playoff spot)"
      },
@@ -17069,21 +17136,21 @@
      {
       "a": "CGY",
       "h": "DET",
-      "st": "18:18 - 1st",
+      "st": "13:12 - 1st",
       "div": false,
       "stake": "CGY 11-15-2: 6th Pacific Division (16 pts back), West #14 seed (outside playoffs) · DET 10-13-3: 8th Atlantic Division (16 pts back), East #14 seed (outside playoffs)"
      },
      {
       "a": "FLA",
       "h": "NYI",
-      "st": "17:28 - 1st",
+      "st": "13:00 - 1st",
       "div": false,
       "stake": "FLA 15-9-3: 4th Atlantic Division (6 pts back), East #6 seed (in playoff spot) · NYI 13-8-5: 3rd Metropolitan Division (14 pts back), East #8 seed (in playoff spot)"
      },
      {
       "a": "VAN",
       "h": "WSH",
-      "st": "12/1 - 7:00 PM EST",
+      "st": "12:48 - 1st",
       "div": false,
       "stake": "VAN 6-21-2: 8th Pacific Division (26 pts back), West #16 seed (outside playoffs) · WSH 12-12-0: 6th Metropolitan Division (21 pts back), East #13 seed (outside playoffs)"
      },
@@ -18943,21 +19010,6 @@
         "seed": "3"
        },
        {
-        "t": "Boston College Eagles",
-        "ab": "BC",
-        "rec": "7-1",
-        "pct": ".875",
-        "gb": "1.5",
-        "pts": null,
-        "home": "4-0",
-        "road": "1-0",
-        "l10": null,
-        "strk": "L1",
-        "diff": "+98",
-        "div": "0-0",
-        "seed": "4"
-       },
-       {
         "t": "Florida State Seminoles",
         "ab": "FSU",
         "rec": "7-1",
@@ -18970,7 +19022,7 @@
         "strk": "W5",
         "diff": "+177",
         "div": "0-0",
-        "seed": "5"
+        "seed": "4"
        },
        {
         "t": "Louisville Cardinals",
@@ -18985,7 +19037,7 @@
         "strk": "W5",
         "diff": "+116",
         "div": "0-0",
-        "seed": "6"
+        "seed": "5"
        },
        {
         "t": "NC State Wolfpack",
@@ -19000,7 +19052,7 @@
         "strk": "W2",
         "diff": "+145",
         "div": "0-0",
-        "seed": "7"
+        "seed": "6"
        },
        {
         "t": "Virginia Tech Hokies",
@@ -19014,6 +19066,21 @@
         "l10": null,
         "strk": "W1",
         "diff": "+105",
+        "div": "0-0",
+        "seed": "7"
+       },
+       {
+        "t": "Boston College Eagles",
+        "ab": "BC",
+        "rec": "7-2",
+        "pct": ".778",
+        "gb": "2",
+        "pts": null,
+        "home": "4-0",
+        "road": "1-1",
+        "l10": null,
+        "strk": "L2",
+        "diff": "+91",
         "div": "0-0",
         "seed": "8"
        },
@@ -22693,6 +22760,21 @@
         "seed": "9"
        },
        {
+        "t": "Georgia Bulldogs",
+        "ab": "UGA",
+        "rec": "7-2",
+        "pct": ".778",
+        "gb": "1.5",
+        "pts": null,
+        "home": "5-0",
+        "road": "2-0",
+        "l10": null,
+        "strk": "W1",
+        "diff": "+90",
+        "div": "0-0",
+        "seed": "10"
+       },
+       {
         "t": "Alabama Crimson Tide",
         "ab": "ALA",
         "rec": "6-2",
@@ -22704,21 +22786,6 @@
         "l10": null,
         "strk": "L1",
         "diff": "+104",
-        "div": "0-0",
-        "seed": "10"
-       },
-       {
-        "t": "Georgia Bulldogs",
-        "ab": "UGA",
-        "rec": "6-2",
-        "pct": ".750",
-        "gb": "2",
-        "pts": null,
-        "home": "4-0",
-        "road": "2-0",
-        "l10": null,
-        "strk": "L2",
-        "diff": "+83",
         "div": "0-0",
         "seed": "11"
        },
@@ -23977,19 +24044,19 @@
     ],
     "games": [
      {
+      "a": "FSU",
+      "h": "TENN",
+      "st": "14:12 - 1st"
+     },
+     {
       "a": "COLU",
       "h": "SJU",
-      "st": "2:49 - 1st"
+      "st": "Halftime"
      },
      {
       "a": "PITT",
       "h": "MIZ",
-      "st": "13:49 - 1st"
-     },
-     {
-      "a": "FSU",
-      "h": "TENN",
-      "st": "15:32 - 1st"
+      "st": "10:59 - 1st"
      },
      {
       "a": "UNI",
@@ -24036,7 +24103,7 @@
   }
  },
  "clv": {
-  "built": "2026-12-01T19:12:18-05:00",
+  "built": "2026-12-01T19:21:51-05:00",
   "source": "/workspace/dashboard/clv.jsonl",
   "snapshots": {
    "hr_close_files": 342,
@@ -36272,15 +36339,15 @@
         ],
         [
          "13+",
-         "-170"
+         "-178"
         ],
         [
          "14+",
-         "-108"
+         "-113"
         ],
         [
          "15+",
-         "+138"
+         "+122"
         ],
         [
          "16+",
@@ -36288,7 +36355,7 @@
         ],
         [
          "17+",
-         "+276"
+         "+248"
         ],
         [
          "18+",
@@ -36296,7 +36363,7 @@
         ],
         [
          "19+",
-         "+523"
+         "+485"
         ],
         [
          "20+",
@@ -36334,7 +36401,7 @@
       "game": "Cavaliers vs Pacers 12/01 07:00 PM ET",
       "odds": "+200",
       "grade": "B+",
-      "reason": "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line). Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: assists rank n/a. Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits.",
+      "reason": "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line). Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: assists rank n/a. Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits.",
       "why_not": null,
       "sport": "NBA",
       "rule": "leaderwaive1120",
@@ -36362,11 +36429,11 @@
        "opp": "CLE",
        "stat": "ast",
        "fav": "CLE",
-       "spread": -1.5,
-       "total": 235.5,
+       "spread": -5.5,
+       "total": 237.5,
        "team_totals": {
-        "CLE": 118.5,
-        "IND": 117.5
+        "IND": 116.5,
+        "CLE": 121.5
        },
        "home": "CLE",
        "away": "IND",
@@ -36412,7 +36479,7 @@
        "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line)",
        "Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET)",
        "Matchup: assists rank n/a",
-       "Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away",
+       "Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away",
        "Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out)",
        "Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits"
       ],
@@ -36477,18 +36544,18 @@
       "hr_sid": "1747968892805972400",
       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1747968892805972400",
       "hr_live": {
-       "label": "Live HR price +275 as of 19:16 ET (game started; posted odds unchanged)",
-       "price": "+275",
-       "at": "2026-12-01T19:16:47-05:00",
+       "label": "Live HR price +475 as of 19:27 ET (game started; posted odds unchanged)",
+       "price": "+475",
+       "at": "2026-12-01T19:27:15-05:00",
        "paused": false
       },
       "hr_live_label": {
-       "label": "Live HR price +275 as of 19:16 ET (game started; posted odds unchanged)",
-       "price": "+275",
-       "at": "2026-12-01T19:16:47-05:00",
+       "label": "Live HR price +475 as of 19:27 ET (game started; posted odds unchanged)",
+       "price": "+475",
+       "at": "2026-12-01T19:27:15-05:00",
        "paused": false
       },
-      "hr_now": "+210",
+      "hr_now": "+375",
       "leg_id": "L2",
       "swap_candidates": [],
       "swap_note": "a leg has started (§24)",
@@ -36543,7 +36610,7 @@
        4.25
       ]
      },
-     "built_at": "2026-12-01T19:15:10-05:00",
+     "built_at": "2026-12-01T19:24:20-05:00",
      "open": false,
      "closed_reason": "a leg has started (§24)",
      "valid_until": "2026-12-01T19:00:00-05:00",
@@ -36867,7 +36934,7 @@
        4.25
       ]
      },
-     "built_at": "2026-12-01T19:15:10-05:00",
+     "built_at": "2026-12-01T19:24:20-05:00",
      "open": true,
      "closed_reason": null,
      "valid_until": "2026-12-01T19:30:00-05:00",
@@ -37744,14 +37811,14 @@
     "big4": null,
     "big4_only": null,
     "big_edge_assist": null,
-    "now": "+350",
+    "now": "+375",
     "green_circle": false,
-    "green_status": "projected",
-    "green_why": "Opp FLA 3.0 GA/gp L5 < 3.4 · G Jacob Markstrom 0.887 SV% L5 (projected) < .897 · SOG L5 1.2 < 2.5",
+    "green_status": "confirmed",
+    "green_why": "Opp FLA 3.0 GA/gp L5 < 3.4 · G Jacob Markstrom 0.887 SV% L5 (confirmed) < .897 · SOG L5 1.2 < 2.5",
     "green_opp": "FLA",
     "green_opp_ga_l5": 3.0,
     "green_goalie": "Jacob Markstrom",
-    "green_goalie_status": "projected",
+    "green_goalie_status": "confirmed",
     "green_goalie_sv_l5": 0.887,
     "green_sog_l5": 1.2,
     "hr_sid": null,
@@ -38030,12 +38097,12 @@
     "big_edge_assist": null,
     "now": "+325",
     "green_circle": false,
-    "green_status": "projected",
-    "green_why": "Opp NJD 3.4 GA/gp L5 >= 3.4 · G Connor Hellebuyck 0.892 SV% L5 (projected) < .897 · SOG L5 1.2 < 2.5",
+    "green_status": "confirmed",
+    "green_why": "Opp NJD 3.4 GA/gp L5 >= 3.4 · G Connor Hellebuyck 0.892 SV% L5 (confirmed) < .897 · SOG L5 1.2 < 2.5",
     "green_opp": "NJD",
     "green_opp_ga_l5": 3.4,
     "green_goalie": "Connor Hellebuyck",
-    "green_goalie_status": "projected",
+    "green_goalie_status": "confirmed",
     "green_goalie_sv_l5": 0.892,
     "green_sog_l5": 1.2,
     "hr_sid": "3281450054893830575",
@@ -38946,28 +39013,6 @@
    }
   },
   "by_rule": {
-   "leaderwaive1120": {
-    "overall": {
-     "w": 7,
-     "l": 10,
-     "p": 0,
-     "pct": 41
-    },
-    "by_sport": {
-     "NBA": {
-      "w": 2,
-      "l": 8,
-      "p": 0,
-      "pct": 20
-     },
-     "NHL": {
-      "w": 5,
-      "l": 2,
-      "p": 0,
-      "pct": 71
-     }
-    }
-   },
    "nbawaive1119": {
     "overall": {
      "w": 0,
@@ -39021,6 +39066,28 @@
       "l": 1,
       "p": 0,
       "pct": 0
+     }
+    }
+   },
+   "leaderwaive1120": {
+    "overall": {
+     "w": 7,
+     "l": 10,
+     "p": 0,
+     "pct": 41
+    },
+    "by_sport": {
+     "NBA": {
+      "w": 2,
+      "l": 8,
+      "p": 0,
+      "pct": 20
+     },
+     "NHL": {
+      "w": 5,
+      "l": 2,
+      "p": 0,
+      "pct": 71
      }
     }
    }
@@ -46851,7 +46918,7 @@
       ],
       [
        "2+",
-       "-355"
+       "-376"
       ],
       [
        "3+",
@@ -46901,7 +46968,8 @@
     },
     "hr_sid": "5971255851810423194",
     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5971255851810423194",
-    "hr_live": "-125",
+    "hr_live": "-120",
+    "hr_now": "-120",
     "dk_sid": "0QA394277533#2389294683_13L42648Q1-1318291850Q20",
     "dk_eid": "35109944",
     "dk_link": "https://sportsbook.draftkings.com/event/35109944?outcomes=0QA394277533%232389294683_13L42648Q1-1318291850Q20",
@@ -47276,7 +47344,7 @@
     "dk_sid": "0QA394273980#2389280885_13L42648Q1-1245057742Q20",
     "dk_eid": "35109944",
     "dk_link": "https://sportsbook.draftkings.com/event/35109944?outcomes=0QA394273980%232389280885_13L42648Q1-1245057742Q20",
-    "dk_live": "+113",
+    "dk_live": "+108",
     "bk_start": "2026-12-01T19:30-05:00",
     "link_status": "linked",
     "link_reason": "",
@@ -47324,11 +47392,11 @@
       "gp": 20
      },
      "fav": "CLE",
-     "spread": -1.5,
-     "total": 235.5,
+     "spread": -5.5,
+     "total": 237.5,
      "team_totals": {
-      "CLE": 118.5,
-      "IND": 117.5
+      "IND": 116.5,
+      "CLE": 121.5
      },
      "home": "CLE",
      "away": "IND",
@@ -47612,29 +47680,34 @@
       ]
      ]
     },
-    "hr_sid": null,
-    "hr_link": null,
-    "hr_live": "-115",
-    "hr_live_label": {
-     "label": "Live HR price -115 as of 19:13 ET (game started; posted odds unchanged)",
-     "price": "-115",
-     "at": "2026-12-01T19:13:00-05:00"
+    "hr_sid": "869766965468725673",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/869766965468725673",
+    "hr_live": {
+     "label": "Live HR price +115 as of 19:27 ET (game started; posted odds unchanged)",
+     "price": "+115",
+     "at": "2026-12-01T19:27:15-05:00",
+     "paused": false
     },
+    "hr_live_label": {
+     "label": "Live HR price +115 as of 19:27 ET (game started; posted odds unchanged)",
+     "price": "+115",
+     "at": "2026-12-01T19:27:15-05:00",
+     "paused": false
+    },
+    "hr_now": "-105",
     "dk_sid": null,
     "dk_link": null,
-    "hr_why": "Unverified link: unverified: selection id not in the fresh Hard Rock feed (closed, started, or unknown)",
-    "hr_absent": false,
     "dk_why": "game already started (DraftKings Predictions market closed)",
     "dk_absent": false,
     "bk_started": true,
     "bk_started_why": "game started",
     "bk_start": "2026-12-01T19:00-05:00",
-    "link_status": "started",
-    "link_reason": "game started",
+    "link_status": "linked",
+    "link_reason": "",
     "link_books": {
      "hr": {
-      "status": "started",
-      "reason": "game started"
+      "status": "linked",
+      "reason": ""
      },
      "dk": {
       "status": "started",
@@ -47986,7 +48059,7 @@
       "gp": 21
      },
      "fav": "HOU",
-     "spread": -6.5,
+     "spread": -5.5,
      "total": 215.5,
      "team_totals": {
       "HOU": 110.5,
@@ -48250,7 +48323,7 @@
       ],
       [
        "22+",
-       "-257"
+       "-245"
       ],
       [
        "24+",
@@ -48361,11 +48434,11 @@
       "gp": 20
      },
      "fav": "CLE",
-     "spread": -1.5,
-     "total": 235.5,
+     "spread": -5.5,
+     "total": 237.5,
      "team_totals": {
-      "CLE": 118.5,
-      "IND": 117.5
+      "IND": 116.5,
+      "CLE": 121.5
      },
      "home": "CLE",
      "away": "IND",
@@ -48583,21 +48656,21 @@
     "hr_sid": "2764760687411593648",
     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2764760687411593648",
     "hr_live": {
-     "label": "Live HR price -210 as of 19:16 ET (game started; posted odds unchanged) (market paused)",
+     "label": "Live HR price -210 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
      "price": "-210",
-     "at": "2026-12-01T19:16:47-05:00",
+     "at": "2026-12-01T19:27:15-05:00",
      "paused": true
     },
     "hr_live_label": {
-     "label": "Live HR price -210 as of 19:16 ET (game started; posted odds unchanged) (market paused)",
+     "label": "Live HR price -210 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
      "price": "-210",
-     "at": "2026-12-01T19:16:47-05:00",
+     "at": "2026-12-01T19:27:15-05:00",
      "paused": true
     },
-    "hr_now": "-135",
+    "hr_now": "-210",
     "dk_sid": null,
     "dk_link": null,
-    "dk_why": "line/side not offered on DraftKings Predictions right now (DK has 10+, 16+, 20+, 24+, 30+, 34+, 40+, not Under 16.5)",
+    "dk_why": "line/side not offered on DraftKings Predictions right now (DK has 10+, 12+, 14+, 16+, 18+, 20+, 24+, 26+, not Under 16.5)",
     "dk_absent": true,
     "bk_start": "2026-12-01T19:00-05:00",
     "bk_started": true,
@@ -118008,6 +118081,16 @@
     "capper": "@alexcaruso",
     "pick": "Jusuf Nurkic Under 24.5 PRA",
     "why": "unders1111-skip: no under in buy-down range"
+   },
+   {
+    "capper": "@alexcaruso",
+    "pick": "Tari Eason Under 5.5 Rebounds (TOR @ HOU 8:30 PM ET)",
+    "why": "unders1111-skip: no under in buy-down range"
+   },
+   {
+    "capper": "@alexcaruso",
+    "pick": "Jusuf Nurkic Under 24.5 PRA (UTA @ GSW 10:00 PM ET; Play of the Day)",
+    "why": "unders1111-skip: no under in buy-down range"
    }
   ],
   "status": "retired",
@@ -118025,8 +118108,55 @@
    {
     "capper": "@alexcaruso",
     "sport": "NBA",
-    "pick": "Buddy Hield Over 2.5 Threes Made",
-    "odds": "-155",
+    "pick": "Jarrett Allen Over 8.5 Rebounds (IND @ CLE 7:00 PM ET)",
+    "odds": "-137 Caesars",
+    "game": "IND @ CLE",
+    "kick": "7:00 PM ET",
+    "started": true,
+    "final": false,
+    "frozen": true,
+    "hr": "7+ -425",
+    "dk": "7+ -488",
+    "hr_odds": -425,
+    "dk_odds": -488,
+    "start": "2026-12-01 19:00",
+    "hr_pick": "Jarrett Allen 7+ Rebounds",
+    "dk_pick": "Jarrett Allen 7+ Rebounds",
+    "trk": "Jarrett Allen 7+ Rebounds",
+    "grade_odds": -425,
+    "hr_x": null,
+    "bd_flag": null,
+    "excluded": null,
+    "hr_sid": "8555733576935670181",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8555733576935670181",
+    "hr_live": {
+     "label": "Live HR price -525 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
+     "price": "-525",
+     "at": "2026-12-01T19:27:15-05:00",
+     "paused": true
+    },
+    "hr_absent": null,
+    "hr_fp": "97cba6d2bdd77ad69f6a",
+    "straight": true,
+    "stake": "1u",
+    "straight_odds": "-425",
+    "straight_res": "",
+    "straight_stat": "",
+    "straight_units": null,
+    "straight_recorded": true,
+    "straight_counted": true,
+    "hr_live_label": {
+     "label": "Live HR price -525 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
+     "price": "-525",
+     "at": "2026-12-01T19:27:15-05:00",
+     "paused": true
+    }
+   },
+   {
+    "capper": "@alexcaruso",
+    "sport": "NBA",
+    "pick": "Buddy Hield Over 2.5 Threes Made (NYK @ CHI 8:00 PM ET; Surgical Bet of the Day)",
+    "odds": "-155 MGM",
     "game": "NY @ CHI",
     "kick": "8:00 PM ET",
     "started": false,
@@ -118044,62 +118174,15 @@
     "hr_x": null,
     "bd_flag": null,
     "excluded": null,
+    "bd": true,
     "hr_sid": "8503489821306651026",
     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8503489821306651026",
     "hr_live": "-475",
+    "hr_absent": null,
     "hr_fp": "96baf099ed2a00163a7a",
-    "bd": true,
-    "dk_sid": "0QA394236301#2389135710_13L42648Q1-1805106110Q20",
-    "dk_eid": "35109945",
-    "dk_link": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394236301%232389135710_13L42648Q1-1805106110Q20",
-    "dk_live": "-488",
-    "bk_start": "2026-12-01T20:00-05:00",
     "straight": true,
     "stake": "1u",
-    "straight_odds": "-500",
-    "straight_res": "W",
-    "straight_stat": "5 3PM",
-    "straight_units": 0.2,
-    "straight_recorded": true,
-    "straight_counted": false,
-    "res": "W",
-    "stat": "5 3PM"
-   },
-   {
-    "capper": "@panpotd",
-    "sport": "NBA",
-    "pick": "Rui Hachimura O 5.5 Rebounds",
-    "odds": "-114",
-    "game": "LAC @ PHX",
-    "kick": "9:00 PM ET",
-    "started": false,
-    "final": false,
-    "frozen": false,
-    "hr": "original line kept · no buy-down in range (no HR alt in -250..-425)",
-    "dk": "original line kept · DK -127",
-    "hr_odds": -125,
-    "dk_odds": -127,
-    "start": "2026-12-01 21:00",
-    "hr_pick": "Rui Hachimura o5.5 Rebounds",
-    "dk_pick": "Rui Hachimura o5.5 Rebounds",
-    "trk": "Rui Hachimura o5.5 Rebounds",
-    "grade_odds": -125,
-    "hr_x": -125,
-    "bd_flag": "no buy-down in range",
-    "excluded": null,
-    "hr_sid": "3027192832472514987",
-    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3027192832472514987",
-    "hr_live": "-125",
-    "hr_fp": "0ff2f43151df190a41fd",
-    "bd": false,
-    "dk_sid": "0QA394234840#2389128331_13L42648Q1762411311Q20",
-    "dk_eid": "35109947",
-    "dk_link": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234840%232389128331_13L42648Q1762411311Q20",
-    "dk_live": "-127",
-    "bk_start": "2026-12-01T21:00-05:00",
-    "straight": true,
-    "stake": "1u",
-    "straight_odds": "-125",
+    "straight_odds": "-475",
     "straight_res": "",
     "straight_stat": "",
     "straight_units": null,
@@ -118131,9 +118214,9 @@
     "hr_sid": "63097271769760176",
     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/63097271769760176",
     "hr_live": {
-     "label": "Live HR price -550 as of 19:16 ET (game started; posted odds unchanged)",
-     "price": "-550",
-     "at": "2026-12-01T19:16:47-05:00",
+     "label": "Live HR price -350 as of 19:27 ET (game started; posted odds unchanged)",
+     "price": "-350",
+     "at": "2026-12-01T19:27:15-05:00",
      "paused": false
     },
     "hr_absent": null,
@@ -118147,58 +118230,48 @@
     "straight_recorded": true,
     "straight_counted": true,
     "hr_live_label": {
-     "label": "Live HR price -550 as of 19:16 ET (game started; posted odds unchanged)",
-     "price": "-550",
-     "at": "2026-12-01T19:16:47-05:00",
+     "label": "Live HR price -350 as of 19:27 ET (game started; posted odds unchanged)",
+     "price": "-350",
+     "at": "2026-12-01T19:27:15-05:00",
      "paused": false
     }
    },
    {
-    "capper": "@alexcaruso",
+    "capper": "@panpotd",
     "sport": "NBA",
-    "pick": "Jarrett Allen Over 8.5 Rebounds (IND @ CLE 7:00 PM ET)",
-    "odds": "-137 Caesars",
-    "game": "IND @ CLE",
-    "kick": "7:00 PM ET",
-    "started": true,
+    "pick": "Rui Hachimura O 5.5 Rebounds (LAC @ PHX 9:00 PM ET; NBA Tuesday Play Of The Day)",
+    "odds": "-114",
+    "game": "LAC @ PHX",
+    "kick": "9:00 PM ET",
+    "started": false,
     "final": false,
-    "frozen": true,
-    "hr": "7+ -425",
-    "dk": "7+ -488",
-    "hr_odds": -425,
-    "dk_odds": -488,
-    "start": "2026-12-01 19:00",
-    "hr_pick": "Jarrett Allen 7+ Rebounds",
-    "dk_pick": "Jarrett Allen 7+ Rebounds",
-    "trk": "Jarrett Allen 7+ Rebounds",
-    "grade_odds": -425,
-    "hr_x": null,
-    "bd_flag": null,
+    "frozen": false,
+    "hr": "original line kept · no buy-down in range (no HR alt in -250..-425)",
+    "dk": "original line kept · DK -127",
+    "hr_odds": -125,
+    "dk_odds": -127,
+    "start": "2026-12-01 21:00",
+    "hr_pick": "Rui Hachimura o5.5 Rebounds",
+    "dk_pick": "Rui Hachimura o5.5 Rebounds",
+    "trk": "Rui Hachimura o5.5 Rebounds",
+    "grade_odds": -125,
+    "hr_x": -125,
+    "bd_flag": "no buy-down in range",
     "excluded": null,
-    "hr_sid": "8555733576935670181",
-    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8555733576935670181",
-    "hr_live": {
-     "label": "Live HR price -550 as of 19:16 ET (game started; posted odds unchanged)",
-     "price": "-550",
-     "at": "2026-12-01T19:16:47-05:00",
-     "paused": false
-    },
+    "bd": false,
+    "hr_sid": "5238882461976494497",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5238882461976494497",
+    "hr_live": "-125",
     "hr_absent": null,
-    "hr_fp": "97cba6d2bdd77ad69f6a",
+    "hr_fp": "0ff2f43151df190a41fd",
     "straight": true,
     "stake": "1u",
-    "straight_odds": "-425",
+    "straight_odds": "-125",
     "straight_res": "",
     "straight_stat": "",
     "straight_units": null,
-    "straight_recorded": true,
-    "straight_counted": true,
-    "hr_live_label": {
-     "label": "Live HR price -550 as of 19:16 ET (game started; posted odds unchanged)",
-     "price": "-550",
-     "at": "2026-12-01T19:16:47-05:00",
-     "paused": false
-    }
+    "straight_recorded": false,
+    "straight_counted": false
    },
    {
     "capper": "@panpotd",
@@ -118268,147 +118341,6 @@
    "v": 0,
    "pending": 3,
    "units": 0.0
-  },
-  "hr_ticket_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8503489821306651026,3027192832472514987",
-  "dk_ticket_link": "https://bucinamazin.github.io/desk-dashboard/parlay/dk.html?ids=0QA394236301%232389135710_13L42648Q1-1805106110Q20+0QA394234840%232389128331_13L42648Q1762411311Q20",
-  "ticket_links": {
-   "rule": "linebot1109p (user 2026-11-09 7:18 PM ET)",
-   "built_at": "2026-12-01T19:16:26-05:00",
-   "of": 5,
-   "valid_until": "2026-12-01 20:00 ET",
-   "note": "Whole-ticket links hold only legs whose game has not started and that have an exact, freshly verified book id. Rebuild before each push.",
-   "hr": {
-    "link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8503489821306651026,3027192832472514987",
-    "n": 2,
-    "legs_in": [
-     {
-      "text": "Buddy Hield 2+ Threes Made",
-      "hr_sid": "8503489821306651026",
-      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8503489821306651026",
-      "sport": "NBA",
-      "game": "NY @ CHI",
-      "start": "2026-12-01 20:00",
-      "i": 1,
-      "leg": "Buddy Hield 2+ Threes Made",
-      "capper": "@alexcaruso",
-      "live": "-475",
-      "hr_market": "Buddy Hield - Threes Made",
-      "hr_selection": "Over 1.5"
-     },
-     {
-      "text": "Rui Hachimura o5.5 Rebounds",
-      "hr_sid": "3027192832472514987",
-      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3027192832472514987",
-      "sport": "NBA",
-      "game": "LAC @ PHX",
-      "start": "2026-12-01 21:00",
-      "i": 3,
-      "leg": "Rui Hachimura o5.5 Rebounds",
-      "capper": "@panpotd",
-      "live": "-125",
-      "hr_market": "Rui Hachimura - Rebounds",
-      "hr_selection": "Over 5.5"
-     }
-    ],
-    "legs_out": [
-     {
-      "i": 0,
-      "leg": "Jarrett Allen 7+ Rebounds",
-      "capper": "@alexcaruso",
-      "game": "IND @ CLE",
-      "start": "2026-12-01 19:00",
-      "sport": "NBA",
-      "why": "game started at 7:00 PM ET (§24)"
-     },
-     {
-      "i": 2,
-      "leg": "Aaron Nesmith 1+ 3PM",
-      "capper": "@austinsprops",
-      "game": "IND @ CLE",
-      "start": "2026-12-01 19:00",
-      "sport": "NBA",
-      "why": "game started at 7:00 PM ET (§24)"
-     },
-     {
-      "i": 4,
-      "leg": "James Harden 10+ RA",
-      "capper": "@panpotd",
-      "game": "IND @ CLE",
-      "start": "2026-12-01 19:00",
-      "sport": "NBA",
-      "why": "game started at 7:00 PM ET (§24)"
-     }
-    ],
-    "format": "share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/<sid>,<sid>,..."
-   },
-   "dk": {
-    "link": "https://bucinamazin.github.io/desk-dashboard/parlay/dk.html?ids=0QA394236301%232389135710_13L42648Q1-1805106110Q20+0QA394234840%232389128331_13L42648Q1762411311Q20",
-    "n": 2,
-    "legs_in": [
-     {
-      "text": "Buddy Hield 2+ Threes Made",
-      "dk_sid": "0QA394236301#2389135710_13L42648Q1-1805106110Q20",
-      "dk_eid": "35109945",
-      "dk_link": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394236301%232389135710_13L42648Q1-1805106110Q20",
-      "sport": "NBA",
-      "game": "NY @ CHI",
-      "start": "2026-12-01 20:00",
-      "i": 1,
-      "leg": "Buddy Hield 2+ Threes Made",
-      "capper": "@alexcaruso",
-      "live": "-488",
-      "posted_dk": -488,
-      "dk_market": "Buddy Hield Three Pointers Made",
-      "dk_outcome": "2+"
-     },
-     {
-      "text": "Rui Hachimura o5.5 Rebounds",
-      "dk_sid": "0QA394234840#2389128331_13L42648Q1762411311Q20",
-      "dk_eid": "35109947",
-      "dk_link": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234840%232389128331_13L42648Q1762411311Q20",
-      "sport": "NBA",
-      "game": "LAC @ PHX",
-      "start": "2026-12-01 21:00",
-      "i": 3,
-      "leg": "Rui Hachimura o5.5 Rebounds",
-      "capper": "@panpotd",
-      "live": "-127",
-      "posted_dk": -127,
-      "dk_market": "Rui Hachimura Rebounds O/U",
-      "dk_outcome": "Over 5.5"
-     }
-    ],
-    "legs_out": [
-     {
-      "i": 0,
-      "leg": "Jarrett Allen 7+ Rebounds",
-      "capper": "@alexcaruso",
-      "game": "IND @ CLE",
-      "start": "2026-12-01 19:00",
-      "sport": "NBA",
-      "why": "game started at 7:00 PM ET (§24)"
-     },
-     {
-      "i": 2,
-      "leg": "Aaron Nesmith 1+ 3PM",
-      "capper": "@austinsprops",
-      "game": "IND @ CLE",
-      "start": "2026-12-01 19:00",
-      "sport": "NBA",
-      "why": "game started at 7:00 PM ET (§24)"
-     },
-     {
-      "i": 4,
-      "leg": "James Harden 10+ RA",
-      "capper": "@panpotd",
-      "game": "IND @ CLE",
-      "start": "2026-12-01 19:00",
-      "sport": "NBA",
-      "why": "game started at 7:00 PM ET (§24)"
-     }
-    ],
-    "format": "dk.html?ids=<id>+<id> -> dksb://sb/addbet/<id>+<id> (dkmulti1104)"
-   }
   },
   "uncounted_straights": [
    {
@@ -118549,16 +118481,16 @@
    {
     "date": "2026-11-08",
     "capper": "@alexcaruso",
-    "line": "Buddy Hield 2+ Threes Made",
-    "odds": -475,
+    "line": "Jarrett Allen 7+ Rebounds",
+    "odds": -425,
     "straight_counted": false,
     "straight_reason": "Not published in a Nov 8 heist.conv before kickoff (internal conversion only); excluded by Nov 8 6:57 PM ET user decision"
    },
    {
     "date": "2026-11-08",
-    "capper": "@panpotd",
-    "line": "Rui Hachimura o5.5 Rebounds",
-    "odds": -125,
+    "capper": "@alexcaruso",
+    "line": "Buddy Hield 2+ Threes Made",
+    "odds": -475,
     "straight_counted": false,
     "straight_reason": "Not published in a Nov 8 heist.conv before kickoff (internal conversion only); excluded by Nov 8 6:57 PM ET user decision"
    },
@@ -118572,9 +118504,9 @@
    },
    {
     "date": "2026-11-08",
-    "capper": "@alexcaruso",
-    "line": "Jarrett Allen 7+ Rebounds",
-    "odds": -425,
+    "capper": "@panpotd",
+    "line": "Rui Hachimura o5.5 Rebounds",
+    "odds": -125,
     "straight_counted": false,
     "straight_reason": "Not published in a Nov 8 heist.conv before kickoff (internal conversion only); excluded by Nov 8 6:57 PM ET user decision"
    },
@@ -118632,7 +118564,7 @@
  "big4_games_by_sport": {},
  "gameday": {
   "date": "2026-12-01",
-  "built": "2026-12-01 19:12 ET",
+  "built": "2026-12-01 19:22 ET",
   "picks": 25,
   "vetoes": [],
   "gaps": [
@@ -118649,8 +118581,8 @@
   ]
  },
  "dk": {
-  "fetched": "2026-12-01 19:00 ET",
-  "snapshots": 31,
+  "fetched": "2026-12-01 19:20 ET",
+  "snapshots": 33,
   "pregame_games": 165,
   "source": "DraftKings public sportsbook JSON (sportsbook-nash, dkusoh)",
   "coverage": {
@@ -118686,9 +118618,9 @@
   ]
  },
  "player_status": {
-  "built": "2026-12-01 07:12 PM ET",
+  "built": "2026-12-01 07:22 PM ET",
   "sources": {
-   "nba_official": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_07_00PM.pdf",
+   "nba_official": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_07_15PM.pdf",
    "espn": "site.api.espn.com/apis/site/v2/sports/*/injuries"
   },
   "players": [
@@ -118697,8 +118629,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jock Landale",
     "key": "jock landale"
@@ -118708,8 +118640,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Asa Newell",
     "key": "asa newell"
@@ -118719,8 +118651,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "CJ McCollum",
     "key": "cj mccollum"
@@ -118730,8 +118662,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Mouhamed Gueye",
     "key": "mouhamed gueye"
@@ -118741,8 +118673,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Henri Veesaar",
     "key": "henri veesaar"
@@ -118752,8 +118684,8 @@
     "team": "Brooklyn Nets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Moritz Wagner",
     "key": "moritz wagner"
@@ -118763,8 +118695,8 @@
     "team": "Brooklyn Nets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Nolan Traore",
     "key": "nolan traore"
@@ -118774,8 +118706,8 @@
     "team": "Charlotte Hornets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Dennis Schroder",
     "key": "dennis schroder"
@@ -118785,8 +118717,8 @@
     "team": "Charlotte Hornets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kon Knueppel",
     "key": "kon knueppel"
@@ -118796,8 +118728,8 @@
     "team": "Chicago Bulls",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Leonard Miller",
     "key": "leonard miller"
@@ -118807,8 +118739,8 @@
     "team": "Chicago Bulls",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Norman Powell",
     "key": "norman powell"
@@ -118818,8 +118750,8 @@
     "team": "Chicago Bulls",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Caleb Wilson",
     "key": "caleb wilson"
@@ -118829,8 +118761,8 @@
     "team": "Cleveland Cavaliers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "James Harden",
     "key": "james harden"
@@ -118840,8 +118772,8 @@
     "team": "Cleveland Cavaliers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Norchad Omier",
     "key": "norchad omier"
@@ -118851,8 +118783,8 @@
     "team": "Cleveland Cavaliers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Nae'Qwan Tomlin",
     "key": "naeqwan tomlin"
@@ -118862,8 +118794,8 @@
     "team": "Cleveland Cavaliers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Evan Mobley",
     "key": "evan mobley"
@@ -118873,8 +118805,8 @@
     "team": "Dallas Mavericks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Tobi Lawal",
     "key": "tobi lawal"
@@ -118884,8 +118816,8 @@
     "team": "Dallas Mavericks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Marcus Sasser",
     "key": "marcus sasser"
@@ -118895,8 +118827,8 @@
     "team": "Dallas Mavericks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Tarik Biberovic",
     "key": "tarik biberovic"
@@ -118906,8 +118838,8 @@
     "team": "Dallas Mavericks",
     "label": "Doubtful",
     "raw": "Doubtful",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Caleb Martin",
     "key": "caleb martin"
@@ -118917,8 +118849,8 @@
     "team": "Dallas Mavericks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Dereck Lively II",
     "key": "dereck lively"
@@ -118928,8 +118860,8 @@
     "team": "Denver Nuggets",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Christian Braun",
     "key": "christian braun"
@@ -118939,8 +118871,8 @@
     "team": "Denver Nuggets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Spencer Jones",
     "key": "spencer jones"
@@ -118950,8 +118882,8 @@
     "team": "Detroit Pistons",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jalen Duren",
     "key": "jalen duren"
@@ -118961,8 +118893,8 @@
     "team": "Detroit Pistons",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Cade Cunningham",
     "key": "cade cunningham"
@@ -118972,8 +118904,8 @@
     "team": "Detroit Pistons",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Paul Reed",
     "key": "paul reed"
@@ -118983,8 +118915,8 @@
     "team": "Detroit Pistons",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kevin Huerter",
     "key": "kevin huerter"
@@ -118994,8 +118926,8 @@
     "team": "Detroit Pistons",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Ebuka Okorie",
     "key": "ebuka okorie"
@@ -119005,8 +118937,8 @@
     "team": "Detroit Pistons",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Taurean Prince",
     "key": "taurean prince"
@@ -119016,8 +118948,8 @@
     "team": "Golden State Warriors",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Gui Santos",
     "key": "gui santos"
@@ -119027,8 +118959,8 @@
     "team": "Golden State Warriors",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Brandin Podziemski",
     "key": "brandin podziemski"
@@ -119038,8 +118970,8 @@
     "team": "Golden State Warriors",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "De'Anthony Melton",
     "key": "deanthony melton"
@@ -119049,8 +118981,8 @@
     "team": "Golden State Warriors",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Stephen Curry",
     "key": "stephen curry"
@@ -119060,8 +118992,8 @@
     "team": "Golden State Warriors",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kristaps Porzingis",
     "key": "kristaps porzingis"
@@ -119071,8 +119003,8 @@
     "team": "Golden State Warriors",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Moses Moody",
     "key": "moses moody"
@@ -119082,8 +119014,8 @@
     "team": "Golden State Warriors",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jimmy Butler III",
     "key": "jimmy butler"
@@ -119093,8 +119025,8 @@
     "team": "Houston Rockets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Isaiah Crawford",
     "key": "isaiah crawford"
@@ -119104,8 +119036,8 @@
     "team": "Houston Rockets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Fred VanVleet",
     "key": "fred vanvleet"
@@ -119115,8 +119047,8 @@
     "team": "Indiana Pacers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Johnny Furphy",
     "key": "johnny furphy"
@@ -119126,8 +119058,8 @@
     "team": "Indiana Pacers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Ben Sheppard",
     "key": "ben sheppard"
@@ -119137,8 +119069,8 @@
     "team": "LA Clippers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Yanic Konan Niederhauser",
     "key": "yanic konan niederhauser"
@@ -119148,8 +119080,8 @@
     "team": "LA Clippers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Bradley Beal",
     "key": "bradley beal"
@@ -119159,8 +119091,8 @@
     "team": "LA Clippers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jordan Miller",
     "key": "jordan miller"
@@ -119170,8 +119102,8 @@
     "team": "Los Angeles Lakers",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Matisse Thybulle",
     "key": "matisse thybulle"
@@ -119181,8 +119113,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Zach Edey",
     "key": "zach edey"
@@ -119192,8 +119124,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Scotty Pippen Jr.",
     "key": "scotty pippen"
@@ -119203,8 +119135,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Cameron Boozer",
     "key": "cameron boozer"
@@ -119214,8 +119146,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jerami Grant",
     "key": "jerami grant"
@@ -119225,8 +119157,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "GG Jackson",
     "key": "gg jackson"
@@ -119236,8 +119168,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Richie Saunders",
     "key": "richie saunders"
@@ -119247,8 +119179,8 @@
     "team": "Milwaukee Bucks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kasparas Jakucionis",
     "key": "kasparas jakucionis"
@@ -119258,8 +119190,8 @@
     "team": "Milwaukee Bucks",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaime Jaquez Jr.",
     "key": "jaime jaquez"
@@ -119269,8 +119201,8 @@
     "team": "Milwaukee Bucks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Myles Turner",
     "key": "myles turner"
@@ -119280,8 +119212,8 @@
     "team": "Minnesota Timberwolves",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "LaMelo Ball",
     "key": "lamelo ball"
@@ -119291,8 +119223,8 @@
     "team": "Minnesota Timberwolves",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaylen Clark",
     "key": "jaylen clark"
@@ -119302,8 +119234,8 @@
     "team": "Minnesota Timberwolves",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Donte DiVincenzo",
     "key": "donte divincenzo"
@@ -119313,8 +119245,8 @@
     "team": "Minnesota Timberwolves",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Anthony Edwards",
     "key": "anthony edwards"
@@ -119324,8 +119256,8 @@
     "team": "New Orleans Pelicans",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Yves Missi",
     "key": "yves missi"
@@ -119335,8 +119267,8 @@
     "team": "New Orleans Pelicans",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Bennedict Mathurin",
     "key": "bennedict mathurin"
@@ -119346,8 +119278,8 @@
     "team": "New Orleans Pelicans",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Herbert Jones",
     "key": "herbert jones"
@@ -119357,8 +119289,8 @@
     "team": "New Orleans Pelicans",
     "label": "Doubtful",
     "raw": "Doubtful",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Julian Reese",
     "key": "julian reese"
@@ -119368,8 +119300,8 @@
     "team": "New Orleans Pelicans",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Dejounte Murray",
     "key": "dejounte murray"
@@ -119379,8 +119311,8 @@
     "team": "New York Knicks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Josh Hart",
     "key": "josh hart"
@@ -119390,8 +119322,8 @@
     "team": "New York Knicks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jordan Clarkson",
     "key": "jordan clarkson"
@@ -119401,8 +119333,8 @@
     "team": "New York Knicks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Andre Drummond",
     "key": "andre drummond"
@@ -119412,8 +119344,8 @@
     "team": "Oklahoma City Thunder",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaylin Williams",
     "key": "jaylin williams"
@@ -119423,8 +119355,8 @@
     "team": "Oklahoma City Thunder",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jalen Williams",
     "key": "jalen williams"
@@ -119434,8 +119366,8 @@
     "team": "Oklahoma City Thunder",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Thomas Sorber",
     "key": "thomas sorber"
@@ -119445,8 +119377,8 @@
     "team": "Oklahoma City Thunder",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Cason Wallace",
     "key": "cason wallace"
@@ -119456,8 +119388,8 @@
     "team": "Oklahoma City Thunder",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Chet Holmgren",
     "key": "chet holmgren"
@@ -119467,8 +119399,8 @@
     "team": "Orlando Magic",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Paolo Banchero",
     "key": "paolo banchero"
@@ -119478,8 +119410,8 @@
     "team": "Orlando Magic",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Izaiyah Nelson",
     "key": "izaiyah nelson"
@@ -119489,8 +119421,8 @@
     "team": "Orlando Magic",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jonathan Isaac",
     "key": "jonathan isaac"
@@ -119500,8 +119432,8 @@
     "team": "Orlando Magic",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Noah Penda",
     "key": "noah penda"
@@ -119511,8 +119443,8 @@
     "team": "Philadelphia 76ers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Dean Wade",
     "key": "dean wade"
@@ -119522,8 +119454,8 @@
     "team": "Philadelphia 76ers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaylen Brown",
     "key": "jaylen brown"
@@ -119533,8 +119465,8 @@
     "team": "Philadelphia 76ers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Ariel Hukporti",
     "key": "ariel hukporti"
@@ -119544,8 +119476,8 @@
     "team": "Phoenix Suns",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Mark Williams",
     "key": "mark williams"
@@ -119555,8 +119487,8 @@
     "team": "Portland Trail Blazers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Robert Williams III",
     "key": "robert williams"
@@ -119566,8 +119498,8 @@
     "team": "Portland Trail Blazers",
     "label": "Questionable · not starting (projected)",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET + RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET + RotoWire NBA lineups (projected)",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Chris Youngblood",
     "key": "chris youngblood"
@@ -119578,7 +119510,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Yang Hansen",
     "key": "yang hansen"
@@ -119588,8 +119520,8 @@
     "team": "Portland Trail Blazers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Damian Lillard",
     "key": "damian lillard"
@@ -119599,8 +119531,8 @@
     "team": "Portland Trail Blazers",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Deni Avdija",
     "key": "deni avdija"
@@ -119610,8 +119542,8 @@
     "team": "Portland Trail Blazers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Vit Krejci",
     "key": "vit krejci"
@@ -119621,8 +119553,8 @@
     "team": "Portland Trail Blazers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Shaedon Sharpe",
     "key": "shaedon sharpe"
@@ -119665,8 +119597,8 @@
     "team": "San Antonio Spurs",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Stephon Castle",
     "key": "stephon castle"
@@ -119676,8 +119608,8 @@
     "team": "San Antonio Spurs",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Julian Champagnie",
     "key": "julian champagnie"
@@ -119687,8 +119619,8 @@
     "team": "San Antonio Spurs",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Tobias Harris",
     "key": "tobias harris"
@@ -119698,8 +119630,8 @@
     "team": "San Antonio Spurs",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jayden Quaintance",
     "key": "jayden quaintance"
@@ -119709,8 +119641,8 @@
     "team": "Toronto Raptors",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kawhi Leonard",
     "key": "kawhi leonard"
@@ -119720,8 +119652,8 @@
     "team": "Toronto Raptors",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "RJ Barrett",
     "key": "rj barrett"
@@ -119731,8 +119663,8 @@
     "team": "Utah Jazz",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Svi Mykhailiuk",
     "key": "svi mykhailiuk"
@@ -119742,8 +119674,8 @@
     "team": "Utah Jazz",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Lauri Markkanen",
     "key": "lauri markkanen"
@@ -119753,8 +119685,8 @@
     "team": "Utah Jazz",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaren Jackson Jr.",
     "key": "jaren jackson"
@@ -119809,7 +119741,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "T.J. McConnell",
     "key": "tj mcconnell"
@@ -119819,8 +119751,8 @@
     "team": "Cleveland Cavaliers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Zack Austin",
     "key": "zack austin"
@@ -119830,8 +119762,8 @@
     "team": "Cleveland Cavaliers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Ernest Udeh Jr.",
     "key": "ernest udeh"
@@ -119841,8 +119773,8 @@
     "team": "Memphis Grizzlies",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Karim Lopez",
     "key": "karim lopez"
@@ -119852,8 +119784,8 @@
     "team": "Philadelphia 76ers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Justin Edwards",
     "key": "justin edwards"
@@ -119863,8 +119795,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Rafael Castro",
     "key": "rafael castro"
@@ -119874,8 +119806,8 @@
     "team": "Atlanta Hawks",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jalen Wilson",
     "key": "jalen wilson"
@@ -119886,7 +119818,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Tre Donaldson",
     "key": "tre donaldson"
@@ -119897,7 +119829,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Simone Fontecchio",
     "key": "simone fontecchio"
@@ -119908,7 +119840,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Vladislav Goldin",
     "key": "vladislav goldin"
@@ -119919,7 +119851,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Andrew Wiggins",
     "key": "andrew wiggins"
@@ -119929,8 +119861,8 @@
     "team": "Chicago Bulls",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Tobe Awaka",
     "key": "tobe awaka"
@@ -119940,8 +119872,8 @@
     "team": "Chicago Bulls",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaylin Sellers",
     "key": "jaylin sellers"
@@ -119951,8 +119883,8 @@
     "team": "Houston Rockets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Quadir Copeland",
     "key": "quadir copeland"
@@ -119962,8 +119894,8 @@
     "team": "Houston Rockets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Julian Phillips",
     "key": "julian phillips"
@@ -119973,8 +119905,8 @@
     "team": "LA Clippers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Cam Christie",
     "key": "cam christie"
@@ -119984,8 +119916,8 @@
     "team": "LA Clippers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Nick Martinelli",
     "key": "nick martinelli"
@@ -119995,8 +119927,8 @@
     "team": "Utah Jazz",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jonas Aidoo",
     "key": "jonas aidoo"
@@ -120006,8 +119938,8 @@
     "team": "Utah Jazz",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kobe Bufkin",
     "key": "kobe bufkin"
@@ -120017,8 +119949,8 @@
     "team": "Utah Jazz",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Harrison Ingram",
     "key": "harrison ingram"
@@ -120029,7 +119961,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Joan Beringer",
     "key": "joan beringer"
@@ -120039,8 +119971,8 @@
     "team": "Portland Trail Blazers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Hansen Yang",
     "key": "hansen yang"
@@ -120050,8 +119982,8 @@
     "team": "Denver Nuggets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "DaRon Holmes II",
     "key": "daron holmes"
@@ -120061,8 +119993,8 @@
     "team": "Denver Nuggets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Bryce Hopkins",
     "key": "bryce hopkins"
@@ -120072,8 +120004,8 @@
     "team": "Denver Nuggets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Cam Whitmore",
     "key": "cam whitmore"
@@ -120083,8 +120015,8 @@
     "team": "Detroit Pistons",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Isaac Jones",
     "key": "isaac jones"
@@ -120094,8 +120026,8 @@
     "team": "Detroit Pistons",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Ugonna Onyenso",
     "key": "ugonna onyenso"
@@ -120105,8 +120037,8 @@
     "team": "Charlotte Hornets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Michael Ajayi",
     "key": "michael ajayi"
@@ -120116,8 +120048,8 @@
     "team": "Charlotte Hornets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Kylan Boswell",
     "key": "kylan boswell"
@@ -120127,8 +120059,8 @@
     "team": "Charlotte Hornets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "PJ Hall",
     "key": "pj hall"
@@ -120138,8 +120070,8 @@
     "team": "Boston Celtics",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Devin Carter",
     "key": "devin carter"
@@ -120149,8 +120081,8 @@
     "team": "Boston Celtics",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Dillon Mitchell",
     "key": "dillon mitchell"
@@ -120160,8 +120092,8 @@
     "team": "Brooklyn Nets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Joshua Jefferson",
     "key": "joshua jefferson"
@@ -120171,8 +120103,8 @@
     "team": "Brooklyn Nets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Drake Powell",
     "key": "drake powell"
@@ -120182,8 +120114,8 @@
     "team": "Brooklyn Nets",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Ben Saraf",
     "key": "ben saraf"
@@ -120193,8 +120125,8 @@
     "team": "Los Angeles Lakers",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Bronny James",
     "key": "bronny james"
@@ -120204,8 +120136,8 @@
     "team": "New Orleans Pelicans",
     "label": "Doubtful",
     "raw": "Doubtful",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Malik Dia",
     "key": "malik dia"
@@ -120215,8 +120147,8 @@
     "team": "New Orleans Pelicans",
     "label": "Questionable",
     "raw": "Questionable",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Jaron Pierre Jr.",
     "key": "jaron pierre"
@@ -120226,8 +120158,8 @@
     "team": "Orlando Magic",
     "label": "Out",
     "raw": "Out",
-    "src": "NBA official injury report 12/01/26 07:00 PM ET",
-    "posted": "2026-12-01 07:00 PM ET",
+    "src": "NBA official injury report 12/01/26 07:15 PM ET",
+    "posted": "2026-12-01 07:15 PM ET",
     "note": "",
     "name": "Colin Castleton",
     "key": "colin castleton"
@@ -123769,7 +123701,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Thomas Bryant",
     "key": "thomas bryant"
@@ -123780,7 +123712,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Khalifa Diop",
     "key": "khalifa diop"
@@ -123791,7 +123723,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Mario Hezonja",
     "key": "mario hezonja"
@@ -123802,7 +123734,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Riley Minix",
     "key": "riley minix"
@@ -123813,7 +123745,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Craig Porter Jr.",
     "key": "craig porter"
@@ -123824,7 +123756,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Tyrese Proctor",
     "key": "tyrese proctor"
@@ -123835,7 +123767,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Meleek Thomas",
     "key": "meleek thomas"
@@ -123846,7 +123778,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kobe Brown",
     "key": "kobe brown"
@@ -123857,7 +123789,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jay Huff",
     "key": "jay huff"
@@ -123868,7 +123800,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Quenton Jackson",
     "key": "quenton jackson"
@@ -123879,7 +123811,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Larry Nance Jr.",
     "key": "larry nance"
@@ -123890,7 +123822,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kelly Oubre Jr.",
     "key": "kelly oubre"
@@ -123901,7 +123833,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jalen Slawson",
     "key": "jalen slawson"
@@ -123912,7 +123844,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Braden Smith",
     "key": "braden smith"
@@ -123923,7 +123855,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Obi Toppin",
     "key": "obi toppin"
@@ -123934,7 +123866,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jarace Walker",
     "key": "jarace walker"
@@ -123945,7 +123877,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Adem Bona",
     "key": "adem bona"
@@ -123956,7 +123888,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kentavious Caldwell-Pope",
     "key": "kentavious caldwell pope"
@@ -123967,7 +123899,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Tacko Fall",
     "key": "tacko fall"
@@ -123978,7 +123910,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Caleb Love",
     "key": "caleb love"
@@ -123989,7 +123921,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Labaron Philon Jr.",
     "key": "labaron philon"
@@ -124000,7 +123932,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Rayan Rupert",
     "key": "rayan rupert"
@@ -124011,7 +123943,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Anfernee Simons",
     "key": "anfernee simons"
@@ -124022,7 +123954,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jabari Walker",
     "key": "jabari walker"
@@ -124033,7 +123965,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Taylor Hendricks",
     "key": "taylor hendricks"
@@ -124044,7 +123976,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Lawson Lovering",
     "key": "lawson lovering"
@@ -124055,7 +123987,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jahmai Mashack",
     "key": "jahmai mashack"
@@ -124066,7 +123998,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Quinten Post",
     "key": "quinten post"
@@ -124077,7 +124009,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Olivier-Maxence Prosper",
     "key": "olivier maxence prosper"
@@ -124088,7 +124020,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Javon Small",
     "key": "javon small"
@@ -124099,7 +124031,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "ESPN box score (starters)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Cam Spencer",
     "key": "cam spencer"
@@ -124110,7 +124042,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Ryan Conwell",
     "key": "ryan conwell"
@@ -124121,7 +124053,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Myron Gardner",
     "key": "myron gardner"
@@ -124132,7 +124064,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Tim Hardaway Jr.",
     "key": "tim hardaway"
@@ -124143,7 +124075,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Keshad Johnson",
     "key": "keshad johnson"
@@ -124154,7 +124086,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Nikola Jovic",
     "key": "nikola jovic"
@@ -124165,7 +124097,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Bobby Portis",
     "key": "bobby portis"
@@ -124176,7 +124108,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Nick Richards",
     "key": "nick richards"
@@ -124187,7 +124119,7 @@
     "label": "Not starting (confirmed)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (confirmed)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Dru Smith",
     "key": "dru smith"
@@ -124195,10 +124127,10 @@
    {
     "sp": "NBA",
     "team": "Atlanta Hawks",
-    "label": "Not starting (projected)",
+    "label": "Not starting (confirmed)",
     "raw": "bench",
-    "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "src": "RotoWire NBA lineups (confirmed)",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "RayJ Dennis",
     "key": "rayj dennis"
@@ -124206,10 +124138,10 @@
    {
     "sp": "NBA",
     "team": "Atlanta Hawks",
-    "label": "Not starting (projected)",
+    "label": "Not starting (confirmed)",
     "raw": "bench",
-    "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "src": "RotoWire NBA lineups (confirmed)",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Luguentz Dort",
     "key": "luguentz dort"
@@ -124217,10 +124149,10 @@
    {
     "sp": "NBA",
     "team": "Atlanta Hawks",
-    "label": "Not starting (projected)",
+    "label": "Not starting (confirmed)",
     "raw": "bench",
-    "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "src": "RotoWire NBA lineups (confirmed)",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Zuby Ejiofor",
     "key": "zuby ejiofor"
@@ -124228,10 +124160,10 @@
    {
     "sp": "NBA",
     "team": "Atlanta Hawks",
-    "label": "Not starting (projected)",
+    "label": "Not starting (confirmed)",
     "raw": "bench",
-    "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "src": "RotoWire NBA lineups (confirmed)",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Dorian Finney-Smith",
     "key": "dorian finney smith"
@@ -124239,10 +124171,10 @@
    {
     "sp": "NBA",
     "team": "Atlanta Hawks",
-    "label": "Not starting (projected)",
+    "label": "Not starting (confirmed)",
     "raw": "bench",
-    "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "src": "RotoWire NBA lineups (confirmed)",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Corey Kispert",
     "key": "corey kispert"
@@ -124250,10 +124182,10 @@
    {
     "sp": "NBA",
     "team": "Atlanta Hawks",
-    "label": "Not starting (projected)",
+    "label": "Not starting (confirmed)",
     "raw": "bench",
-    "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "src": "RotoWire NBA lineups (confirmed)",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Aaron Wiggins",
     "key": "aaron wiggins"
@@ -124264,7 +124196,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Nic Claxton",
     "key": "nic claxton"
@@ -124275,7 +124207,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Zach Collins",
     "key": "zach collins"
@@ -124286,7 +124218,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Noa Essengue",
     "key": "noa essengue"
@@ -124297,7 +124229,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jordan Hawkins",
     "key": "jordan hawkins"
@@ -124308,7 +124240,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Tre Jones",
     "key": "tre jones"
@@ -124319,7 +124251,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Orlando Robinson",
     "key": "orlando robinson"
@@ -124330,7 +124262,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Dailyn Swain",
     "key": "dailyn swain"
@@ -124341,7 +124273,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Patrick Williams",
     "key": "patrick williams"
@@ -124352,7 +124284,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Steven Adams",
     "key": "steven adams"
@@ -124363,7 +124295,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Bogdan Bogdanovic",
     "key": "bogdan bogdanovic"
@@ -124374,7 +124306,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Clint Capela",
     "key": "clint capela"
@@ -124385,7 +124317,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Tari Eason",
     "key": "tari eason"
@@ -124396,7 +124328,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Reed Sheppard",
     "key": "reed sheppard"
@@ -124407,7 +124339,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jae'Sean Tate",
     "key": "jaesean tate"
@@ -124418,7 +124350,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Bruce Thornton",
     "key": "bruce thornton"
@@ -124429,7 +124361,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Oscar Tshiebwe",
     "key": "oscar tshiebwe"
@@ -124440,7 +124372,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kyle Anderson",
     "key": "kyle anderson"
@@ -124451,7 +124383,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jamison Battle",
     "key": "jamison battle"
@@ -124462,7 +124394,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Nate Bittle",
     "key": "nate bittle"
@@ -124473,7 +124405,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jaden Bradley",
     "key": "jaden bradley"
@@ -124484,7 +124416,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Trayce Jackson-Davis",
     "key": "trayce jackson davis"
@@ -124495,7 +124427,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Alijah Martin",
     "key": "alijah martin"
@@ -124506,7 +124438,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kevin McCullar Jr.",
     "key": "kevin mccullar"
@@ -124517,7 +124449,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Collin Murray-Boyles",
     "key": "collin murray boyles"
@@ -124528,7 +124460,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jamal Shead",
     "key": "jamal shead"
@@ -124539,7 +124471,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Malachi Smith",
     "key": "malachi smith"
@@ -124550,7 +124482,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jamaree Bouyea",
     "key": "jamaree bouyea"
@@ -124561,7 +124493,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Ryan Dunn",
     "key": "ryan dunn"
@@ -124572,7 +124504,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Rasheer Fleming",
     "key": "rasheer fleming"
@@ -124583,7 +124515,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Collin Gillespie",
     "key": "collin gillespie"
@@ -124594,7 +124526,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jordan Goodwin",
     "key": "jordan goodwin"
@@ -124605,7 +124537,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Luke Kennard",
     "key": "luke kennard"
@@ -124616,7 +124548,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Khaman Maluach",
     "key": "khaman maluach"
@@ -124627,7 +124559,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Koa Peat",
     "key": "koa peat"
@@ -124638,7 +124570,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Duop Reath",
     "key": "duop reath"
@@ -124649,7 +124581,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Pat Spencer",
     "key": "pat spencer"
@@ -124660,7 +124592,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Drew Timme",
     "key": "drew timme"
@@ -124671,7 +124603,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Gradey Dick",
     "key": "gradey dick"
@@ -124682,7 +124614,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kris Dunn",
     "key": "kris dunn"
@@ -124693,7 +124625,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Isaiah Jackson",
     "key": "isaiah jackson"
@@ -124704,7 +124636,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Baba Miller",
     "key": "baba miller"
@@ -124715,7 +124647,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jalen Pickett",
     "key": "jalen pickett"
@@ -124726,7 +124658,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Kobe Sanders",
     "key": "kobe sanders"
@@ -124737,7 +124669,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Max Strus",
     "key": "max strus"
@@ -124748,7 +124680,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Keaton Wagler",
     "key": "keaton wagler"
@@ -124759,7 +124691,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Blake Wesley",
     "key": "blake wesley"
@@ -124770,7 +124702,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Branden Carlson",
     "key": "branden carlson"
@@ -124781,7 +124713,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Scoot Henderson",
     "key": "scoot henderson"
@@ -124792,7 +124724,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jrue Holiday",
     "key": "jrue holiday"
@@ -124803,7 +124735,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Jayson Kent",
     "key": "jayson kent"
@@ -124814,7 +124746,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Micah Potter",
     "key": "micah potter"
@@ -124825,7 +124757,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "John Tonje",
     "key": "john tonje"
@@ -124836,7 +124768,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Johni Broome",
     "key": "johni broome"
@@ -124847,7 +124779,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Isaiah Evans",
     "key": "isaiah evans"
@@ -124858,7 +124790,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Bones Hyland",
     "key": "bones hyland"
@@ -124869,7 +124801,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Trey Lyles",
     "key": "trey lyles"
@@ -124880,7 +124812,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Zyon Pullin",
     "key": "zyon pullin"
@@ -124891,7 +124823,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Cody Williams",
     "key": "cody williams"
@@ -124902,7 +124834,7 @@
     "label": "Not starting (projected)",
     "raw": "bench",
     "src": "RotoWire NBA lineups (projected)",
-    "posted": "2026-12-01 07:12 PM ET",
+    "posted": "2026-12-01 07:22 PM ET",
     "note": "",
     "name": "Rocco Zikarsky",
     "key": "rocco zikarsky"
@@ -314449,7 +314381,7 @@
        "dk_sid": "0QA394123585#2388526143_13L92483Q1-731199202Q20",
        "dk_eid": "35119783",
        "dk_link": "https://sportsbook.draftkings.com/event/35119783?outcomes=0QA394123585%232388526143_13L92483Q1-731199202Q20",
-       "dk_live": "-113",
+       "dk_live": "-117",
        "dk_absent": null,
        "res": "Pending"
       }
@@ -314471,7 +314403,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8930770565751505327",
       "odds": null,
       "fingerprint": "3576ea3c762fceeeb29d",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|d6cca0ba4f0fc1ec90df7af1645a351fc25df18bd46ef9d43075eed9f310e19d",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314484,7 +314416,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119783?outcomes=0QA394123585%232388526143_13L92483Q1-731199202Q20",
       "odds": null,
       "fingerprint": "306709cc8d728677e17b",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|d6cca0ba4f0fc1ec90df7af1645a351fc25df18bd46ef9d43075eed9f310e19d",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314554,7 +314486,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3931875713533215141",
       "odds": null,
       "fingerprint": "95bb5aefc6d4ac95b7b2",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|8b3c1064cf4e433b8329d780eb63453f697c84fb0127ce527bc0bf504db72174",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314567,7 +314499,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119782?outcomes=0QA394123591%232388526445_13L92483Q1-491647224Q20",
       "odds": null,
       "fingerprint": "5453801e814a34d71f1c",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|8b3c1064cf4e433b8329d780eb63453f697c84fb0127ce527bc0bf504db72174",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314637,7 +314569,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2442986039005020585",
       "odds": null,
       "fingerprint": "c01caba8cd06b26dc324",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|22fead0ac71e1e30128f09adfec1000103cc8a6c681045211a3035ec63591e7e",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314650,7 +314582,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119780?outcomes=0QA394123589%232388526663_13L92483Q12084889654Q20",
       "odds": null,
       "fingerprint": "e174805f886bfb32f93b",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|22fead0ac71e1e30128f09adfec1000103cc8a6c681045211a3035ec63591e7e",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314690,7 +314622,7 @@
        "status": "Pending",
        "legs": [],
        "fam": "Spread",
-       "hr_why": "Unverified link: market or line not offered on Hard Rock right now",
+       "hr_why": "Unverified link: no Hard Rock event found for this player/team",
        "hr_sid": null,
        "hr_link": null,
        "hr_absent": false,
@@ -314860,7 +314792,7 @@
        "dk_sid": "0QA394123588#2388779625_13L92483Q1-1148709066Q20",
        "dk_eid": "35119781",
        "dk_link": "https://sportsbook.draftkings.com/event/35119781?outcomes=0QA394123588%232388779625_13L92483Q1-1148709066Q20",
-       "dk_live": "-104",
+       "dk_live": "-100",
        "dk_absent": null,
        "res": "Pending"
       }
@@ -314882,7 +314814,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5091954054215631275",
       "odds": null,
       "fingerprint": "cadb040f72d15d2c9681",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|41719a223c3c8f39e09d9354e52340883261cd22b55cbbd710e670b881c9e9e4",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314895,7 +314827,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119781?outcomes=0QA394123588%232388779625_13L92483Q1-1148709066Q20",
       "odds": null,
       "fingerprint": "b50405c2c02fb3193183",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|41719a223c3c8f39e09d9354e52340883261cd22b55cbbd710e670b881c9e9e4",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314965,7 +314897,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6305163221261222312",
       "odds": null,
       "fingerprint": "3459079f9bcb740329ad",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|6fed3e186149e9d6a4e72265a4b152ad768f9ca5404fe066fbf6f449d8a03ae0",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -314978,7 +314910,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119838?outcomes=0QA394144070%232388641139_13L92483Q1-2096441615Q20",
       "odds": null,
       "fingerprint": "c4616478a388339b686f",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|6fed3e186149e9d6a4e72265a4b152ad768f9ca5404fe066fbf6f449d8a03ae0",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315048,7 +314980,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6003802600730919325",
       "odds": null,
       "fingerprint": "42accccc84418d3b0b28",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|b5b8bec4d9d6d4ad6206773cb1976e01ac9f4160d66eee64d1eaae244dc33580",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315061,7 +314993,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119843?outcomes=0QA394178919%232388794954_13L92483Q11999985487Q20",
       "odds": null,
       "fingerprint": "8892c37769e892ab2671",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|b5b8bec4d9d6d4ad6206773cb1976e01ac9f4160d66eee64d1eaae244dc33580",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315131,7 +315063,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8506778240468255147",
       "odds": null,
       "fingerprint": "51c0b8fe664c2e23f5a7",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|26ddc7be1a9e767fc49dba882b903e95848f01a6c6cbe25bb80a17371c158241",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315144,7 +315076,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119851?outcomes=0QA394136886%232388627332_13L92483Q12026074166Q20",
       "odds": null,
       "fingerprint": "0878d91e4239d1c81664",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|26ddc7be1a9e767fc49dba882b903e95848f01a6c6cbe25bb80a17371c158241",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315270,12 +315202,13 @@
        "hr_live": "-125",
        "hr_absent": null,
        "hr_now": "-125",
-       "dk_sid": "0QA394234995#2389128819_13L42648Q1-550428997Q20",
+       "dk_sid": null,
        "dk_eid": "35109947",
-       "dk_link": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234995%232389128819_13L42648Q1-550428997Q20",
+       "dk_link": null,
        "dk_live": "-138",
-       "dk_absent": null,
-       "res": "Pending"
+       "dk_absent": false,
+       "res": "Pending",
+       "dk_why": "Unverified link: unverified: DK Predictions resolver returned nothing for this id (resolver call failed: URLError: <urlopen error timed out>)"
       }
      }
     ],
@@ -315295,23 +315228,23 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7346124382758109601",
       "odds": null,
       "fingerprint": "edf3eaff874b80b81646",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|cbf376d89c2cea20c5d0e058d2f41a3b0179e4dcb0dd654f90009ab9a9dcca76",
       "absent": false,
       "audit_verdict": "VERIFIED"
      },
      "dk": {
-      "state": "VERIFIED",
-      "reason": "",
-      "sid": "0QA394234995#2389128819_13L42648Q1-550428997Q20",
-      "event_id": "35109947",
-      "url": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234995%232389128819_13L42648Q1-550428997Q20",
+      "state": "UNVERIFIED",
+      "reason": "Unavailable on DK: DK Predictions resolver returned nothing for this id (resolver call failed: URLError: <urlopen error timed out>)",
+      "sid": null,
+      "event_id": null,
+      "url": null,
       "odds": null,
-      "fingerprint": "fbe3bed559b20b2d1272",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "fingerprint": null,
+      "verified_at_et": null,
       "audit_path": ".heist_original_links.items.original|v1|cbf376d89c2cea20c5d0e058d2f41a3b0179e4dcb0dd654f90009ab9a9dcca76",
       "absent": false,
-      "audit_verdict": "VERIFIED"
+      "audit_verdict": null
      }
     },
     "analyst": null
@@ -315356,7 +315289,7 @@
        "dk_sid": "0QA394237514#2389143795_13L42648Q11928712016Q20",
        "dk_eid": "35109945",
        "dk_link": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394237514%232389143795_13L42648Q11928712016Q20",
-       "dk_live": "-117",
+       "dk_live": "-113",
        "dk_absent": null,
        "res": "Pending"
       }
@@ -315378,7 +315311,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2426093230402699666",
       "odds": null,
       "fingerprint": "5f104fbb2f25129f0729",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|edea04c30a96fc7b5382eb9b751438d0f54b063c5bcb5dec0117334ec57a6e82",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315391,7 +315324,7 @@
       "url": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394237514%232389143795_13L42648Q11928712016Q20",
       "odds": null,
       "fingerprint": "3a814278109c12b0ff0a",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|edea04c30a96fc7b5382eb9b751438d0f54b063c5bcb5dec0117334ec57a6e82",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315541,7 +315474,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1557182942971822510",
       "odds": null,
       "fingerprint": "07fe7c27aec12fe9ef81",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|c5fc1967d40a2855e91a9f943157b3ddd90df357353792eb5779ab564f589a3f",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315678,19 +315611,19 @@
        "hr_sid": "2198867607650697648",
        "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2198867607650697648",
        "hr_live": {
-        "label": "Live HR price +105 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "+105",
-        "at": "2026-12-01T19:16:47-05:00",
-        "paused": false
+        "label": "Live HR price +130 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
+        "price": "+130",
+        "at": "2026-12-01T19:27:15-05:00",
+        "paused": true
        },
        "hr_absent": null,
        "hr_live_label": {
-        "label": "Live HR price +105 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "+105",
-        "at": "2026-12-01T19:16:47-05:00",
-        "paused": false
+        "label": "Live HR price +130 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
+        "price": "+130",
+        "at": "2026-12-01T19:27:15-05:00",
+        "paused": true
        },
-       "hr_now": "-105",
+       "hr_now": "+115",
        "dk_why": "Unverified link: player/market not on DraftKings Predictions",
        "dk_sid": null,
        "dk_link": null,
@@ -315771,19 +315704,19 @@
        "hr_sid": "1767680104045085104",
        "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1767680104045085104",
        "hr_live": {
-        "label": "Live HR price -115 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-115",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price +115 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "+115",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
        "hr_absent": null,
        "hr_live_label": {
-        "label": "Live HR price -115 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-115",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price +115 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "+115",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
-       "hr_now": "-135",
+       "hr_now": "+105",
        "dk_why": "Unverified link: player/market not on DraftKings Predictions",
        "dk_sid": null,
        "dk_link": null,
@@ -315891,7 +315824,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4596553372888334761",
       "odds": null,
       "fingerprint": "91006708f32b7cebb7a9",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|cd2b0186c91effedf40ff81ec85e0bc386ce395652fd13d9596be6dc115d76b3",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315904,7 +315837,7 @@
       "url": "https://sportsbook.draftkings.com/event/35106863?outcomes=0QA394314592%232389421711_13L42133Q11726824154Q20",
       "odds": null,
       "fingerprint": "0f7b0fe1e338a48de377",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|cd2b0186c91effedf40ff81ec85e0bc386ce395652fd13d9596be6dc115d76b3",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315974,7 +315907,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/9218841432186552746",
       "odds": null,
       "fingerprint": "1e227490ec4d63a2d237",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|722a3a19eedfbde23a59f334f59eb8815aeb045c60d838219d646b766a5a9983",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -315987,7 +315920,7 @@
       "url": "https://sportsbook.draftkings.com/event/35106861?outcomes=0QA394276182%232389290394_13L42133Q11726824154Q20",
       "odds": null,
       "fingerprint": "6fe99e5cba449c274515",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|722a3a19eedfbde23a59f334f59eb8815aeb045c60d838219d646b766a5a9983",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316030,19 +315963,19 @@
        "hr_sid": "4692649090354381228",
        "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4692649090354381228",
        "hr_live": {
-        "label": "Live HR price -135 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-135",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price -650 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "-650",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
        "hr_absent": null,
        "hr_live_label": {
-        "label": "Live HR price -135 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-135",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price -650 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "-650",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
-       "hr_now": "-140",
+       "hr_now": "-135",
        "dk_why": "Unverified link: game already started (DraftKings Predictions market closed)",
        "dk_sid": null,
        "dk_link": null,
@@ -316150,7 +316083,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2602931266426896803",
       "odds": null,
       "fingerprint": "16e059d3e2ec01ef51c1",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|0a91ed8d7678d9c34e69e8019106ad63afaa39169811e54001ad83997481802d",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316163,7 +316096,7 @@
       "url": "https://sportsbook.draftkings.com/event/35106870?outcomes=0QA394106451%232388458884_13L42133Q1-1024569148Q20",
       "odds": null,
       "fingerprint": "ba84fb116217e494e982",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|0a91ed8d7678d9c34e69e8019106ad63afaa39169811e54001ad83997481802d",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316206,19 +316139,19 @@
        "hr_sid": "2912160293887017381",
        "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2912160293887017381",
        "hr_live": {
-        "label": "Live HR price -170 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-170",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price -300 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "-300",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
        "hr_absent": null,
        "hr_live_label": {
-        "label": "Live HR price -170 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-170",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price -300 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "-300",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
-       "dk_why": "Unverified link: line/side not offered on DraftKings Predictions right now (DK has Over 9.5, 6+, 7+, 8+, 10+, 11+, 12+, 13+, not Over 8.5)",
+       "dk_why": "Unverified link: game already started (DraftKings Predictions market closed)",
        "dk_sid": null,
        "dk_link": null,
        "dk_absent": false,
@@ -316337,7 +316270,7 @@
       "url": "https://sportsbook.draftkings.com/event/35109946?outcomes=0QA394241304%232389354751_13L42648Q1-785141123Q20",
       "odds": null,
       "fingerprint": "b15c2f651510d6ad8852",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|1ef52a3657c35d7b7e76431de15918e95ae3afeff29dc128239c2e5fd09419d9",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316406,7 +316339,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7586617086473011614",
       "odds": null,
       "fingerprint": "99e6416d067f8f16ad28",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|c4ea2b9b77786217630c18ffe6d2f2d5999ce100a25aed5b1328cbc6e88371d0",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316419,7 +316352,7 @@
       "url": "https://sportsbook.draftkings.com/event/35109948?outcomes=0QA394257743%232389227109_13L42648Q1234198304Q20",
       "odds": null,
       "fingerprint": "0b137dc3d8e93762e76d",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|c4ea2b9b77786217630c18ffe6d2f2d5999ce100a25aed5b1328cbc6e88371d0",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316488,7 +316421,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3552907930919633298",
       "odds": null,
       "fingerprint": "793fc42104cfb91cbd48",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|cdab904a42942c8a79f0b70f2986e9a0c99cbb049e1f1538ae015983a7a0abab",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316501,7 +316434,7 @@
       "url": "https://sportsbook.draftkings.com/event/35109945?outcomes=0QA394236301%232389135675_13L42648Q1-867848430Q20",
       "odds": null,
       "fingerprint": "d9de798097163fcb01e8",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|cdab904a42942c8a79f0b70f2986e9a0c99cbb049e1f1538ae015983a7a0abab",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316544,16 +316477,16 @@
        "hr_sid": "6114246321095442854",
        "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6114246321095442854",
        "hr_live": {
-        "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-125",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price +110 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "+110",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
        "hr_absent": null,
        "hr_live_label": {
-        "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged)",
-        "price": "-125",
-        "at": "2026-12-01T19:16:47-05:00",
+        "label": "Live HR price +110 as of 19:27 ET (game started; posted odds unchanged)",
+        "price": "+110",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": false
        },
        "dk_why": "Unverified link: game already started (DraftKings Predictions market closed)",
@@ -316663,7 +316596,7 @@
       "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3027192832472514987",
       "odds": null,
       "fingerprint": "05fbce4ad3a73ee3d9da",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|c908655dd6c3d73b098436dc3fac466d1466e0025213376056dd4daed8fc1589",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316676,7 +316609,7 @@
       "url": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234840%232389128331_13L42648Q1762411311Q20",
       "odds": null,
       "fingerprint": "7622470cccc67dc3a19e",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|c908655dd6c3d73b098436dc3fac466d1466e0025213376056dd4daed8fc1589",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -316719,16 +316652,16 @@
        "hr_sid": "6524183534479999393",
        "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6524183534479999393",
        "hr_live": {
-        "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged) (market paused)",
+        "label": "Live HR price -125 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
         "price": "-125",
-        "at": "2026-12-01T19:16:47-05:00",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": true
        },
        "hr_absent": null,
        "hr_live_label": {
-        "label": "Live HR price -125 as of 19:16 ET (game started; posted odds unchanged) (market paused)",
+        "label": "Live HR price -125 as of 19:27 ET (game started; posted odds unchanged) (market paused)",
         "price": "-125",
-        "at": "2026-12-01T19:16:47-05:00",
+        "at": "2026-12-01T19:27:15-05:00",
         "paused": true
        },
        "hr_now": "-125",
@@ -316809,10 +316742,11 @@
        "status": "Pending",
        "legs": [],
        "fam": "Spread",
-       "hr_why": "Unverified link: no Hard Rock event found for this player/team",
-       "hr_sid": null,
-       "hr_link": null,
-       "hr_absent": false,
+       "hr_sid": "4035450181316116900",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4035450181316116900",
+       "hr_live": "-125",
+       "hr_absent": null,
+       "hr_now": "-125",
        "dk_sid": "0QA394149992#2388674075_13L92483Q1946865700Q20",
        "dk_eid": "35119848",
        "dk_link": "https://sportsbook.draftkings.com/event/35119848?outcomes=0QA394149992%232388674075_13L92483Q1946865700Q20",
@@ -316831,17 +316765,17 @@
     },
     "books": {
      "hr": {
-      "state": "UNVERIFIED",
-      "reason": "Unavailable on HR: no Hard Rock event found for this player/team",
-      "sid": null,
+      "state": "VERIFIED",
+      "reason": "",
+      "sid": "4035450181316116900",
       "event_id": null,
-      "url": null,
+      "url": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4035450181316116900",
       "odds": null,
-      "fingerprint": null,
-      "verified_at_et": null,
+      "fingerprint": "414a763f6aed90f507fc",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|180a415c8e54f796db32f81979d45dedf30ee8024cf712444725e6032ba79d68",
       "absent": false,
-      "audit_verdict": null
+      "audit_verdict": "VERIFIED"
      },
      "dk": {
       "state": "VERIFIED",
@@ -316851,7 +316785,7 @@
       "url": "https://sportsbook.draftkings.com/event/35119848?outcomes=0QA394149992%232388674075_13L92483Q1946865700Q20",
       "odds": null,
       "fingerprint": "f213dbe65867e50dc006",
-      "verified_at_et": "2026-12-01T19:17:05-05:00",
+      "verified_at_et": "2026-12-01T19:27:56-05:00",
       "audit_path": ".heist_original_links.items.original|v1|180a415c8e54f796db32f81979d45dedf30ee8024cf712444725e6032ba79d68",
       "absent": false,
       "audit_verdict": "VERIFIED"
@@ -404187,6 +404121,126 @@
      "scope": "personal_heist_alt",
      "enabled": true
     }
+   },
+   "personal-alt|v1|c6ff8bb97b809d7331b8d70e4222d0a6bfb31ed18635a3ffa9f305318de30c98": {
+    "personal_id": "personal-alt|v1|c6ff8bb97b809d7331b8d70e4222d0a6bfb31ed18635a3ffa9f305318de30c98",
+    "owner": "personal",
+    "product": "heist_alt",
+    "date": "2026-12-01",
+    "pick": "Buddy Hield 2+ Threes Made",
+    "odds_raw": "-475",
+    "sport": "NBA",
+    "game": "NY @ CHI",
+    "origin_original_ids": [],
+    "origin_attribution_raw": "@alexcaruso · Buddy Hield Over 2.5 Threes Made",
+    "origin_capper_id": "@alexcaruso",
+    "origin_pick_raw": "Buddy Hield Over 2.5 Threes Made",
+    "conversion_changed": true,
+    "conversion_selection_id": "8503489821306651026",
+    "migration_state": "new_personal",
+    "selected_at_et": "2026-12-01T19:21:49-05:00",
+    "start_time_et": "2026-12-01T20:00:00-05:00",
+    "game_state_at_selection": "pre",
+    "grade": {
+     "result": "Pending",
+     "detail": "",
+     "reason": "no graded Heist record row yet",
+     "evidence": null,
+     "revision": 0
+    },
+    "books": {
+     "hr": {
+      "state": "UNVERIFIED",
+      "reason": "Unavailable: no fresh exact-match evidence in offline preparation",
+      "sid": null,
+      "event_id": null,
+      "url": null,
+      "odds": null,
+      "fingerprint": null,
+      "verified_at_et": null,
+      "audit_path": null,
+      "absent": false,
+      "audit_verdict": null
+     },
+     "dk": {
+      "state": "UNVERIFIED",
+      "reason": "Unavailable: no fresh exact-match evidence in offline preparation",
+      "sid": null,
+      "event_id": null,
+      "url": null,
+      "odds": null,
+      "fingerprint": null,
+      "verified_at_et": null,
+      "audit_path": null,
+      "absent": false,
+      "audit_verdict": null
+     }
+    },
+    "legacy_row": null,
+    "counting": {
+     "scope": "personal_heist_alt",
+     "enabled": true
+    }
+   },
+   "personal-alt|v1|4fcb0ce97b9ed03d2dbfd81782557e90a569abb763b9522f0312e0cfac8b8202": {
+    "personal_id": "personal-alt|v1|4fcb0ce97b9ed03d2dbfd81782557e90a569abb763b9522f0312e0cfac8b8202",
+    "owner": "personal",
+    "product": "heist_alt",
+    "date": "2026-12-01",
+    "pick": "Rui Hachimura o5.5 Rebounds",
+    "odds_raw": "-125",
+    "sport": "NBA",
+    "game": "LAC @ PHX",
+    "origin_original_ids": [],
+    "origin_attribution_raw": "@panpotd · Rui Hachimura O 5.5 Rebounds",
+    "origin_capper_id": "@panpotd",
+    "origin_pick_raw": "Rui Hachimura O 5.5 Rebounds",
+    "conversion_changed": false,
+    "conversion_selection_id": "3027192832472514987",
+    "migration_state": "new_personal",
+    "selected_at_et": "2026-12-01T19:21:49-05:00",
+    "start_time_et": "2026-12-01T21:00:00-05:00",
+    "game_state_at_selection": "pre",
+    "grade": {
+     "result": "Pending",
+     "detail": "",
+     "reason": "no graded Heist record row yet",
+     "evidence": null,
+     "revision": 0
+    },
+    "books": {
+     "hr": {
+      "state": "UNVERIFIED",
+      "reason": "Unavailable: no fresh exact-match evidence in offline preparation",
+      "sid": null,
+      "event_id": null,
+      "url": null,
+      "odds": null,
+      "fingerprint": null,
+      "verified_at_et": null,
+      "audit_path": null,
+      "absent": false,
+      "audit_verdict": null
+     },
+     "dk": {
+      "state": "UNVERIFIED",
+      "reason": "Unavailable: no fresh exact-match evidence in offline preparation",
+      "sid": null,
+      "event_id": null,
+      "url": null,
+      "odds": null,
+      "fingerprint": null,
+      "verified_at_et": null,
+      "audit_path": null,
+      "absent": false,
+      "audit_verdict": null
+     }
+    },
+    "legacy_row": null,
+    "counting": {
+     "scope": "personal_heist_alt",
+     "enabled": true
+    }
    }
   },
   "active_totals": {
@@ -404194,9 +404248,9 @@
    "L": 42,
    "P": 0,
    "Void": 1,
-   "Pending": 33,
+   "Pending": 35,
    "Unavailable": 0,
-   "rows": 172
+   "rows": 174
   },
   "proposed_legacy_totals": {
    "W": 0,
@@ -404540,11 +404594,11 @@
     "game": "",
     "hr_sid": "7346124382758109601",
     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7346124382758109601",
-    "dk_sid": "0QA394234995#2389128819_13L42648Q1-550428997Q20",
+    "dk_sid": null,
     "dk_eid": "35109947",
-    "dk_link": "https://sportsbook.draftkings.com/event/35109947?outcomes=0QA394234995%232389128819_13L42648Q1-550428997Q20",
+    "dk_link": null,
     "hr_absent": null,
-    "dk_absent": null,
+    "dk_absent": false,
     "bk_start": "2026-12-01T21:00:00-05:00",
     "bk_start_src": "espn teams",
     "link_status": "linked",
@@ -404555,10 +404609,11 @@
       "reason": ""
      },
      "dk": {
-      "status": "linked",
-      "reason": ""
+      "status": "lookup_failed",
+      "reason": "unverified link"
      }
-    }
+    },
+    "dk_why": "Unverified link: unverified: DK Predictions resolver returned nothing for this id (resolver call failed: URLError: <urlopen error timed out>)"
    },
    "original|v1|edea04c30a96fc7b5382eb9b751438d0f54b063c5bcb5dec0117334ec57a6e82": {
     "original_id": "original|v1|edea04c30a96fc7b5382eb9b751438d0f54b063c5bcb5dec0117334ec57a6e82",
@@ -404997,19 +405052,21 @@
     "date": "2026-12-01",
     "sport": "NCAAM",
     "game": "",
+    "hr_sid": "4035450181316116900",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4035450181316116900",
     "dk_sid": "0QA394149992#2388674075_13L92483Q1946865700Q20",
     "dk_eid": "35119848",
     "dk_link": "https://sportsbook.draftkings.com/event/35119848?outcomes=0QA394149992%232388674075_13L92483Q1946865700Q20",
+    "hr_absent": null,
     "dk_absent": null,
-    "hr_why": "no Hard Rock event found for this player/team",
     "bk_start": "2026-12-01T21:30:00-05:00",
     "bk_start_src": "espn teams",
     "link_status": "linked",
     "link_reason": "",
     "link_books": {
      "hr": {
-      "status": "lookup_failed",
-      "reason": "no game match"
+      "status": "linked",
+      "reason": ""
      },
      "dk": {
       "status": "linked",
@@ -405060,7 +405117,7 @@
   "schema": "legswap1110",
   "preview": false,
   "date": "2026-12-01",
-  "built_at": "2026-12-01T19:15:10-05:00",
+  "built_at": "2026-12-01T19:24:20-05:00",
   "tickets": [
    "2026-12-01|alt250|NBA|1",
    "2026-12-01|alt250|NHL|1",
@@ -408058,7 +408115,7 @@
          "v": 0,
          "pending": 0
         },
-        "explanation": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -6.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
+        "explanation": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -5.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
         "explanation_collapsed": true
        }
       ],
@@ -408467,7 +408524,7 @@
          "v": 0,
          "pending": 0
         },
-        "explanation": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -6.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
+        "explanation": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -5.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
         "explanation_collapsed": true
        }
       ],
@@ -409100,7 +409157,7 @@
          "v": 0,
          "pending": 1
         },
-        "explanation": "Volume: min L5 38,26,38,32,26 | Hit: 10/10 at line, 5/5 (L10 avg 2.4 vs 0.5 line) · H2H vs CLE at O0.5: n/a. Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: CLE 16/30 vs rebounds (53.1/g allowed, TeamRankings; 1 = best for the over, neutral). Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It hit in all of the last 10, but at this price one miss costs a lot.",
+        "explanation": "Volume: min L5 38,26,38,32,26 | Hit: 10/10 at line, 5/5 (L10 avg 2.4 vs 0.5 line) · H2H vs CLE at O0.5: n/a. Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: CLE 16/30 vs rebounds (53.1/g allowed, TeamRankings; 1 = best for the over, neutral). Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It hit in all of the last 10, but at this price one miss costs a lot.",
         "explanation_collapsed": true
        },
        {
@@ -409117,7 +409174,7 @@
          "v": 0,
          "pending": 1
         },
-        "explanation": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -6.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
+        "explanation": "Volume: min L5 36,31,32,31,36 | Hit: 9/10 at line, 4/5 (L10 avg 1.1 vs 0.5 line) · H2H vs TOR at O0.5: n/a. Usage: USG L5 27.3% / L10 27.4% (USG ESPN box thru 12/01; as of 12/01 4:32 PM ET). Matchup: TOR 24/30 vs 3PM (12.3/g allowed, TeamRankings; 1 = best for the over, unfavorable). Context: HOU -5.5 / O/U 215.5 (HOU TT 110.5) | Pace HOU 6/30, TOR 5/30 | Home · HOU B2B. Injuries: HOU: Fred VanVleet (Out) | TOR: Kawhi Leonard (Out), RJ Barrett (Out). Risk: HOU on a back-to-back.",
         "explanation_collapsed": true
        }
       ],
@@ -410864,7 +410921,7 @@
          "v": 0,
          "pending": 0
         },
-        "explanation": "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line). Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: assists rank n/a. Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits.",
+        "explanation": "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line). Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: assists rank n/a. Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits.",
         "explanation_collapsed": true
        }
       ],
@@ -411648,7 +411705,7 @@
          "v": 0,
          "pending": 1
         },
-        "explanation": "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line). Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: assists rank n/a. Context: CLE -1.5 / O/U 235.5 (IND TT 117.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits.",
+        "explanation": "Volume: min L5 38,26,38,32,26 | Hit: 6/10 at line, 3/5 (L10 avg 7.4 vs None line). Usage: USG L5 22.8% / L10 21.1% (USG ESPN box thru 11/29; as of 12/01 4:32 PM ET). Matchup: assists rank n/a. Context: CLE -5.5 / O/U 237.5 (IND TT 116.5) | Pace CLE 24/30, IND 25/30 | Away. Injuries: IND: none | CLE: James Harden (Out), Evan Mobley (Out). Risk: It's a plus-money price, so Hard Rock expects it to miss more often than it hits.",
         "explanation_collapsed": true
        }
       ],
@@ -411786,7 +411843,7 @@
    "units": false
   },
   "comparison_only": true,
-  "built_at": "2026-12-01T19:16:21-05:00",
+  "built_at": "2026-12-01T19:25:34-05:00",
   "dates": {
    "2026-11-18": {
     "rows": [
@@ -417677,7 +417734,7 @@
       "game": "Bulls vs Knicks",
       "start_iso": "2026-12-01T20:00:00-05:00",
       "first_offered_at": "2026-12-01T07:16:35-05:00",
-      "last_seen_at": "2026-12-01T19:15:09-05:00",
+      "last_seen_at": "2026-12-01T19:24:19-05:00",
       "result": "Pending"
      },
      {
@@ -417697,7 +417754,7 @@
       "game": "Heat vs Hawks",
       "start_iso": "2026-12-01T19:30:00-05:00",
       "first_offered_at": "2026-12-01T07:16:35-05:00",
-      "last_seen_at": "2026-12-01T19:15:09-05:00",
+      "last_seen_at": "2026-12-01T19:24:19-05:00",
       "result": "Pending"
      },
      {
@@ -417737,7 +417794,7 @@
       "game": "Bulls vs Knicks",
       "start_iso": "2026-12-01T20:00:00-05:00",
       "first_offered_at": "2026-12-01T07:16:35-05:00",
-      "last_seen_at": "2026-12-01T19:15:09-05:00",
+      "last_seen_at": "2026-12-01T19:24:19-05:00",
       "result": "Pending"
      },
      {
@@ -417757,7 +417814,7 @@
       "game": "Heat vs Hawks",
       "start_iso": "2026-12-01T19:30:00-05:00",
       "first_offered_at": "2026-12-01T07:16:35-05:00",
-      "last_seen_at": "2026-12-01T19:15:09-05:00",
+      "last_seen_at": "2026-12-01T19:24:19-05:00",
       "result": "Pending"
      },
      {
@@ -417797,7 +417854,7 @@
       "game": "Ducks vs. Wild",
       "start_iso": "2026-12-01T22:00:00-05:00",
       "first_offered_at": "2026-12-01T07:16:36-05:00",
-      "last_seen_at": "2026-12-01T19:15:10-05:00",
+      "last_seen_at": "2026-12-01T19:24:20-05:00",
       "result": "Pending"
      },
      {
@@ -417857,7 +417914,7 @@
       "game": "Ducks vs. Wild",
       "start_iso": "2026-12-01T22:00:00-05:00",
       "first_offered_at": "2026-12-01T07:16:36-05:00",
-      "last_seen_at": "2026-12-01T19:15:10-05:00",
+      "last_seen_at": "2026-12-01T19:24:20-05:00",
       "result": "Pending"
      },
      {
@@ -418037,7 +418094,7 @@
       "game": "Heat vs Hawks",
       "start_iso": "2026-12-01T19:30:00-05:00",
       "first_offered_at": "2026-12-01T19:15:09-05:00",
-      "last_seen_at": "2026-12-01T19:15:09-05:00",
+      "last_seen_at": "2026-12-01T19:24:19-05:00",
       "result": "Pending"
      },
      {
@@ -418057,7 +418114,7 @@
       "game": "Heat vs Hawks",
       "start_iso": "2026-12-01T19:30:00-05:00",
       "first_offered_at": "2026-12-01T19:15:09-05:00",
-      "last_seen_at": "2026-12-01T19:15:09-05:00",
+      "last_seen_at": "2026-12-01T19:24:19-05:00",
       "result": "Pending"
      },
      {
@@ -418077,7 +418134,7 @@
       "game": "Kraken vs. Stars",
       "start_iso": "2026-12-01T21:40:00-05:00",
       "first_offered_at": "2026-12-01T19:15:10-05:00",
-      "last_seen_at": "2026-12-01T19:15:10-05:00",
+      "last_seen_at": "2026-12-01T19:24:20-05:00",
       "result": "Pending"
      },
      {
@@ -418097,7 +418154,7 @@
       "game": "Oilers vs. Sabres",
       "start_iso": "2026-12-01T20:00:00-05:00",
       "first_offered_at": "2026-12-01T19:15:10-05:00",
-      "last_seen_at": "2026-12-01T19:15:10-05:00",
+      "last_seen_at": "2026-12-01T19:24:20-05:00",
       "result": "Pending"
      },
      {
@@ -418117,7 +418174,7 @@
       "game": "Kraken vs. Stars",
       "start_iso": "2026-12-01T21:40:00-05:00",
       "first_offered_at": "2026-12-01T19:15:10-05:00",
-      "last_seen_at": "2026-12-01T19:15:10-05:00",
+      "last_seen_at": "2026-12-01T19:24:20-05:00",
       "result": "Pending"
      },
      {
@@ -418137,7 +418194,7 @@
       "game": "Devils vs. Sharks",
       "start_iso": "2026-12-01T19:30:00-05:00",
       "first_offered_at": "2026-12-01T19:15:10-05:00",
-      "last_seen_at": "2026-12-01T19:15:10-05:00",
+      "last_seen_at": "2026-12-01T19:24:20-05:00",
       "result": "Pending"
      }
     ],
@@ -418175,7 +418232,7 @@
     "row Replaced (allowlisted, card t937s3612); not graded"
    ]
   ],
-  "checked_et": "2026-12-01 07:16 PM ET"
+  "checked_et": "2026-12-01 07:25 PM ET"
  },
  "heist_straight_record": {
   "w": 155,
