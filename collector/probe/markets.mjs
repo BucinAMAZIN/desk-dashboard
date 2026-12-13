@@ -15,7 +15,7 @@ for (const sport of ["nba", "nhl", "nfl", "ncaab", "ncaaf"]) {
       const k = `${row.type}:${m.name}`;
       const t = (types[k] ??= { n: 0, hr: 0, pin: 0, books: {} }); t.n++;
       const b = isObj(m.books) ? m.books : {};
-      if (b.hardrock) t.hr++; if (b.pinnacle) t.pin++;
+      if (b.hardrock) t.hr++; if (b.pinnacle) t.pin++; for (const sb of ["prophetx","novig","kalshi","polymarket","betfairexchange","circa","bookmaker","onyxodds"]) if (b[sb]) t.sharp = (t.sharp || 0) + 1;
       for (const name of Object.keys(b)) t.books[name] = (t.books[name] || 0) + 1;
       if (!samples[k]) samples[k] = row;
     }
@@ -27,4 +27,4 @@ for (const sport of ["nba", "nhl", "nfl", "ncaab", "ncaaf"]) {
   writeFileSync(`collector/probe/out/${sport}-samples.json`, JSON.stringify(samples, null, 1));
 }
 writeFileSync("collector/probe/out/markets.json", JSON.stringify(out, null, 1));
-console.log(JSON.stringify(out, null, 1).slice(0, 6000));
+for (const [s, v] of Object.entries(out)) { if (!v.types) { console.log(s, v); continue; } console.log("==", s, v.total); for (const [k, t] of Object.entries(v.types).sort((a, b) => b[1].n - a[1].n)) console.log("  ", k, t.n, "hr", t.hr, "pin", t.pin, "sharp", t.sharp || 0, "books", Object.keys(t.books).length); }
