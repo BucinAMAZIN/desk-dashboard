@@ -1,0 +1,414 @@
+// Schedules, final scores, box scores and player history without ESPN's scoreboards (ESPN refuses those
+// calls from GitHub's servers). Sources, all free and open:
+//  - NHL: the NHL's own public feed, api-web.nhle.com (scores, box scores, team rosters, player game logs).
+//  - NFL: nflverse open data (CC-BY-4.0) on GitHub releases: games.csv and weekly player stats, updated daily.
+//  - NBA: games and start times from Linemate's own rows; player history and results from ESPN's player
+//    game logs (that feed answers), with ESPN player ids from Wikidata (CC0, property P3685).
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { MARKETS, canon, familyOf, nameKey, settle, settleTeam, findPlayer, num } from "./shared.js";
+import { gameLog } from "./espn.mjs";
+import { logLine } from "./enrich.mjs";
+
+const UA = { "user-agent": "parlaybot-collector/1.0", "accept-encoding": "gzip" };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const round1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
+let lastCall = 0;
+/** One request at a time with a short gap, retried on server errors. */
+async function fetchText(url, { gap = 250, headers = UA } = {}) {
+  for (let i = 0; ; i++) {
+    const wait = lastCall + gap - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastCall = Date.now();
+    try {
+      const res = await fetch(url, { headers, redirect: "follow", signal: AbortSignal.timeout(45000) });
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+      if (i >= 2 || (res.status < 500 && res.status !== 429)) throw new Error(`${res.status} ${url}`);
+    } catch (e) {
+      if (i >= 2) throw e;
+    }
+    await sleep(1500 * (i + 1));
+  }
+}
+const getJson = async (url, o) => JSON.parse((await fetchText(url, o)).toString("utf8"));
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+
+/** Eastern wall-clock date and time to an ISO instant. */
+function etToIso(date, time) {
+  const [hh, mm] = String(time || "13:00").split(":").map(Number);
+  const noon = new Date(`${date}T12:00:00Z`);
+  const etNoon = Number(noon.toLocaleString("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false })) % 24;
+  const off = 12 - etNoon; // 5 in winter, 4 in summer
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, hh + off, mm || 0)).toISOString();
+}
+const stateOf = (startIso, final, now) => (final ? "post" : Date.parse(startIso) > now.getTime() ? "pre" : "in");
+
+// ======================= NHL =======================
+const nhlScoreCache = new Map();
+async function nhlScore(date) {
+  if (!nhlScoreCache.has(date)) nhlScoreCache.set(date, await getJson(`https://api-web.nhle.com/v1/score/${date}`));
+  return nhlScoreCache.get(date);
+}
+function nhlTeam(t) {
+  const name = t?.commonName?.default ?? t?.name?.default ?? "";
+  const loc = t?.placeName?.default ?? "";
+  return { abbr: canon(t?.abbrev, "nhl"), displayName: [loc, name].filter(Boolean).join(" ") || t?.abbrev, location: loc, name, shortDisplayName: name };
+}
+async function nhlGames(date, now) {
+  const json = await nhlScore(date);
+  return (json.games ?? []).filter((g) => (g.gameDate ?? date) === date).map((g) => {
+    const final = ["OFF", "FINAL"].includes(g.gameState);
+    return {
+      id: String(g.id), espn: null, start: g.startTimeUTC, state: final ? "post" : ["LIVE", "CRIT"].includes(g.gameState) ? "in" : stateOf(g.startTimeUTC, false, now),
+      away: canon(g.awayTeam?.abbrev, "nhl"), home: canon(g.homeTeam?.abbrev, "nhl"), awayId: canon(g.awayTeam?.abbrev, "nhl"), homeId: canon(g.homeTeam?.abbrev, "nhl"),
+      awayScore: g.awayTeam?.score ?? null, homeScore: g.homeTeam?.score ?? null, awayTeam: nhlTeam(g.awayTeam), homeTeam: nhlTeam(g.homeTeam),
+    };
+  });
+}
+const toiMin = (v) => (v == null ? null : num(String(v)));
+async function nhlBox(id) {
+  const b = await getJson(`https://api-web.nhle.com/v1/gamecenter/${id}/boxscore`);
+  const players = [];
+  for (const side of ["awayTeam", "homeTeam"]) {
+    const team = canon(b[side]?.abbrev, "nhl");
+    const g = b.playerByGameStats?.[side] ?? {};
+    for (const p of [...(g.forwards ?? []), ...(g.defense ?? []), ...(g.defensemen ?? [])]) {
+      players.push({ name: p.name?.default ?? "", id: String(p.playerId ?? ""), team, didNotPlay: false, stats: { goals: p.goals ?? 0, assists: p.assists ?? 0, sog: p.sog ?? p.shots ?? 0, toi: toiMin(p.toi) } });
+    }
+  }
+  return {
+    final: ["OFF", "FINAL"].includes(b.gameState), away: canon(b.awayTeam?.abbrev, "nhl"), home: canon(b.homeTeam?.abbrev, "nhl"),
+    awayScore: b.awayTeam?.score ?? null, homeScore: b.homeTeam?.score ?? null, players, partial: true,
+  };
+}
+const nhlRoster = new Map();
+async function nhlPlayerId(team, name) {
+  if (!nhlRoster.has(team)) {
+    const cs = await getJson(`https://api-web.nhle.com/v1/club-stats/${team}/now`);
+    nhlRoster.set(team, [...(cs.skaters ?? [])].map((s) => ({ id: s.playerId, name: `${s.firstName?.default ?? ""} ${s.lastName?.default ?? ""}`.trim() })));
+  }
+  const list = nhlRoster.get(team);
+  const k = nameKey(name);
+  const last = k.split(" ").slice(1).join(" ");
+  return (list.find((p) => nameKey(p.name) === k) ?? list.find((p) => nameKey(p.name).split(" ").slice(1).join(" ") === last && nameKey(p.name)[0] === k[0]))?.id ?? null;
+}
+async function nhlLog(id) {
+  const j = await getJson(`https://api-web.nhle.com/v1/player/${id}/game-log/now`);
+  return (j.gameLog ?? []).map((r) => ({ date: r.gameDate, opp: canon(r.opponentAbbrev, "nhl"), gameId: String(r.gameId), line: { goals: r.goals ?? 0, assists: r.assists ?? 0, sog: r.shots ?? 0, toi: toiMin(r.toi) } }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// ======================= NFL (nflverse) =======================
+const NFLV = "https://github.com/nflverse/nflverse-data/releases/download";
+let nflGamesRows = null, nflWeekRows = null;
+const SEASON = (now) => { const y = Number(now.toISOString().slice(0, 4)); return now.getUTCMonth() < 6 ? y - 1 : y; };
+async function nflGamesAll(now) {
+  if (!nflGamesRows) {
+    const rows = parseCsv(gunzipSync(await fetchText(`${NFLV}/schedules/games.csv.gz`)).toString("utf8"));
+    nflGamesRows = rows.filter((r) => Number(r.season) === SEASON(now));
+  }
+  return nflGamesRows;
+}
+async function nflWeek(now) {
+  if (!nflWeekRows) nflWeekRows = parseCsv(gunzipSync(await fetchText(`${NFLV}/stats_player/stats_player_week_${SEASON(now)}.csv.gz`)).toString("utf8"));
+  return nflWeekRows;
+}
+const n0 = (v) => (v === "" || v == null ? 0 : Number(v));
+function nflLine(r) {
+  return {
+    passYds: r.attempts && n0(r.attempts) > 0 ? n0(r.passing_yards) : null, rushYds: n0(r.rushing_yards), recYds: n0(r.receiving_yards), receptions: n0(r.receptions),
+    rushAtt: n0(r.carries), passTd: n0(r.attempts) > 0 ? n0(r.passing_tds) : null, ints: n0(r.attempts) > 0 ? n0(r.passing_interceptions ?? r.interceptions) : null,
+    rushTd: n0(r.rushing_tds), recTd: n0(r.receiving_tds),
+  };
+}
+function nflGameOut(r, now) {
+  const start = etToIso(r.gameday, r.gametime);
+  const final = r.away_score !== "" && r.home_score !== "";
+  const team = (c) => ({ abbr: canon(c, "nfl"), displayName: canon(c, "nfl"), location: "", name: "", shortDisplayName: canon(c, "nfl") });
+  return {
+    id: r.game_id, espn: r.espn || null, start, state: stateOf(start, final, now), date: r.gameday,
+    away: canon(r.away_team, "nfl"), home: canon(r.home_team, "nfl"), awayId: canon(r.away_team, "nfl"), homeId: canon(r.home_team, "nfl"),
+    awayScore: final ? Number(r.away_score) : null, homeScore: final ? Number(r.home_score) : null, awayTeam: team(r.away_team), homeTeam: team(r.home_team),
+  };
+}
+async function nflGames(date, now) {
+  return (await nflGamesAll(now)).filter((r) => r.gameday === date).map((r) => nflGameOut(r, now));
+}
+async function nflBox(id, now) {
+  const g = (await nflGamesAll(now)).find((r) => r.game_id === id);
+  if (!g) return null;
+  const game = nflGameOut(g, now);
+  const stats = (await nflWeek(now)).filter((r) => r.game_id === id);
+  return {
+    final: game.state === "post" && stats.length > 0, away: game.away, home: game.home, awayScore: game.awayScore, homeScore: game.homeScore, partial: true,
+    players: stats.map((r) => ({ name: r.player_display_name || r.player_name, id: r.player_id, team: canon(r.team, "nfl"), didNotPlay: false, stats: nflLine(r) })),
+  };
+}
+async function nflHistory(name, team, now) {
+  const games = new Map((await nflGamesAll(now)).map((g) => [g.game_id, g.gameday]));
+  const k = nameKey(name);
+  const mine = (await nflWeek(now)).filter((r) => nameKey(r.player_display_name || r.player_name) === k && (!team || canon(r.team, "nfl") === team));
+  return mine.map((r) => ({ date: games.get(r.game_id) ?? "", opp: canon(r.opponent_team, "nfl"), gameId: r.game_id, line: nflLine(r) })).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// ======================= NBA (Linemate games + ESPN game logs) =======================
+let nbaIds = null;
+/** ESPN NBA player ids by name, from Wikidata, cached for a week. */
+async function nbaIdMap(stateDir, now, log) {
+  if (nbaIds) return nbaIds;
+  const f = `${stateDir}/ids/nba-espn.json`;
+  const saved = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
+  if (saved && now.getTime() - Date.parse(saved.at) < 7 * 86400e3) return (nbaIds = saved.byName);
+  try {
+    const q = 'SELECT ?espn ?name WHERE { ?p wdt:P3685 ?espn . ?p rdfs:label ?name . FILTER(lang(?name) = "en") }';
+    const j = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { headers: { ...UA, accept: "application/sparql-results+json" }, gap: 1000 });
+    const byName = {};
+    for (const b of j.results?.bindings ?? []) {
+      const k = nameKey(b.name?.value);
+      const id = String(b.espn?.value ?? "");
+      if (!k || !/^\d+$/.test(id)) continue;
+      // Same name twice: keep the newer (larger) ESPN id, the active player in almost every case.
+      if (!byName[k] || Number(id) > Number(byName[k])) byName[k] = id;
+    }
+    mkdirSync(`${stateDir}/ids`, { recursive: true });
+    writeFileSync(f, JSON.stringify({ at: now.toISOString(), src: "Wikidata P3685", byName }));
+    log(`  NBA ids from Wikidata: ${Object.keys(byName).length}`);
+    return (nbaIds = byName);
+  } catch (e) {
+    log(`  NBA ids: ${e.message}`);
+    return (nbaIds = saved?.byName ?? {});
+  }
+}
+function nbaGames(date, rows, now) {
+  const seen = new Map();
+  const compact = date.replace(/-/g, "");
+  for (const r of rows) {
+    if (!r.gameId?.startsWith(compact) || seen.has(r.gameId)) continue;
+    const [, a, h] = r.gameId.split("-");
+    const teams = [r.team, r.opposingTeam].filter(Boolean);
+    const t = (code) => { const x = teams.find((y) => y.code === code) ?? {}; return { abbr: canon(code, "nba"), displayName: [x.city, x.name].filter(Boolean).join(" ") || code, location: x.city ?? "", name: x.name ?? "", shortDisplayName: x.name ?? code }; };
+    const start = r.timestamp ? new Date(r.timestamp).toISOString() : null;
+    if (!start) continue;
+    seen.set(r.gameId, { id: r.gameId, espn: null, start, state: stateOf(start, false, now), away: canon(a, "nba"), home: canon(h, "nba"), awayId: canon(a, "nba"), homeId: canon(h, "nba"), awayScore: null, homeScore: null, awayTeam: t(a), homeTeam: t(h) });
+  }
+  return [...seen.values()];
+}
+const logCache = new Map();
+async function espnLog(id) {
+  if (!logCache.has(id)) logCache.set(id, await gameLog("nba", id));
+  return logCache.get(id);
+}
+
+// ======================= shared entry points =======================
+export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
+  const gameCache = new Map();
+  async function games(sport, date) {
+    const k = `${sport}|${date}`;
+    if (!gameCache.has(k)) {
+      let list = [];
+      try {
+        if (sport === "nhl") list = await nhlGames(date, now);
+        else if (sport === "nfl") list = await nflGames(date, now);
+        else if (sport === "nba") list = nbaGames(date, await rowsFor("nba"), now);
+      } catch (e) { log(`  games ${sport} ${date}: ${e.message}`); }
+      gameCache.set(k, list);
+    }
+    return gameCache.get(k);
+  }
+
+  /** History for one player: newest first [{ date, opp, gameId, line }], plus the id used. */
+  async function history(c) {
+    if (c.sport === "nhl") { const id = await nhlPlayerId(c.team, c.player); return id ? { id: String(id), rows: await nhlLog(id) } : null; }
+    if (c.sport === "nfl") { const rows = await nflHistory(c.player, c.team, now); return rows.length ? { id: null, rows } : null; }
+    if (c.sport === "nba") {
+      const id = (await nbaIdMap(stateDir, now, log))[nameKey(c.player)];
+      if (!id) return null;
+      return { id, rows: (await espnLog(id)).map((r) => ({ date: r.date, opp: r.opp, gameId: r.id, line: logLine(r.raw, "nba"), meta: r.meta })) };
+    }
+    return null;
+  }
+
+  /** Each candidate tied to its game, with history against its exact line. */
+  async function enrichAll(cands, gameList, matchGame) {
+    const out = [];
+    for (const c of cands) {
+      const m = matchGame(gameList, c);
+      if (!m) continue;
+      const codes = Object.keys(m.sides);
+      const names = c.names ?? {};
+      const away = codes.find((x) => m.sides[x] === "away") ?? c.away;
+      const home = codes.find((x) => m.sides[x] === "home") ?? c.homeTeam;
+      const e = { ...c, feedGame: m.game.id, espnGame: m.game.espn ?? null, start: c.start ?? m.game.start, away, homeTeam: home,
+        awayName: names[away]?.name || m.game.awayTeam?.name || away, homeName: names[home]?.name || m.game.homeTeam?.name || home };
+      e.homeAway = c.kind === "team" && c.market === "GAME_TOTAL" ? null : m.sides[c.team] ?? null;
+      delete e.names;
+      out.push(e);
+    }
+    const hist = new Map();
+    let fails = 0;
+    for (const c of out) {
+      if (c.kind !== "player") continue;
+      const k = `${c.sport}|${c.team}|${c.player}`;
+      if (hist.has(k)) continue;
+      try { hist.set(k, await history(c)); } catch (e) { hist.set(k, null); if (fails++ < 5) log(`  history ${c.player}: ${e.message}`); }
+    }
+    for (const c of out) {
+      if (c.kind !== "player") continue;
+      const got = hist.get(`${c.sport}|${c.team}|${c.player}`);
+      if (!got) continue;
+      if (got.id && c.sport === "nba") c.espnId = got.id;
+      if (got.id && c.sport === "nhl") c.nhlId = got.id;
+      const stat = MARKETS[c.sport]?.[c.market]?.stat;
+      if (!stat) continue;
+      const cut = c.start ? new Date(c.start).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : "9999";
+      const rows = got.rows.filter((r) => r.date && r.date < cut);
+      const vals = rows.map((r) => ({ d: r.date, v: stat(r.line) })).filter((r) => r.v != null);
+      const hit = (xs) => xs.filter((r) => settle(c.side, c.line, r.v) === "W").length;
+      const avg = (xs) => (xs.length ? round1(xs.reduce((a, b) => a + b.v, 0) / xs.length) : null);
+      c.l10 = vals.slice(0, 10).map((r) => r.v);
+      c.n10 = Math.min(10, vals.length); c.hits10 = hit(vals.slice(0, 10));
+      c.n5 = Math.min(5, vals.length); c.hits5 = hit(vals.slice(0, 5));
+      c.seasonGames = vals.length; c.seasonHits = hit(vals);
+      c.l10Avg = avg(vals.slice(0, 10)); c.seasonAvg = avg(vals);
+      c.lastGame = vals[0]?.d ?? null;
+      if (c.sport === "nba") c.min5 = rows.slice(0, 5).map((r) => round1(r.line.minutes ?? null));
+      if (c.sport === "nhl") {
+        const toi = rows.slice(0, 10).map((r) => r.line.toi).filter((v) => v != null);
+        c.toi10 = toi.length ? round1(toi.reduce((a, b) => a + b, 0) / toi.length) : null;
+        const s = rows.slice(0, 10).map((r) => r.line.sog).filter((v) => v != null);
+        c.sog10 = s.length ? round1(s.reduce((a, b) => a + b, 0) / s.length) : null;
+      }
+    }
+    return out;
+  }
+
+  const boxCache = new Map();
+  async function box(sport, id) {
+    const k = `${sport}|${id}`;
+    if (!boxCache.has(k)) boxCache.set(k, sport === "nhl" ? await nhlBox(id) : sport === "nfl" ? await nflBox(id, now) : null);
+    return boxCache.get(k);
+  }
+
+  /** A leg's result once its game is over: { res, actual, stat } or null while pending. */
+  async function gradeLeg(l, unitOf) {
+    const started = Date.parse(l.start);
+    if (!(started < now.getTime())) return null;
+    const late = now.getTime() - started;
+    const gid = l.feedGame ?? l.espnGame;
+    if (l.sport === "nhl" || l.sport === "nfl") {
+      if (!gid) return null;
+      const b = await box(l.sport, gid);
+      if (!b?.final) return null;
+      if (l.kind === "team") {
+        const s = settleTeam(l, b);
+        return s?.res ? { res: s.res, actual: s.actual, stat: `${b.away} ${b.awayScore}-${b.homeScore} ${b.home}` } : null;
+      }
+      const pl = findPlayer(b.players, l.player, l.team) ?? findPlayer(b.players, l.player);
+      if (!pl) {
+        // NFL stat files list only players with a stat; wait a day before calling it a void.
+        if (late > (l.sport === "nfl" ? 30 : 6) * 3600e3) return { res: "V", actual: null, stat: "did not play" };
+        return null;
+      }
+      const actual = MARKETS[l.sport][l.market].stat(pl.stats);
+      return actual == null ? null : { res: settle(l.side, l.line, actual), actual, stat: `${actual} ${unitOf(l)}`.trim() };
+    }
+    if (l.sport === "nba") {
+      if (late < 3 * 3600e3) return null;
+      const date = new Date(started).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      const opp = l.kind === "player" ? l.opp : null;
+      if (l.kind === "player") {
+        const id = l.espnId ?? (await nbaIdMap(stateDir, now, log))[nameKey(l.player)];
+        if (!id) return late > 30 * 3600e3 ? { res: "V", actual: null, stat: "no player record" } : null;
+        logCache.delete(id);
+        const row = (await espnLog(id)).find((r) => r.date === date && (!opp || r.opp === opp));
+        if (!row) return late > 30 * 3600e3 ? { res: "V", actual: null, stat: "did not play" } : null;
+        const actual = MARKETS.nba[l.market].stat(logLine(row.raw, "nba"));
+        if (actual == null) return null;
+        if (!l.espnGame && row.id) l.espnGame = row.id;
+        return { res: settle(l.side, l.line, actual), actual, stat: `${actual} ${unitOf(l)}`.trim() };
+      }
+      // Team lines: the final score from the game log of any player in that game with a known id.
+      const rows = (await rowsFor("nba")).filter((r) => r.gameId === l.gameId && r.player?.fullName);
+      const ids = await nbaIdMap(stateDir, now, log);
+      for (const name of [...new Set(rows.map((r) => r.player.fullName))].slice(0, 4)) {
+        const id = ids[nameKey(name)];
+        if (!id) continue;
+        const row = (await espnLog(id)).find((r) => r.date === date);
+        const sc = row?.meta;
+        if (!sc || sc.homeScore == null || sc.awayScore == null) continue;
+        const b = { away: l.away, home: l.homeTeam, awayScore: sc.awayScore, homeScore: sc.homeScore };
+        const s = settleTeam(l, b);
+        if (s?.res) { if (!l.espnGame && row.id) l.espnGame = row.id; return { res: s.res, actual: s.actual, stat: `${b.away} ${b.awayScore}-${b.homeScore} ${b.home}` }; }
+      }
+      return null;
+    }
+    return null;
+  }
+
+  /** Team totals each opponent allowed, from finished NHL box scores and nflverse weekly stats. */
+  async function updateAllowed(dir, sport, today, maxBoxes = 120) {
+    const START = { nhl: "2026-10-06", nfl: "2026-09-09" };
+    if (!START[sport]) return;
+    const f = `${dir}/${sport}.json`;
+    const st = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { sport, dates: {}, games: {} };
+    if (st.src !== (sport === "nhl" ? "NHL box scores" : "nflverse weekly stats")) { st.dates = {}; st.games = {}; st.src = sport === "nhl" ? "NHL box scores" : "nflverse weekly stats"; }
+    let boxes = 0;
+    if (sport === "nfl") {
+      const games = new Map((await nflGamesAll(now)).map((g) => [g.game_id, g]));
+      const t = {};
+      for (const r of await nflWeek(now)) {
+        if (!games.has(r.game_id)) continue;
+        const x = (t[r.game_id] ??= {});
+        const team = canon(r.team, "nfl");
+        const s = (x[team] ??= { passYds: 0, rushYds: 0, recYds: 0, receptions: 0, rushAtt: 0, passTd: 0, ints: 0, rushTd: 0, recTd: 0 });
+        const l = nflLine(r);
+        for (const k of Object.keys(s)) s[k] += l[k] ?? 0;
+      }
+      for (const [id, tt] of Object.entries(t)) { const g = games.get(id); st.games[id] = { d: g.gameday, away: canon(g.away_team, "nfl"), home: canon(g.home_team, "nfl"), t: tt }; boxes++; }
+    } else {
+      const addDays = (d, n) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+      for (let d = START.nhl; d < today && boxes < maxBoxes; d = addDays(d, 1)) {
+        if (st.dates[d] === "done") continue;
+        let list;
+        try { list = await nhlGames(d, now); } catch (e) { log(`  allowed nhl ${d}: ${e.message}`); break; }
+        let allDone = true;
+        for (const g of list) {
+          if (st.games[g.id]) continue;
+          if (g.state !== "post" || boxes >= maxBoxes) { allDone = false; continue; }
+          try {
+            const b = await nhlBox(g.id);
+            boxes++;
+            if (!b.final) { allDone = false; continue; }
+            const t = {};
+            for (const p of b.players) { const s = (t[p.team] ??= { sog: 0, goals: 0, assists: 0 }); s.sog += p.stats.sog; s.goals += p.stats.goals; s.assists += p.stats.assists; }
+            st.games[g.id] = { d, away: b.away, home: b.home, t };
+          } catch (e) { allDone = false; log(`  allowed box ${g.id}: ${e.message}`); }
+        }
+        if (allDone) st.dates[d] = "done";
+      }
+    }
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(f, JSON.stringify(st));
+    log(`  ${sport} allowed file: ${Object.keys(st.games).length} games (${boxes} read this run)`);
+  }
+
+  return { games, enrichAll, gradeLeg, updateAllowed };
+}

@@ -1,0 +1,459 @@
+// ParlayBOT collector: one timed run that saves Linemate's whole board, builds the old categories,
+// grades them from the NHL feed, nflverse open data and ESPN player game logs, and writes everything into parlay/data.json in the shapes the app already reads.
+// Usage: node collector/run.mjs [--dry] [--no-picks]
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { MARKETS, SPORTS, dec, american, fmtOdds, hrLink, findPlayer, settle, settleTeam } from "./lib/shared.js";
+import { playerCandidates, teamCandidates } from "./lib/edge.mjs";
+import { loadSport } from "./lib/linemate.mjs";
+import { matchGame } from "./lib/espn.mjs";
+import { makeFeeds } from "./lib/feeds.mjs";
+import { save as saveArchive } from "./lib/archive.mjs";
+import { loadAllowed, oppRank } from "./lib/enrich.mjs";
+import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
+
+const dry = process.argv.includes("--dry");
+const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
+const DATA = process.env.COLLECTOR_DATA ?? "parlay/data.json";
+const STATE = process.env.COLLECTOR_STATE ?? "collector/state";
+const ARCHIVE = process.env.COLLECTOR_ARCHIVE ?? "archive-out";
+const now = process.env.COLLECTOR_NOW ? new Date(process.env.COLLECTOR_NOW) : new Date();
+const log = (...a) => console.log(...a);
+
+const PICK_SPORTS = (process.env.COLLECTOR_SPORTS ?? "nba,nhl,nfl").split(",");
+const ARCHIVE_SPORTS = Object.keys(SPORTS);
+const BOARD_KEY = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAA F", ncaab: "NCAAB", wnba: "WNBA", mlb: "MLB" };
+const ROW_SPORT = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAM", wnba: "WNBA", mlb: "MLB" };
+const GKEY = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAB", wnba: "WNBA", mlb: "MLB" };
+// Markets the pickers may use. Others are saved in the archive but never picked (the app can't follow them live, or nobody posts them).
+const PICKABLE = new Set(["POINTS", "REBOUNDS", "ASSISTS", "THREE_POINTS_MADE", "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS", "POINTS_PLUS_REBOUNDS", "POINTS_PLUS_ASSISTS", "ASSISTS_PLUS_REBOUNDS", "STEALS", "SHOTS_ON_GOAL", "ANYTIME_GOAL_SCORER", "PASSING_YARDS", "RUSHING_YARDS", "RECEIVING_YARDS", "RECEPTIONS", "RUSHING_ATTEMPTS", "PASSING_TOUCHDOWNS", "INTERCEPTIONS", "ANYTIME_TOUCHDOWN", "GAME_TOTAL", "SPREAD", "MONEY_LINE", "TEAM_TOTAL"]);
+const TEXT = {
+  POINTS: "Points", REBOUNDS: "Rebounds", ASSISTS: "Assists", THREE_POINTS_MADE: "Threes", POINTS_PLUS_ASSISTS_PLUS_REBOUNDS: "Pts + Reb + Ast",
+  POINTS_PLUS_REBOUNDS: "Pts + Reb", POINTS_PLUS_ASSISTS: "Pts + Ast", ASSISTS_PLUS_REBOUNDS: "Reb + Ast", STEALS: "Steals", BLOCKS: "Blocks",
+  STEALS_PLUS_BLOCKS: "Steals + Blocks", TURNOVERS: "Turnovers", SHOTS_ON_GOAL: "Shots On Goal", ANYTIME_GOAL_SCORER: "Goals",
+  PASSING_YARDS: "Passing Yards", RUSHING_YARDS: "Rushing Yards", RECEIVING_YARDS: "Receiving Yards", RECEPTIONS: "Receptions",
+  RUSHING_PLUS_RECEIVING_YARDS: "Rush + Rec Yards", RUSHING_ATTEMPTS: "Rushing Attempts", PASSING_TOUCHDOWNS: "Passing TDs", INTERCEPTIONS: "Interceptions",
+};
+const FAM = {
+  SHOTS_ON_GOAL: "SOG", ANYTIME_GOAL_SCORER: "Goals", ASSISTS: "Assists", REBOUNDS: "Rebounds", THREE_POINTS_MADE: "3PM", POINTS_PLUS_ASSISTS_PLUS_REBOUNDS: "PRA",
+  POINTS_PLUS_REBOUNDS: "PR", POINTS_PLUS_ASSISTS: "PA", ASSISTS_PLUS_REBOUNDS: "RA", STEALS: "Steals", PASSING_YARDS: "Pass yds", RUSHING_YARDS: "Rush yds",
+  RECEIVING_YARDS: "Rec yds", RECEPTIONS: "Receptions", RUSHING_ATTEMPTS: "Rush att", PASSING_TOUCHDOWNS: "Pass TD", INTERCEPTIONS: "INT", ANYTIME_TOUCHDOWN: "Anytime TD",
+  GAME_TOTAL: "Total", SPREAD: "Spread", MONEY_LINE: "ML", TEAM_TOTAL: "Team total",
+};
+
+// ---------- time ----------
+const etDate = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+const etHour = (d) => Number(new Date(d).toLocaleString("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false })) % 24;
+const etClock = (d) => new Date(d).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) + " ET";
+const etStart = (d) => {
+  const x = new Date(d);
+  const wd = x.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short" });
+  const md = x.toLocaleDateString("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit" });
+  const t = x.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+  return `${wd} ${md} ${t} ET`;
+};
+const today = etDate(now);
+const hour = etHour(now);
+const mmdd = (date) => `${date.slice(5, 7)}/${date.slice(8, 10)}`;
+
+// ---------- files ----------
+const readJson = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d);
+function writeJson(f, v, indent) {
+  if (dry) return log(`(dry) would write ${f}`);
+  mkdirSync(f.slice(0, f.lastIndexOf("/")), { recursive: true });
+  writeFileSync(f, JSON.stringify(v, null, indent) + "\n");
+}
+const dayFile = (date) => `${STATE}/days/${date}.json`;
+const readDay = (date) => readJson(dayFile(date), { date, items: [], runs: {}, status: { potd: {}, plus100: {}, plus250: {} }, slate: {} });
+
+// ---------- Linemate + ESPN, loaded once per sport per run ----------
+const rowsCache = new Map();
+async function rowsFor(sport) {
+  if (!rowsCache.has(sport)) {
+    try { rowsCache.set(sport, await loadSport(sport)); } catch (e) { log(`  Linemate ${sport}: ${e.message}`); rowsCache.set(sport, []); }
+  }
+  return rowsCache.get(sport);
+}
+const feeds = makeFeeds({ stateDir: STATE, now, log, rowsFor });
+const gamesFor = (sport, date) => feeds.games(sport, date);
+
+/** Today's priced Hard Rock lines for one sport, tied to ESPN games, with history and matchup rank. */
+async function candidatesFor(sport) {
+  const games = await gamesFor(sport, today);
+  if (!games.some((g) => g.state === "pre")) return [];
+  const rows = await rowsFor(sport);
+  const cutoff = new Date(`${today}T06:00:00-05:00`).getTime() + 24 * 3600e3;
+  const raw = [...playerCandidates(rows, sport), ...teamCandidates(rows, sport)]
+    .filter((c) => PICKABLE.has(c.market) && Date.parse(c.start) < cutoff && Date.parse(c.start) > now.getTime())
+    // Long shots and very steep lines never pass any category, so they don't need ESPN lookups.
+    .filter((c) => c.hrOdds >= -600 && c.hrOdds <= 400);
+  const enriched = await feeds.enrichAll(raw, games, matchGame);
+  const allowed = loadAllowed(`${STATE}/allowed`, sport);
+  for (const c of enriched) c.oppRank = oppRank(allowed, c);
+  log(`  ${sport}: ${rows.length} Linemate rows, ${raw.length} Hard Rock lines in range, ${enriched.length} tied to games`);
+  return enriched;
+}
+
+// ---------- pick text and rows in Grok's old shapes ----------
+function pickText(c) {
+  if (c.kind === "team") {
+    if (c.market === "GAME_TOTAL") return `${c.side === "over" ? "Over" : "Under"} ${c.line}`;
+    if (c.market === "SPREAD") return `${c.team} ${c.line > 0 ? "+" : ""}${c.line}`;
+    if (c.market === "MONEY_LINE") return `${c.team} ML`;
+    return `${c.team} Team Total ${c.side === "over" ? "Over" : "Under"} ${c.line}`;
+  }
+  if (c.market === "ANYTIME_TOUCHDOWN") return `${c.player} Anytime TD`;
+  return `${c.player} ${c.side === "over" ? "Over" : "Under"} ${c.line} ${TEXT[c.market] ?? c.market}`;
+}
+const propText = (c) => pickText(c).slice(c.kind === "player" ? c.player.length + 1 : 0);
+const gameText = (c) => `${c.homeName} vs. ${c.awayName}`;
+const unitOf = (c) => (c.kind === "team" ? "" : MARKETS[c.sport]?.[c.market]?.unit ?? "");
+const resWord = { W: "Win", L: "Loss", V: "Void", P: "Push" };
+const units = (res, odds) => (res === "W" ? Math.round((dec(odds) - 1) * 10000) / 10000 : res === "L" ? -1 : 0);
+
+function whyText(c) {
+  const parts = [];
+  if (c.n10) parts.push(`Hit: ${c.hits10}/${c.n10} at line, ${c.hits5}/${c.n5}${c.l10Avg != null ? ` (L10 avg ${c.l10Avg} vs ${c.line} line)` : ""}`);
+  if (c.seasonGames) parts.push(`Season ${c.seasonHits}/${c.seasonGames}`);
+  if (c.min5?.length) parts.push(`Minutes L5 ${c.min5.join("/")}`);
+  if (c.toi10 != null) parts.push(`TOI L10 ${c.toi10}`);
+  if (c.oppRank) parts.push(`Matchup: ${c.opp} ${c.oppRank.rank}/${c.oppRank.of} vs this stat (${c.oppRank.pg}/g allowed, 1 = best for the side taken)`);
+  if (c.fair != null) parts.push(`Fair ${fmtOdds(american(1 / c.fair))} from ${c.books} books (no-vig consensus, exchanges count double), edge ${(c.ev * 100).toFixed(1)}%`);
+  return parts.join(" · ");
+}
+
+function playRow(leg, extra = {}) {
+  const r = leg.result;
+  return {
+    sport: BOARD_KEY[leg.sport] ?? leg.sport.toUpperCase(),
+    pick: pickText(leg),
+    ...(leg.kind === "team" && leg.market === "GAME_TOTAL" ? { kind: "total" } : {}),
+    odds: fmtOdds(leg.hrOdds),
+    hr: fmtOdds(leg.hrOdds),
+    game: gameText(leg),
+    start_et: etStart(leg.start),
+    status: r ? resWord[r.res] : "Pending",
+    res: r?.res ?? "",
+    stat: r?.stat ?? "",
+    alt: leg.alt === true,
+    why: whyText(leg),
+    ctx: {
+      game: gameText(leg), team: leg.team, opp: leg.opp, away: leg.away, home: leg.homeTeam, start_et: etStart(leg.start),
+      ...(leg.oppRank ? { opp_rank: leg.oppRank } : {}),
+      ...(leg.n10 ? { l10: { hits: leg.hits10, n: leg.n10, l5_hits: leg.hits5, l5_n: leg.n5, season_hits: leg.seasonHits, season_n: leg.seasonGames, avg: leg.l10Avg } } : {}),
+    },
+    hr_sid: leg.hrSid ?? null,
+    hr_link: hrLink(leg.hrSid),
+    link_status: leg.hrSid ? "linked" : "unlinked",
+    dk: { na: true },
+    ...(leg.espnGame ? { gkey: `${GKEY[leg.sport]}:${leg.espnGame}`, espn_event: leg.espnGame } : {}),
+    ...extra,
+  };
+}
+
+// ---------- building the day's categories ----------
+const cidOf = (cat, sport, n, legs) => `${today}|${cat}|${sport}|${n}|${legs.map((l) => [l.gameId, l.player ?? l.team, l.market, l.side, l.line].join(":")).join("+")}`;
+const slim = (c) => {
+  const keep = ["sport", "kind", "gameId", "feedGame", "espnGame", "nhlId", "start", "market", "side", "line", "player", "playerId", "espnId", "team", "opp", "away", "homeTeam", "awayName", "homeName", "homeAway",
+    "hrOdds", "hrSid", "fair", "ev", "books", "sharp", "spread", "alt", "hits10", "n10", "hits5", "n5", "seasonHits", "seasonGames", "l10Avg", "seasonAvg", "l10", "min5", "toi10", "sog10", "oppRank",
+    "rank", "score", "grade", "sogL10", "sogAgree", "bigEdgeAssist"];
+  const o = {};
+  for (const k of keep) if (c[k] !== undefined) o[k] = typeof c[k] === "number" && !Number.isInteger(c[k]) ? Math.round(c[k] * 10000) / 10000 : c[k];
+  return o;
+};
+function addItem(day, cat, sport, legs, extra = {}) {
+  const n = 1 + day.items.filter((i) => i.cat === cat && i.sport === sport).length;
+  const odds = legs.length === 1 ? legs[0].hrOdds : american(legs.reduce((a, c) => a * dec(c.hrOdds), 1));
+  const item = { cid: cidOf(cat, sport, n, legs), cat, sport, n, odds, postedAt: now.toISOString(), legs: legs.map(slim), ...extra };
+  day.items.push(item);
+  log(`  + ${cat} ${sport} #${n}: ${legs.map(pickText).join(" + ")} (${fmtOdds(odds)})`);
+  return item;
+}
+
+async function buildMorning(day) {
+  for (const sport of PICK_SPORTS) {
+    const cands = await candidatesFor(sport);
+    day.slate[sport] = cands.length ? "games" : "none";
+    if (!cands.length) continue;
+    for (const c of legDay(cands, now)) addItem(day, "legday", sport, [c], { rank: c.rank });
+    for (const c of edgePicks(cands, now)) addItem(day, "edge", sport, [c]);
+    const p = potd(cands, now);
+    if (p) { addItem(day, "potd", sport, [p]); day.status.potd[sport] = "posted"; } else day.status.potd[sport] = "none_qualified";
+  }
+}
+
+async function buildTickets(day) {
+  for (const sport of PICK_SPORTS) {
+    const cands = await candidatesFor(sport);
+    if (!cands.length) continue;
+    const t = plus100(cands, now);
+    if (t) { addItem(day, "plus100", sport, t.legs); day.status.plus100[sport] = "posted"; } else day.status.plus100[sport] = "none_qualified";
+    const { ticket, eligible } = plus250(cands, now);
+    if (ticket) { addItem(day, "plus250", sport, ticket.legs, { rule: RULE_IDS.plus250 }); day.status.plus250[sport] = "posted"; }
+    else day.status.plus250[sport] = `No +250 ticket passed every check today (${eligible} leg${eligible === 1 ? "" : "s"} passed on their own).`;
+  }
+}
+
+/** After a POTD or +100 settles, the next one in the chain comes from a game not used yet that starts 10+ minutes from now. */
+async function buildChains(day) {
+  for (const cat of ["potd", "plus100"]) {
+    for (const sport of PICK_SPORTS) {
+      const mine = day.items.filter((i) => i.cat === cat && i.sport === sport);
+      if (!mine.length || day.status[cat][sport] === "chain_done") continue;
+      const last = mine[mine.length - 1];
+      if (!last.result || last.result.res === "V") continue;
+      const used = new Set(mine.flatMap((i) => i.legs.map((l) => l.gameId)));
+      const cands = await candidatesFor(sport);
+      const next = cat === "potd" ? potd(cands, now, used, 10) : plus100(cands, now, used, 10);
+      if (!next) { day.status[cat][sport] = "chain_done"; continue; }
+      addItem(day, cat, sport, cat === "potd" ? [next] : next.legs);
+    }
+  }
+}
+
+// ---------- closing prices and grades ----------
+async function closeAndGrade(day) {
+  let changed = false;
+  const legs = day.items.flatMap((i) => i.legs.map((l) => ({ i, l })));
+  // Closing price: the last Hard Rock and fair price seen in the 75 minutes before the start.
+  const soon = legs.filter(({ l }) => !l.close && !l.result && Date.parse(l.start) > now.getTime() && Date.parse(l.start) - now.getTime() < 75 * 60e3);
+  for (const sport of new Set(soon.map(({ l }) => l.sport))) {
+    const rows = await rowsFor(sport);
+    const cands = [...playerCandidates(rows, sport), ...teamCandidates(rows, sport)];
+    for (const { l } of soon.filter(({ l }) => l.sport === sport)) {
+      const c = cands.find((x) => x.gameId === l.gameId && x.market === l.market && x.side === l.side && x.line === l.line && (l.kind === "team" || x.player === l.player));
+      if (!c) continue;
+      l.close = { hrOdds: c.hrOdds, fair: c.fair == null ? null : Math.round(c.fair * 10000) / 10000, books: c.books, at: now.toISOString() };
+      l.clv = c.fair == null ? null : Math.round((c.fair * dec(l.hrOdds) - 1) * 10000) / 10000;
+      changed = true;
+    }
+  }
+  for (const { l } of legs.filter(({ l }) => !l.result && Date.parse(l.start) < now.getTime())) {
+    try {
+      const r = await feeds.gradeLeg(l, unitOf);
+      if (r) { l.result = { ...r, at: now.toISOString() }; changed = true; }
+    } catch (e) {
+      log(`  grade ${pickText(l)}: ${e.message}`);
+    }
+  }
+  // A ticket is graded once every leg is in, or as soon as one leg loses.
+  for (const i of day.items) {
+    if (i.result) continue;
+    const rs = i.legs.map((l) => l.result?.res);
+    if (!rs.includes("L") && !rs.every(Boolean)) continue;
+    let res, odds = i.odds;
+    if (rs.includes("L")) res = "L";
+    else {
+      // Voided or pushed legs drop out and the ticket pays on the legs that won.
+      const won = i.legs.filter((l) => l.result.res === "W");
+      res = won.length ? "W" : rs.includes("P") ? "P" : "V";
+      if (won.length && won.length < i.legs.length) odds = american(won.reduce((a, l) => a * dec(l.hrOdds), 1));
+    }
+    {
+      i.result = { res, odds, at: now.toISOString() };
+      changed = true;
+      log(`  graded ${i.cat} ${i.sport} #${i.n}: ${res}`);
+    }
+  }
+  return changed;
+}
+
+// ---------- writing data.json ----------
+const CAT = {
+  legday: { cat: "LEG DAY", grp: "O" }, edge: { cat: "Edge", grp: "E" }, potd: { cat: "POTD", grp: "O" },
+  plus100: { cat: "Parlay +100", grp: "O" }, plus250: { cat: "+250", grp: "O" },
+};
+function rec(o) { o.pct = o.w + o.l ? Math.round((o.w / (o.w + o.l)) * 100) : 0; return o; }
+function bump(o, res, uu, pendingDelta = 0) {
+  if (!o) return;
+  if (res === "W") o.w = (o.w ?? 0) + 1; else if (res === "L") o.l = (o.l ?? 0) + 1; else if (res === "P" || res === "V") o.p = (o.p ?? 0) + 1;
+  if (uu != null && "units" in o) o.units = Math.round(((o.units ?? 0) + uu) * 100) / 100;
+  if (pendingDelta && "pending" in o) o.pending = Math.max(0, (o.pending ?? 0) + pendingDelta);
+  rec(o);
+}
+const blank = () => ({ w: 0, l: 0, p: 0, pct: 0 });
+const blankU = () => ({ w: 0, l: 0, p: 0, pct: 0, units: 0, pending: 0 });
+
+function resultRows(i) {
+  const c = CAT[i.cat];
+  const leg = i.legs[0];
+  const sport = ROW_SPORT[i.sport];
+  const base = { date: i.cid.slice(0, 10), sport, grp: c.grp, cat: c.cat, cid: i.cid, rule: RULE_IDS[i.cat], src: "collector" };
+  const res = i.result?.res ?? "";
+  const uu = i.result ? units(res, i.result.odds ?? i.odds) : 0;
+  if (i.legs.length === 1 && i.cat !== "plus250" && i.cat !== "plus100") {
+    const pick = pickText(leg);
+    return [{
+      ...base, prop: i.cat === "edge" ? `${sport} ${FAM[leg.market] ?? leg.market}` : i.cat === "potd" ? `${sport} ${FAM[leg.market] ?? leg.market}` : pick,
+      pick: i.cat === "legday" ? `#${i.rank} ${pick}` : pick, odds: fmtOdds(leg.hrOdds), res, stat: leg.result?.stat ?? "", alt: leg.alt === true,
+      ...(i.cat === "legday" ? { rank: i.rank } : {}), uu, game: gameText(leg), leg: false, img: null, sub: "", fam: FAM[leg.market] ?? leg.market,
+      ...(leg.sogL10 != null ? { sog_l10: leg.sogL10, sog_agree: leg.sogAgree } : {}),
+    }];
+  }
+  const legsTxt = i.legs.map(pickText);
+  if (i.cat === "plus100") {
+    return [{
+      ...base, prop: `${sport} parlay`, pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), res, stat: res ? resWord[res] : "—", sub: legsTxt.join(" + "), leg: false, img: null, alt: i.legs.some((l) => l.alt),
+      fam: "Parlay", uu, legs: i.legs.map((l) => ({ pick: pickText(l), result: l.result?.res ?? null, stat: l.result?.stat ?? "" })),
+      display_label: "+100", display: { hidden: false, legacy: false, product: "plus100" },
+    }];
+  }
+  const tid = `${base.date}|alt250|${BOARD_KEY[i.sport]}|${i.n}`;
+  const common = { tk: BOARD_KEY[i.sport], tid, ticket_key: "alt250", label: "+250", display: { hidden: false, legacy: false, product: "plus250" } };
+  return [
+    { ...base, ...common, prop: "+250", pick: `+250 ${i.legs.length}-leg #${i.n}`, odds: fmtOdds(i.odds), res, stat: res ? resWord[res] : "—", alt: i.legs.some((l) => l.alt), leg: false, img: null, sub: legsTxt.join(" + "), fam: "Parlay", uu },
+    ...i.legs.map((l, k) => ({ ...base, ...common, cid: `${i.cid}#${k}`, leg: true, prop: `${sport} +250 leg`, pick: pickText(l), odds: fmtOdds(l.hrOdds), res: l.result?.res ?? "", stat: l.result?.stat ?? "—", alt: l.alt === true, fam: FAM[l.market] ?? l.market, img: null, sub: "", gm: gameText(l) })),
+  ];
+}
+
+function writeDesk(day) {
+  const data = readJson(DATA, null);
+  if (!data) throw new Error(`no ${DATA}`);
+  const rv = (data.results_v2 ??= { rows: [] });
+  rv.rows ??= [];
+  const byCid = new Map(rv.rows.filter((r) => r.cid).map((r) => [r.cid, r]));
+  data.record ??= {};
+  data.record.chart ??= [];
+  data.record.overall ??= {};
+  data.edge_record ??= { overall: blankU(), by_sport: {}, by_prop: {} };
+  data.safe250_record ??= { overall: blank(), by_sport: {}, by_rule: {} };
+  data.clv ??= { plays: [] };
+  data.clv.plays ??= [];
+  const summary = rv.summary ?? {};
+
+  for (const i of day.items) {
+    // Results ledger: rows go in when posted and are filled in when graded.
+    for (const r of resultRows(i)) {
+      const old = byCid.get(r.cid);
+      if (old) Object.assign(old, r); else { rv.rows.push(r); byCid.set(r.cid, r); }
+    }
+    const sport = ROW_SPORT[i.sport];
+    if (!i.counted?.posted) {
+      if (i.cat === "edge") { const by = (data.edge_record.by_sport[sport] ??= blankU()); const fam = `${sport} ${FAM[i.legs[0].market] ?? i.legs[0].market}`; const bp = (data.edge_record.by_prop[fam] ??= blankU()); for (const o of [data.edge_record.overall, by, bp]) o.pending = (o.pending ?? 0) + 1; }
+      if (summary[CAT[i.cat].grp]?.tickets) summary[CAT[i.cat].grp].tickets.pending = (summary[CAT[i.cat].grp].tickets.pending ?? 0) + 1;
+      i.counted = { ...(i.counted ?? {}), posted: true };
+    }
+    if (i.result && !i.counted.graded) {
+      const res = i.result.res;
+      const uu = units(res, i.result.odds ?? i.odds);
+      if (res === "W" || res === "L") {
+        const last = data.record.chart.length ? data.record.chart[data.record.chart.length - 1][1] : 0;
+        data.record.chart.push([mmdd(i.cid.slice(0, 10)), last + (res === "W" ? 1 : -1)]);
+      }
+      if (i.cat === "potd") bump((data.record.overall.potd ??= blank()), res);
+      if (i.cat === "plus100") { bump((data.record.overall.parlay ??= blank()), res); for (const l of i.legs) if (l.result) bump((data.record.overall.legs ??= blank()), l.result.res); }
+      if (i.cat === "edge") {
+        const fam = `${sport} ${FAM[i.legs[0].market] ?? i.legs[0].market}`;
+        for (const o of [data.edge_record.overall, (data.edge_record.by_sport[sport] ??= blankU()), (data.edge_record.by_prop[fam] ??= blankU())]) bump(o, res, uu, -1);
+      }
+      if (i.cat === "plus250") {
+        const s = data.safe250_record;
+        const key = BOARD_KEY[i.sport];
+        bump(s.overall, res); bump((s.by_sport[key] ??= blank()), res);
+        const r = (s.by_rule[RULE_IDS.plus250] ??= { overall: blank(), by_sport: {} });
+        bump(r.overall, res); bump((r.by_sport[key] ??= blank()), res);
+      }
+      const t = summary[CAT[i.cat].grp]?.tickets;
+      if (t) bump(t, res, uu, -1);
+      i.counted.graded = true;
+    }
+    for (const [k, l] of i.legs.entries()) {
+      if (!l.close || l.clvLogged) continue;
+      data.clv.plays.push({ pick_id: `${i.cid}#${k}`, pick: pickText(l), section: CAT[i.cat].cat, section_key: i.cat, sport: ROW_SPORT[l.sport], date: i.cid.slice(0, 10), book: "Hard Rock",
+        posted_odds: fmtOdds(l.hrOdds), close_odds: fmtOdds(l.close.hrOdds), posted_line: l.line, close_line: l.line, clv_pct: l.clv == null ? null : Math.round(l.clv * 10000) / 100, close_at: l.close.at, close_state: "pregame", product: "collector" });
+      l.clvLogged = true;
+    }
+  }
+
+  if (day.runs.morning) {
+    const mine = (cat) => day.items.filter((i) => i.cat === cat);
+    // POTD and +100: the newest in each sport's chain is today's card.
+    const sports = {};
+    for (const sport of PICK_SPORTS) {
+      if (day.slate[sport] !== "games") continue;
+      const p = mine("potd").filter((i) => i.sport === sport).pop();
+      const t = mine("plus100").filter((i) => i.sport === sport).pop();
+      const tStatus = t ? (t.result ? resWord[t.result.res] : "Pending") : null;
+      sports[BOARD_KEY[sport]] = {
+        potd: p ? { ...playRow(p.legs[0]), why_src: `POTD #${p.n}`, name: `POTD #${p.n}` } : null,
+        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l)) } : null,
+      };
+    }
+    const potdBy = {};
+    for (const [sport, code] of Object.entries(day.status.potd)) if (day.slate[sport] === "games") potdBy[BOARD_KEY[sport]] = code === "chain_done" ? "posted" : code;
+    const anyPosted = Object.values(potdBy).includes("posted");
+    data.today = {
+      title: `${new Date(`${today}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} picks (Hard Rock)`,
+      tickets: [], runners_up: [], ncaaf: [], sports, date: today,
+      potd_status: anyPosted ? "posted" : "none_qualified", potd_status_text: anyPosted ? "" : "No qualifying ticket today", potd_status_by_sport: potdBy,
+      collector: { built: day.runs.morning, tickets: day.runs.tickets ?? null, note: "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data and ESPN player game logs." },
+    };
+    data.edge = { ...(data.edge ?? {}), date: today, picks: mine("edge").map((i) => playRow(i.legs[0], {
+      edge: i.legs[0].ev, fair: fmtOdds(american(1 / i.legs[0].fair)), grade: i.legs[0].grade, edge_single: true,
+      ...(i.legs[0].sogL10 != null ? { sog_l10: i.legs[0].sogL10, sog_agree: i.legs[0].sogAgree } : {}), ...(i.legs[0].bigEdgeAssist ? { big_edge_assist: true } : {}),
+    })) };
+    const posted = {};
+    for (const i of mine("legday")) { const k = BOARD_KEY[i.sport]; posted[k] ??= { at: etClock(i.postedAt), n: 0, source: "collector", held: [] }; posted[k].n++; }
+    data.legday = { date: today, posted, board: mine("legday").map((i) => { const r = playRow(i.legs[0], { rank: i.rank }); return { ...r, player: i.legs[0].player, prop: propText(i.legs[0]), pick: undefined, status: r.res ? r.status : "pending" }; }) };
+    for (const cap of Array.isArray(data.cappers) ? data.cappers : []) if (cap && typeof cap === "object") cap.today = [];
+    // The Heist was Grok's; with no new Heist the old card would stay up, so it is cleared.
+    if (data.heist && data.heist.date !== today) data.heist = null;
+  }
+  if (day.runs.tickets) {
+    const s250 = { sports: {}, availability: {}, notes: {}, extra: [], closed: [] };
+    for (const sport of PICK_SPORTS) {
+      if (day.slate[sport] !== "games") continue;
+      const key = BOARD_KEY[sport];
+      const i = day.items.filter((x) => x.cat === "plus250" && x.sport === sport).pop();
+      if (i) {
+        s250.sports[key] = { sport: key, n: i.legs.length, id: `${today}|alt250|${key}|${i.n}`, ticket_key: "alt250", label: "+250", odds: fmtOdds(i.odds), posted: etClock(i.postedAt), rule: RULE_IDS.plus250, odds_window: [3.0, 4.25], max_legs: 4, locked: true, status: i.result ? resWord[i.result.res] : "Pending", legs: i.legs.map((l) => playRow(l)) };
+        if (sport === "nba") s250.notes[key] = "NBA legs skip the defense-rank check: no free NBA defense source answers from GitHub.";
+      } else if (day.status.plus250[sport]) {
+        s250.availability[key] = { available: false, reason: day.status.plus250[sport] };
+      }
+    }
+    data.safe250 = { ...(data.safe250 ?? {}), date: today, label: "+250", ...s250, trial: { rule: RULE_IDS.plus250, since: data.safe250?.trial?.rule === RULE_IDS.plus250 ? data.safe250.trial.since : today } };
+  }
+  data.generated = now.getTime() / 1000;
+  writeJson(DATA, data, 1);
+}
+
+// ---------- main ----------
+const day = readDay(today);
+const yesterday = etDate(now.getTime() - 24 * 3600e3);
+const prev = readDay(yesterday);
+
+// 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
+const snapAt = hour >= 18 ? "18" : hour >= 13 ? "13" : hour >= 7 ? "07" : null;
+if (snapAt && !day.runs[`snap${snapAt}`] && process.env.COLLECTOR_NO_ARCHIVE !== "1") {
+  const stamp = `${String(hour).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`;
+  const sizes = {};
+  for (const sport of ARCHIVE_SPORTS) {
+    const rows = await rowsFor(sport);
+    if (!rows.length) continue;
+    sizes[sport] = { rows: rows.length, ...(dry ? {} : saveArchive(ARCHIVE, today, stamp, sport, rows, now.toISOString())) };
+  }
+  log(`Archive ${stamp}: ${JSON.stringify(sizes)}`);
+  day.runs[`snap${snapAt}`] = now.toISOString();
+  day.archive = { ...(day.archive ?? {}), [stamp]: sizes };
+}
+
+// 2. What each team allows, from NHL box scores and nflverse weekly stats (a few at a time until the season is in).
+for (const sport of ["nhl", "nfl"]) await feeds.updateAllowed(`${STATE}/allowed`, sport, today, Number(process.env.COLLECTOR_MAX_BOXES ?? 150)).catch((e) => log(`  allowed ${sport}: ${e.message}`));
+
+// 3. Picks: Leg Day, Edge and POTD at 7 AM; +100 and +250 at 10 AM; chains after each settles.
+if (!noPicks) {
+  if (hour >= 7 && !day.runs.morning) { await buildMorning(day); day.runs.morning = now.toISOString(); }
+  if (hour >= 10 && !day.runs.tickets) { await buildTickets(day); day.runs.tickets = now.toISOString(); }
+}
+
+// 4. Closing prices and grades, for yesterday's late games too.
+await closeAndGrade(prev);
+await closeAndGrade(day);
+if (!noPicks && day.runs.morning) await buildChains(day);
+
+// 5. Save state and the app's file.
+writeDesk(prev);
+writeDesk(day);
+writeJson(dayFile(yesterday), prev, 1);
+if (day.runs.morning || day.items.length || Object.keys(day.runs).length) writeJson(dayFile(today), day, 1);
+log(`Done ${now.toISOString()}: ${day.items.length} items today, ${day.items.filter((i) => i.result).length} graded.`);
