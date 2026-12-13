@@ -1,0 +1,326 @@
+{
+ "player_status_n": 28,
+ "player_status_sample": [
+  {
+   "sp": "NBA",
+   "team": "Boston Celtics",
+   "label": "Out",
+   "raw": "Out",
+   "src": "Sleeper player list",
+   "posted": "2026-12-13 2:41 PM ET",
+   "note": "Rest",
+   "name": "Neemias Queta",
+   "key": "neemias queta"
+  },
+  {
+   "sp": "NBA",
+   "team": "San Antonio Spurs",
+   "label": "GTD",
+   "raw": "GTD",
+   "src": "Sleeper player list",
+   "posted": "2026-12-12 6:35 PM ET",
+   "note": "Calf",
+   "name": "Tobias Harris",
+   "key": "tobias harris"
+  },
+  {
+   "sp": "NBA",
+   "team": "San Antonio Spurs",
+   "label": "GTD",
+   "raw": "GTD",
+   "src": "Sleeper player list",
+   "posted": "2026-12-12 7:15 PM ET",
+   "note": "Hip",
+   "name": "Victor Wembanyama",
+   "key": "victor wembanyama"
+  },
+  {
+   "sp": "NBA",
+   "team": "Boston Celtics",
+   "label": "Out",
+   "raw": "Out",
+   "src": "Sleeper player list",
+   "posted": "2026-12-13 11:25 AM ET",
+   "note": "Personal",
+   "name": "Payton Pritchard",
+   "key": "payton pritchard"
+  },
+  {
+   "sp": "NBA",
+   "team": "San Antonio Spurs",
+   "label": "GTD",
+   "raw": "GTD",
+   "src": "Sleeper player list",
+   "posted": "2026-12-12 7:15 PM ET",
+   "note": "Ankle",
+   "name": "Dylan Harper",
+   "key": "dylan harper"
+  },
+  {
+   "sp": "NBA",
+   "team": "Sacramento Kings",
+   "label": "GTD",
+   "raw": "GTD",
+   "src": "Sleeper player list",
+   "posted": "2026-12-12 8:15 PM ET",
+   "note": "Ankle",
+   "name": "Keegan Murray",
+   "key": "keegan murray"
+  },
+  {
+   "sp": "NBA",
+   "team": "Toronto Raptors",
+   "label": "Out",
+   "raw": "Out",
+   "src": "Sleeper player list",
+   "posted": "2026-12-13 2:35 PM ET",
+   "note": "Lower Leg",
+   "name": "Collin Murray-Boyles",
+   "key": "collin murray-boyles"
+  },
+  {
+   "sp": "NBA",
+   "team": "Oklahoma City Thunder",
+   "label": "Out",
+   "raw": "Out",
+   "src": "Sleeper player list",
+   "posted": "2026-12-13 2:30 PM ET",
+   "note": "Back",
+   "name": "Isaiah Hartenstein",
+   "key": "isaiah hartenstein"
+  }
+ ],
+ "late_injury": {
+  "date": "2026-12-13",
+  "checked_et": "2026-12-13 2:55 PM ET",
+  "stage": "Sleeper + pulled props",
+  "flags": []
+ },
+ "plays": [
+  {
+   "pick": "Allen Graves Over 5.5 Rebounds",
+   "sport": "NBA",
+   "why": "Hit: 4/10 at line, 2/5 (L10 avg 5.2 vs 5.5 line) · Season 5/23 · Minutes L5 16/20/37/29/23 · Matchup: OKC 5/30 vs this stat (5.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair +170 from 4 books (no-vig consensus, exchanges count double), edge 7.4%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 5,
+    "of": 30,
+    "pg": 5.5,
+    "gp": 11,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "HOU Team Total Over 126.5",
+   "sport": "NBA",
+   "why": "Fair +278 from 6 books (no-vig consensus, exchanges count double), edge 5.8%",
+   "hr_absent": null,
+   "opp_rank": null
+  },
+  {
+   "pick": "Auston Matthews Over 1.5 Points",
+   "sport": "NHL",
+   "why": "Hit: 2/10 at line, 1/5 (L10 avg 0.7 vs 1.5 line) · Season 9/33 · TOI L10 21.2 · Matchup: ANA 2/32 vs this stat (10.8 allowed per game, 1 = best for the side taken) · Fair +170 from 17 books (no-vig consensus, exchanges count double), edge 3.8%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 2,
+    "of": 32,
+    "pg": 10.8,
+    "gp": 20,
+    "src": "NHL box scores",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Matthew Knies Over 0.5 Assists",
+   "sport": "NHL",
+   "why": "Hit: 3/10 at line, 1/5 (L10 avg 0.3 vs 0.5 line) · Season 9/30 · TOI L10 19.4 · Matchup: NYR 26/32 vs this stat (4.7 allowed per game, 1 = best for the side taken) · Fair +190 from 18 books (no-vig consensus, exchanges count double), edge 3.4%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 26,
+    "of": 32,
+    "pg": 4.7,
+    "gp": 18,
+    "src": "NHL box scores",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Zach LaVine Over 2.5 Rebounds",
+   "sport": "NBA",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 4.3 vs 2.5 line) · Season 14/16 · Minutes L5 30/30/39/32/36 · Matchup: NOP 6/30 vs this stat (5.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair -107 from 18 books (no-vig consensus, exchanges count double), edge -5.4%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 6,
+    "of": 30,
+    "pg": 5.5,
+    "gp": 13,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Zach LaVine Over 2.5 Rebounds",
+   "sport": "NBA",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 4.3 vs 2.5 line) · Season 14/16 · Minutes L5 30/30/39/32/36 · Matchup: NOP 6/30 vs this stat (5.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair -107 from 18 books (no-vig consensus, exchanges count double), edge -5.4%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 6,
+    "of": 30,
+    "pg": 5.5,
+    "gp": 13,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Immanuel Quickley Over 4.5 Assists",
+   "sport": "NBA",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 9.2 vs 4.5 line) · Season 17/20 · Minutes L5 35/32/33/33/38 · Matchup: OKC 16/30 vs this stat (3.4 allowed per player with 20+ min, 1 = best for the side taken)",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 16,
+    "of": 30,
+    "pg": 3.4,
+    "gp": 11,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Gage Goncalves Under 0.5 Points",
+   "sport": "NHL",
+   "why": "Hit: 8/10 at line, 5/5 (L10 avg 0.2 vs 0.5 line) · Season 23/28 · TOI L10 16.2 · Matchup: STL 18/32 vs this stat (8.4 allowed per game, 1 = best for the side taken) · Fair -102 from 17 books (no-vig consensus, exchanges count double), edge -10.6%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 18,
+    "of": 32,
+    "pg": 8.4,
+    "gp": 19,
+    "src": "NHL box scores",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Victor Hedman Under 0.5 Points",
+   "sport": "NHL",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 0 vs 0.5 line) · Season 20/26 · TOI L10 16.6 · Matchup: STL 18/32 vs this stat (8.4 allowed per game, 1 = best for the side taken) · Fair -193 from 12 books (no-vig consensus, exchanges count double), edge -0.3%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 18,
+    "of": 32,
+    "pg": 8.4,
+    "gp": 19,
+    "src": "NHL box scores",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Morgan Rielly Under 0.5 Assists",
+   "sport": "NHL",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 0 vs 0.5 line) · Season 19/29 · TOI L10 20.2 · Matchup: ANA 31/32 vs this stat (6.8 allowed per game, 1 = best for the side taken) · Fair -221 from 8 books (no-vig consensus, exchanges count double), edge -6.1%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 31,
+    "of": 32,
+    "pg": 6.8,
+    "gp": 20,
+    "src": "NHL box scores",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Josh Allen Over 0.5 Interceptions",
+   "sport": "NFL",
+   "why": "Hit: 9/10 at line, 5/5 (L10 avg 1.2 vs 0.5 line) · Season 9/12 · Matchup: GB 2/32 vs this stat (1.3 allowed per game, 1 = best for the side taken) · Fair -104 from 15 books (no-vig consensus, exchanges count double), edge -6.5%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 2,
+    "of": 32,
+    "pg": 1.3,
+    "gp": 12,
+    "src": "nflverse weekly stats",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "James Cook Anytime TD",
+   "sport": "NFL",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.1 vs 0.5 line) · Season 11/12 · Matchup: GB 17/32 vs this stat (2.6 allowed per game, 1 = best for the side taken)",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 17,
+    "of": 32,
+    "pg": 2.6,
+    "gp": 12,
+    "src": "nflverse weekly stats",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Christian McCaffrey Anytime TD",
+   "sport": "NFL",
+   "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.4 vs 0.5 line) · Season 11/12 · Matchup: LAR 31/32 vs this stat (1.4 allowed per game, 1 = best for the side taken)",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 31,
+    "of": 32,
+    "pg": 1.4,
+    "gp": 12,
+    "src": "nflverse weekly stats",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Zach LaVine Over 1.5 Threes",
+   "sport": "NBA",
+   "why": "Hit: 8/10 at line, 5/5 (L10 avg 2.7 vs 1.5 line) · Season 13/16 · Minutes L5 30/30/39/32/36 · Matchup: NOP 5/30 vs this stat (2 allowed per player with 20+ min, 1 = best for the side taken) · Fair -137 from 23 books (no-vig consensus, exchanges count double), edge -4.9%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 5,
+    "of": 30,
+    "pg": 2,
+    "gp": 13,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Scottie Barnes Over 19.5 Points",
+   "sport": "NBA",
+   "why": "Hit: 9/10 at line, 5/5 (L10 avg 32.2 vs 19.5 line) · Season 15/17 · Minutes L5 38/39/38/38/36 · Matchup: OKC 10/30 vs this stat (14.6 allowed per player with 20+ min, 1 = best for the side taken) · Fair -258 from 2 books (no-vig consensus, exchanges count double), edge -7.4%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 10,
+    "of": 30,
+    "pg": 14.6,
+    "gp": 11,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  },
+  {
+   "pick": "Jabari Smith Over 1.5 Threes",
+   "sport": "NBA",
+   "why": "Hit: 7/10 at line, 4/5 (L10 avg 2.4 vs 1.5 line) · Season 17/24 · Minutes L5 30/36/24/36/27 · Matchup: CHI 14/30 vs this stat (1.7 allowed per player with 20+ min, 1 = best for the side taken) · Fair -148 from 23 books (no-vig consensus, exchanges count double), edge -6.2%",
+   "hr_absent": null,
+   "opp_rank": {
+    "rank": 14,
+    "of": 30,
+    "pg": 1.7,
+    "gp": 9,
+    "src": "ESPN game logs, per player with 20+ minutes",
+    "per": "player",
+    "scale": "1 = best matchup for the side taken"
+   }
+  }
+ ],
+ "safe250_notes": {}
+}
