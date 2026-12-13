@@ -395,6 +395,8 @@ function writeDesk(day) {
     for (const i of mine("legday")) { const k = BOARD_KEY[i.sport]; posted[k] ??= { at: etClock(i.postedAt), n: 0, source: "collector", held: [] }; posted[k].n++; }
     data.legday = { date: today, posted, board: mine("legday").map((i) => { const r = playRow(i.legs[0], { rank: i.rank }); return { ...r, player: i.legs[0].player, prop: propText(i.legs[0]), pick: undefined, status: r.res ? r.status : "pending" }; }) };
     for (const cap of Array.isArray(data.cappers) ? data.cappers : []) if (cap && typeof cap === "object") cap.today = [];
+    // The Heist was Grok's; with no new Heist the old card would stay up, so it is cleared.
+    if (data.heist && data.heist.date !== today) data.heist = null;
   }
   if (day.runs.tickets) {
     const s250 = { sports: {}, availability: {}, notes: {}, extra: [], closed: [] };

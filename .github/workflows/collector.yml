@@ -1,0 +1,50 @@
+# ParlayBOT collector: every 30 minutes, free. Refills parlay/data.json (the app's file) from Linemate,
+# the NHL's public feed, nflverse open data and ESPN player game logs, keeps its own state in collector/state,
+# and saves Linemate's whole board three times a day as files on a monthly release (not in the repo).
+name: ParlayBOT collector
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: parlaybot-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the collector
+        env:
+          COLLECTOR_ARCHIVE: archive-out
+        run: node collector/run.mjs
+      - name: Save Linemate snapshots to this month's release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -d archive-out ] && [ -n "$(find archive-out -type f -name '*.json.gz' | head -1)" ]; then
+            tag="linemate-$(TZ=America/New_York date +%Y-%m)"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Linemate snapshots $(TZ=America/New_York date +%Y-%m)" --notes "Linemate's whole board, saved three times a day by the ParlayBOT collector. File name: date_time-sport.json.gz (Eastern time)."
+            for f in $(find archive-out -type f -name '*.json.gz'); do
+              d=$(basename "$(dirname "$f")")
+              cp "$f" "archive-out/${d}_$(basename "$f")"
+              gh release upload "$tag" "archive-out/${d}_$(basename "$f")" --clobber
+            done
+          fi
+      - name: Commit the app's file and the collector's state
+        run: |
+          git config user.name "parlaybot-collector"
+          git config user.email "parlaybot-collector@users.noreply.github.com"
+          git add parlay/data.json collector/state
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "Collector run $(TZ=America/New_York date '+%Y-%m-%d %H:%M ET')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
