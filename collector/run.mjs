@@ -11,6 +11,7 @@ import { save as saveArchive } from "./lib/archive.mjs";
 import { loadAllowed, oppRank } from "./lib/enrich.mjs";
 import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
+import { gradeDay } from "./lib/ledger.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -521,6 +522,25 @@ await checkPulled(day);
 await closeAndGrade(prev);
 await closeAndGrade(day);
 if (!noPicks && day.runs.morning) await buildChains(day);
+
+// 4b. Every saved Hard Rock prop from yesterday, overs and unders, graded from 9 AM (retried every 3 hours, 4 tries at most).
+{
+  const lf = `${STATE}/ledger/days.json`;
+  const ld = readJson(lf, {});
+  const date = process.env.COLLECTOR_LEDGER_DATE ?? yesterday;
+  const st = (ld[date] ??= { attempts: 0, done: false });
+  const due = process.env.COLLECTOR_LEDGER_DATE || (hour >= 9 && !st.done && (!st.last || now.getTime() - Date.parse(st.last) >= 3 * 3600e3));
+  if (due && process.env.COLLECTOR_NO_LEDGER !== "1") {
+    try {
+      st.attempts++;
+      const final = st.attempts >= 4;
+      const r = await gradeDay({ date, stateDir: STATE, archiveDir: ARCHIVE, feeds, matchGame, unitOf, now, final, log });
+      Object.assign(st, { last: now.toISOString(), counts: r.counts, done: r.done || final });
+    } catch (e) { st.last = now.toISOString(); log(`  ledger ${date}: ${e.message}`); }
+    for (const k of Object.keys(ld)) if (k < etDate(now.getTime() - 30 * 24 * 3600e3)) delete ld[k];
+    writeJson(lf, ld, 1);
+  }
+}
 
 // 5. Save state and the app's file.
 writeDesk(prev);

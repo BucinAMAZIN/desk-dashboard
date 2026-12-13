@@ -1,6 +1,7 @@
 # ParlayBOT collector: every 30 minutes, free. Refills parlay/data.json (the app's file) from Linemate,
 # the NHL's public feed, nflverse open data and ESPN player game logs, keeps its own state in collector/state,
-# and saves Linemate's whole board three times a day as files on a monthly release (not in the repo).
+# saves Linemate's whole board three times a day as files on a monthly release (not in the repo), and each
+# morning grades every saved Hard Rock NBA, NHL and NFL prop from the day before (graded files go to the release too).
 name: ParlayBOT collector
 on:
   schedule:
@@ -25,6 +26,7 @@ jobs:
       - name: Run the collector
         env:
           COLLECTOR_ARCHIVE: archive-out
+          GITHUB_TOKEN: ${{ github.token }}
         run: node collector/run.mjs
       - name: Save Linemate snapshots to this month's release
         env:

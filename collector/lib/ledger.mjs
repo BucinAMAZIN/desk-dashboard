@@ -1,0 +1,125 @@
+// Every Hard Rock player prop Linemate showed for a day, overs and unders, main and alternate lines,
+// graded the next morning from the same free sources the picks use. Read from the day's saved snapshots
+// on the release; the graded file goes back to the release, and running totals stay in collector/state.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync, gunzipSync } from "node:zlib";
+import { dec } from "./shared.js";
+import { playerCandidates } from "./edge.mjs";
+
+export const LEDGER_SPORTS = ["nba", "nhl", "nfl"];
+const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
+
+/** A packed snapshot entry back into the shape of a Linemate row, so the usual price code reads it. */
+function unpackRows(entry) {
+  const books = {};
+  for (const [book, sides] of Object.entries(entry.books ?? {})) {
+    const b = {};
+    for (const [side, rungs] of Object.entries(sides)) {
+      const s = { alternates: {} };
+      let k = 0;
+      for (const r of rungs) {
+        if (r[0] === "open" || typeof r[0] !== "number" || r[1] == null) continue;
+        const one = { value: r[0], odds: { american: r[1] }, ...(r[3] ? { operatorData: { selectionId: r[3] } } : {}) };
+        if (r[2] === 1 && !s.current) s.current = one; else s.alternates[k++] = one;
+      }
+      b[side] = s;
+    }
+    books[book] = b;
+  }
+  return {
+    type: entry.type, gameId: entry.game, timestamp: entry.start, market: { name: entry.market, type: entry.mtype, books },
+    player: entry.player ? { playerId: entry.player.id, fullName: entry.player.name, position: entry.player.pos } : undefined,
+    team: { code: entry.team }, opposingTeam: { code: entry.opp }, home: entry.home, signals: [],
+  };
+}
+
+async function listAssets(tag, token) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${tag}`, { headers: { accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) } });
+  if (r.status === 404) return [];
+  if (!r.ok) throw new Error(`release ${tag}: HTTP ${r.status}`);
+  return (await r.json()).assets ?? [];
+}
+
+async function download(tag, name) {
+  const r = await fetch(`https://github.com/${REPO}/releases/download/${tag}/${encodeURIComponent(name)}`);
+  if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+  return JSON.parse(gunzipSync(Buffer.from(await r.arrayBuffer())));
+}
+
+const bucket = (odds) => {
+  const p = 1 / dec(odds);
+  return p >= 0.8 ? "80%+" : p >= 0.7 ? "70-80%" : p >= 0.6 ? "60-70%" : p >= 0.5 ? "50-60%" : p >= 0.4 ? "40-50%" : p >= 0.3 ? "30-40%" : "under 30%";
+};
+
+/**
+ * Grade one day. Prices come from the last snapshot saved before each game started; the opening price is the first one saved.
+ * Returns { done, counts } and writes archiveDir/date/graded-sport.json.gz for upload.
+ */
+export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, unitOf, now, final = false, log = () => {} }) {
+  const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? null;
+  const tags = [...new Set([`linemate-${date.slice(0, 7)}`, `linemate-${now.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).slice(0, 7)}`])];
+  const assets = [];
+  for (const tag of tags) for (const a of await listAssets(tag, token)) assets.push({ tag, name: a.name });
+  const counts = {};
+  let pendingAll = 0;
+  for (const sport of LEDGER_SPORTS) {
+    const snaps = assets.filter((a) => a.name.startsWith(`${date}_`) && /^\d{4}$/.test(a.name.slice(11, 15)) && a.name.endsWith(`-${sport}.json.gz`))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    if (!snaps.length) { counts[sport] = { lines: 0, note: "no snapshot saved that day" }; continue; }
+    const lines = new Map();
+    for (const s of snaps) {
+      const d = await download(s.tag, s.name);
+      const at = Date.parse(d.at);
+      const rows = d.entries.filter((e) => e.type === "player").map(unpackRows);
+      for (const c of playerCandidates(rows, sport)) {
+        if (!(Date.parse(c.start) > at)) continue; // a price saved after the start is a live price, not a pregame one
+        if (c.gameId.slice(0, 8) !== date.replace(/-/g, "")) continue;
+        const k = `${c.gameId}|${c.player}|${c.market}|${c.side}|${c.line}`;
+        const old = lines.get(k);
+        lines.set(k, { ...c, openOdds: old?.openOdds ?? c.hrOdds, openAt: old?.openAt ?? d.at, priceAt: d.at });
+      }
+    }
+    const games = sport === "nba" ? [] : await feeds.games(sport, date);
+    const out = [];
+    let pending = 0;
+    for (const c of lines.values()) {
+      const l = { ...c };
+      if (sport !== "nba") { const m = matchGame(games, l); if (m) l.feedGame = m.game.id; }
+      let r = null;
+      // By the next morning an NBA player missing from their game log, or an NFL player missing from a final stat file, did not play.
+      try { r = await feeds.gradeLeg(l, unitOf, { fresh: false, nbaVoidH: 12, nflVoidH: 12 }); } catch (e) { log(`  ledger ${sport} ${l.player}: ${e.message}`); }
+      if (!r) pending++;
+      out.push({
+        game: l.gameId, start: l.start, player: l.player, team: l.team, opp: l.opp, market: l.market, side: l.side, line: l.line, alt: l.alt,
+        odds: l.hrOdds, open: l.openOdds, priceAt: l.priceAt, fair: l.fair == null ? null : Math.round(l.fair * 10000) / 10000,
+        ev: l.ev == null ? null : Math.round(l.ev * 10000) / 10000, books: l.books, res: r?.res ?? null, actual: r?.actual ?? null,
+      });
+    }
+    pendingAll += pending;
+    const tally = { lines: out.length, W: 0, L: 0, P: 0, V: 0, pending };
+    for (const x of out) if (x.res) tally[x.res]++;
+    counts[sport] = tally;
+    mkdirSync(`${archiveDir}/${date}`, { recursive: true });
+    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), lines: out })));
+    log(`  ledger ${date} ${sport}: ${JSON.stringify(tally)}`);
+    if (!pending || final) addTotals(stateDir, sport, date, out);
+  }
+  return { done: pendingAll === 0, counts };
+}
+
+/** Running hit rates by sport, market, side and price band (implied chance at Hard Rock), kept small in state. */
+function addTotals(stateDir, sport, date, out) {
+  const f = `${stateDir}/ledger/totals.json`;
+  const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { days: {}, rows: {} };
+  if (t.days[`${date}|${sport}`]) return;
+  for (const x of out) {
+    if (!x.res) continue;
+    const k = `${sport}|${x.market}|${x.side}|${bucket(x.odds)}`;
+    const r = (t.rows[k] ??= { n: 0, W: 0, L: 0, P: 0, V: 0, units: 0 });
+    r.n++; r[x.res]++;
+    r.units = Math.round((r.units + (x.res === "W" ? dec(x.odds) - 1 : x.res === "L" ? -1 : 0)) * 100) / 100;
+  }
+  t.days[`${date}|${sport}`] = out.length;
+  mkdirSync(`${stateDir}/ledger`, { recursive: true });
+  writeFileSync(f, JSON.stringify(t, null, 0));
+}

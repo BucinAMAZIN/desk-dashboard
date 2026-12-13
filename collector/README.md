@@ -11,6 +11,10 @@ What each run does:
 2. At 7 AM it builds Leg Day, Edge and POTD; at 10 AM +100 and +250, using the old app's rules
    (`collector/lib/pickers.mjs`). After a POTD or +100 settles, the next one in the chain is built.
 3. It records closing prices and grades every pick, then updates the records in `parlay/data.json`.
+4. From 9 AM it grades every Hard Rock NBA, NHL and NFL player prop saved the day before: overs and unders,
+   main and alternate lines, priced from the last snapshot before each game started. The graded file
+   (`date_graded-sport.json.gz`) goes on the release, and running hit rates by sport, prop, side and price band
+   stay in `collector/state/ledger/totals.json`. Retried every 3 hours, 4 tries at most.
 
 Sources:
 

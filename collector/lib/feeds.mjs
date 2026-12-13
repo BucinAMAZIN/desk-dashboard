@@ -308,7 +308,7 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
   }
 
   /** A leg's result once its game is over: { res, actual, stat } or null while pending. */
-  async function gradeLeg(l, unitOf) {
+  async function gradeLeg(l, unitOf, { fresh = true, nbaVoidH = 30, nflVoidH = 30 } = {}) {
     const started = Date.parse(l.start);
     if (!(started < now.getTime())) return null;
     const late = now.getTime() - started;
@@ -324,7 +324,7 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
       const pl = findPlayer(b.players, l.player, l.team) ?? findPlayer(b.players, l.player);
       if (!pl) {
         // NFL stat files list only players with a stat; wait a day before calling it a void.
-        if (late > (l.sport === "nfl" ? 30 : 6) * 3600e3) return { res: "V", actual: null, stat: "did not play" };
+        if (late > (l.sport === "nfl" ? nflVoidH : 6) * 3600e3) return { res: "V", actual: null, stat: "did not play" };
         return null;
       }
       const actual = MARKETS[l.sport][l.market].stat(pl.stats);
@@ -336,10 +336,10 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
       const opp = l.kind === "player" ? l.opp : null;
       if (l.kind === "player") {
         const id = l.espnId ?? (await nbaIdMap(stateDir, now, log))[nameKey(l.player)];
-        if (!id) return late > 30 * 3600e3 ? { res: "V", actual: null, stat: "no player record" } : null;
-        logCache.delete(id);
+        if (!id) return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "no player record" } : null;
+        if (fresh) logCache.delete(id);
         const row = (await espnLog(id)).find((r) => r.date === date && (!opp || r.opp === opp));
-        if (!row) return late > 30 * 3600e3 ? { res: "V", actual: null, stat: "did not play" } : null;
+        if (!row) return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "did not play" } : null;
         const actual = MARKETS.nba[l.market].stat(logLine(row.raw, "nba"));
         if (actual == null) return null;
         if (!l.espnGame && row.id) l.espnGame = row.id;
