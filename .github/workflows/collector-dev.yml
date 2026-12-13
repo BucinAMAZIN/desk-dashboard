@@ -22,7 +22,7 @@ jobs:
         run: |
           git config user.name "parlaybot-collector"
           git config user.email "parlaybot-collector@users.noreply.github.com"
-          for d in collector/probe/out collector/dev-out; do [ -e "$d" ] && git add -f "$d"; done; true
+          for d in collector/probe/out collector/dev-out; do if [ -e "$d" ]; then git add -f "$d"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "dev output"
           git push -q origin HEAD:collector-dev
