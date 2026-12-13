@@ -410,5 +410,44 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     log(`  ${sport} allowed file: ${Object.keys(st.games).length} games (${boxes} read this run)`);
   }
 
-  return { games, enrichAll, gradeLeg, updateAllowed };
+  /**
+   * NBA: what each team allows per player who played 20+ minutes against it, from the ESPN game logs already read
+   * (every prop player's season so far). Saved between runs so it grows as more players come up.
+   */
+  function nbaAllowed(dir, today) {
+    const f = `${dir}/nba.json`;
+    let st = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
+    if (!st || st.src !== "ESPN game logs") st = { sport: "nba", src: "ESPN game logs", players: {} };
+    for (const [id, rows] of logCache) {
+      if (!Array.isArray(rows)) continue;
+      const g = (st.players[id] ??= {});
+      for (const r of rows) {
+        if (!r.date || r.date >= today || !r.opp) continue;
+        const l = logLine(r.raw, "nba");
+        if (l.minutes == null || l.points == null) continue;
+        g[r.id] = [r.date, r.opp, l.minutes, l.points, l.rebounds ?? 0, l.assists ?? 0, l.threes ?? 0, l.steals ?? 0, l.blocks ?? 0, l.turnovers ?? 0];
+      }
+    }
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(f, JSON.stringify(st));
+    const keys = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"];
+    const sum = {};
+    for (const g of Object.values(st.players)) {
+      for (const [ev, v] of Object.entries(g)) {
+        if (v[2] < 20) continue;
+        const s = (sum[v[1]] ??= { n: 0, games: new Set(), tot: Object.fromEntries(keys.map((k) => [k, 0])) });
+        s.n++; s.games.add(ev);
+        keys.forEach((k, i) => { s.tot[k] += v[3 + i]; });
+      }
+    }
+    const avg = {};
+    for (const [team, s] of Object.entries(sum)) {
+      if (s.games.size < 3 || s.n < 15) continue;
+      avg[team] = { games: s.games.size, players: s.n, per: Object.fromEntries(keys.map((k) => [k, s.tot[k] / s.n])) };
+    }
+    log(`  nba allowed: ${Object.keys(st.players).length} players' logs, ${Object.keys(avg).length} teams ranked`);
+    return avg;
+  }
+
+  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed };
 }
