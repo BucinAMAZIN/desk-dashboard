@@ -168,5 +168,5 @@ export function oppRank(allowed, c) {
   list.sort((a, b) => (c.side === "under" ? a[1] - b[1] : b[1] - a[1]));
   const i = list.findIndex(([team]) => team === c.opp);
   if (i < 0) return null;
-  return { rank: i + 1, of: list.length, pg: round1(list[i][1]), gp: allowed[c.opp].games, src: "ESPN box scores", scale: "1 = best matchup for the side taken" };
+  return { rank: i + 1, of: list.length, pg: round1(list[i][1]), gp: allowed[c.opp].games, src: c.sport === "nhl" ? "NHL box scores" : c.sport === "nfl" ? "nflverse weekly stats" : "box scores", scale: "1 = best matchup for the side taken" };
 }

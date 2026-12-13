@@ -100,7 +100,10 @@ export async function gameLog(sport, id) {
           const n = num(String(v));
           if (n != null) raw[names[i]] = n;
         });
-        rows.push({ date: String(meta.gameDate ?? "").slice(0, 10), opp: canon(meta.opponent?.abbreviation, sport), home: meta.atVs === "vs", raw, id: String(ev.eventId) });
+        const home = meta.atVs === "vs";
+        const hs = num(String(meta.homeTeamScore ?? "")), as = num(String(meta.awayTeamScore ?? ""));
+        rows.push({ date: String(meta.gameDate ?? "").slice(0, 10), opp: canon(meta.opponent?.abbreviation, sport), home, raw, id: String(ev.eventId),
+          meta: { homeScore: hs, awayScore: as, score: meta.score ?? null, result: meta.gameResult ?? null, keys: Object.keys(meta) } });
       }
     }
   }

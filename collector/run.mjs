@@ -1,13 +1,14 @@
 // ParlayBOT collector: one timed run that saves Linemate's whole board, builds the old categories,
-// grades them from ESPN, and writes everything into parlay/data.json in the shapes the app already reads.
+// grades them from the NHL feed, nflverse open data and ESPN player game logs, and writes everything into parlay/data.json in the shapes the app already reads.
 // Usage: node collector/run.mjs [--dry] [--no-picks]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { MARKETS, SPORTS, dec, american, fmtOdds, hrLink, findPlayer, settle, settleTeam } from "./lib/shared.js";
 import { playerCandidates, teamCandidates } from "./lib/edge.mjs";
 import { loadSport } from "./lib/linemate.mjs";
-import { matchGame, scoreboard, summary } from "./lib/espn.mjs";
+import { matchGame } from "./lib/espn.mjs";
+import { makeFeeds } from "./lib/feeds.mjs";
 import { save as saveArchive } from "./lib/archive.mjs";
-import { enrichAll, updateAllowed, loadAllowed, oppRank } from "./lib/enrich.mjs";
+import { loadAllowed, oppRank } from "./lib/enrich.mjs";
 import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
 
 const dry = process.argv.includes("--dry");
@@ -18,7 +19,7 @@ const ARCHIVE = process.env.COLLECTOR_ARCHIVE ?? "archive-out";
 const now = process.env.COLLECTOR_NOW ? new Date(process.env.COLLECTOR_NOW) : new Date();
 const log = (...a) => console.log(...a);
 
-const PICK_SPORTS = (process.env.COLLECTOR_SPORTS ?? "nba,nhl,nfl,ncaab,ncaaf,wnba,mlb").split(",");
+const PICK_SPORTS = (process.env.COLLECTOR_SPORTS ?? "nba,nhl,nfl").split(",");
 const ARCHIVE_SPORTS = Object.keys(SPORTS);
 const BOARD_KEY = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAA F", ncaab: "NCAAB", wnba: "WNBA", mlb: "MLB" };
 const ROW_SPORT = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAM", wnba: "WNBA", mlb: "MLB" };
@@ -72,12 +73,8 @@ async function rowsFor(sport) {
   }
   return rowsCache.get(sport);
 }
-const boardCache = new Map();
-async function gamesFor(sport, date) {
-  const k = `${sport}|${date}`;
-  if (!boardCache.has(k)) boardCache.set(k, await scoreboard(sport, date).catch((e) => (log(`  ESPN ${sport} ${date}: ${e.message}`), [])));
-  return boardCache.get(k);
-}
+const feeds = makeFeeds({ stateDir: STATE, now, log, rowsFor });
+const gamesFor = (sport, date) => feeds.games(sport, date);
 
 /** Today's priced Hard Rock lines for one sport, tied to ESPN games, with history and matchup rank. */
 async function candidatesFor(sport) {
@@ -89,10 +86,10 @@ async function candidatesFor(sport) {
     .filter((c) => PICKABLE.has(c.market) && Date.parse(c.start) < cutoff && Date.parse(c.start) > now.getTime())
     // Long shots and very steep lines never pass any category, so they don't need ESPN lookups.
     .filter((c) => c.hrOdds >= -600 && c.hrOdds <= 400);
-  const enriched = await enrichAll(raw, games, log);
+  const enriched = await feeds.enrichAll(raw, games, matchGame);
   const allowed = loadAllowed(`${STATE}/allowed`, sport);
   for (const c of enriched) c.oppRank = oppRank(allowed, c);
-  log(`  ${sport}: ${rows.length} Linemate rows, ${raw.length} Hard Rock lines in range, ${enriched.length} tied to ESPN games`);
+  log(`  ${sport}: ${rows.length} Linemate rows, ${raw.length} Hard Rock lines in range, ${enriched.length} tied to games`);
   return enriched;
 }
 
@@ -148,8 +145,7 @@ function playRow(leg, extra = {}) {
     hr_link: hrLink(leg.hrSid),
     link_status: leg.hrSid ? "linked" : "unlinked",
     dk: { na: true },
-    gkey: `${GKEY[leg.sport]}:${leg.espnGame}`,
-    espn_event: leg.espnGame,
+    ...(leg.espnGame ? { gkey: `${GKEY[leg.sport]}:${leg.espnGame}`, espn_event: leg.espnGame } : {}),
     ...extra,
   };
 }
@@ -157,7 +153,7 @@ function playRow(leg, extra = {}) {
 // ---------- building the day's categories ----------
 const cidOf = (cat, sport, n, legs) => `${today}|${cat}|${sport}|${n}|${legs.map((l) => [l.gameId, l.player ?? l.team, l.market, l.side, l.line].join(":")).join("+")}`;
 const slim = (c) => {
-  const keep = ["sport", "kind", "gameId", "espnGame", "start", "market", "side", "line", "player", "playerId", "espnId", "team", "opp", "away", "homeTeam", "awayName", "homeName", "homeAway",
+  const keep = ["sport", "kind", "gameId", "feedGame", "espnGame", "nhlId", "start", "market", "side", "line", "player", "playerId", "espnId", "team", "opp", "away", "homeTeam", "awayName", "homeName", "homeAway",
     "hrOdds", "hrSid", "fair", "ev", "books", "sharp", "spread", "alt", "hits10", "n10", "hits5", "n5", "seasonHits", "seasonGames", "l10Avg", "seasonAvg", "l10", "min5", "toi10", "sog10", "oppRank",
     "rank", "score", "grade", "sogL10", "sogAgree", "bigEdgeAssist"];
   const o = {};
@@ -231,26 +227,10 @@ async function closeAndGrade(day) {
       changed = true;
     }
   }
-  const boxes = {};
   for (const { l } of legs.filter(({ l }) => !l.result && Date.parse(l.start) < now.getTime())) {
     try {
-      boxes[l.espnGame] ??= await summary(l.sport, l.espnGame);
-      const box = boxes[l.espnGame];
-      if (!box?.final) continue;
-      if (l.kind === "team") {
-        const s = settleTeam(l, box);
-        if (s?.res) { l.result = { res: s.res, actual: s.actual, stat: `${box.away} ${box.awayScore}-${box.homeScore} ${box.home}`, at: now.toISOString() }; changed = true; }
-        continue;
-      }
-      const pl = findPlayer(box.players, l.player, l.team) ?? findPlayer(box.players, l.player);
-      if (!pl || pl.didNotPlay) {
-        if (Date.parse(l.start) < now.getTime() - 6 * 3600e3) { l.result = { res: "V", actual: null, stat: "did not play", at: now.toISOString() }; changed = true; }
-        continue;
-      }
-      const actual = MARKETS[l.sport][l.market].stat(pl.stats);
-      if (actual == null) { log(`  stat missing for ${pickText(l)}`); continue; }
-      l.result = { res: settle(l.side, l.line, actual), actual, stat: `${actual} ${unitOf(l)}`.trim(), at: now.toISOString() };
-      changed = true;
+      const r = await feeds.gradeLeg(l, unitOf);
+      if (r) { l.result = { ...r, at: now.toISOString() }; changed = true; }
     } catch (e) {
       log(`  grade ${pickText(l)}: ${e.message}`);
     }
@@ -259,14 +239,16 @@ async function closeAndGrade(day) {
   for (const i of day.items) {
     if (i.result) continue;
     const rs = i.legs.map((l) => l.result?.res);
-    if (rs.includes("L") && i.legs.length > 1 ? i.legs.every((l) => l.result || Date.parse(l.start) < now.getTime()) || rs.includes("L") : rs.every(Boolean)) {
-      let res, odds = i.odds;
-      if (rs.includes("L")) res = "L";
-      else {
-        const live = i.legs.filter((l) => l.result.res === "W");
-        res = live.length ? "W" : rs.includes("P") ? "P" : "V";
-        if (live.length && live.length < i.legs.length) odds = american(live.reduce((a, l) => a + 0, 1) * live.reduce((a, l) => a * dec(l.hrOdds), 1));
-      }
+    if (!rs.includes("L") && !rs.every(Boolean)) continue;
+    let res, odds = i.odds;
+    if (rs.includes("L")) res = "L";
+    else {
+      // Voided or pushed legs drop out and the ticket pays on the legs that won.
+      const won = i.legs.filter((l) => l.result.res === "W");
+      res = won.length ? "W" : rs.includes("P") ? "P" : "V";
+      if (won.length && won.length < i.legs.length) odds = american(won.reduce((a, l) => a * dec(l.hrOdds), 1));
+    }
+    {
       i.result = { res, odds, at: now.toISOString() };
       changed = true;
       log(`  graded ${i.cat} ${i.sport} #${i.n}: ${res}`);
@@ -403,7 +385,7 @@ function writeDesk(day) {
       title: `${new Date(`${today}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} picks (Hard Rock)`,
       tickets: [], runners_up: [], ncaaf: [], sports, date: today,
       potd_status: anyPosted ? "posted" : "none_qualified", potd_status_text: anyPosted ? "" : "No qualifying ticket today", potd_status_by_sport: potdBy,
-      collector: { built: day.runs.morning, tickets: day.runs.tickets ?? null, note: "Built by the free ParlayBOT collector from Linemate prices and ESPN stats." },
+      collector: { built: day.runs.morning, tickets: day.runs.tickets ?? null, note: "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data and ESPN player game logs." },
     };
     data.edge = { ...(data.edge ?? {}), date: today, picks: mine("edge").map((i) => playRow(i.legs[0], {
       edge: i.legs[0].ev, fair: fmtOdds(american(1 / i.legs[0].fair)), grade: i.legs[0].grade, edge_single: true,
@@ -452,8 +434,8 @@ if (snapAt && !day.runs[`snap${snapAt}`] && process.env.COLLECTOR_NO_ARCHIVE !==
   day.archive = { ...(day.archive ?? {}), [stamp]: sizes };
 }
 
-// 2. What each team allows, from finished box scores (a few at a time until the season is in).
-for (const sport of ["nba", "nhl", "nfl"]) await updateAllowed(`${STATE}/allowed`, sport, today, Number(process.env.COLLECTOR_MAX_BOXES ?? 150), log).catch((e) => log(`  allowed ${sport}: ${e.message}`));
+// 2. What each team allows, from NHL box scores and nflverse weekly stats (a few at a time until the season is in).
+for (const sport of ["nhl", "nfl"]) await feeds.updateAllowed(`${STATE}/allowed`, sport, today, Number(process.env.COLLECTOR_MAX_BOXES ?? 150)).catch((e) => log(`  allowed ${sport}: ${e.message}`));
 
 // 3. Picks: Leg Day, Edge and POTD at 7 AM; +100 and +250 at 10 AM; chains after each settles.
 if (!noPicks) {
