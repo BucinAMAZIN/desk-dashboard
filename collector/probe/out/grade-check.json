@@ -1,0 +1,73 @@
+[
+ [
+  "nhl game",
+  "2026020514",
+  "NJD",
+  5,
+  "BOS",
+  3
+ ],
+ [
+  "nhl total o5.5",
+  {
+   "res": "W",
+   "actual": 8,
+   "stat": "NJD 5-3 BOS"
+  }
+ ],
+ [
+  "nhl player",
+  "J. Peterka",
+  1,
+  "full name for the grader needs first name; using box name"
+ ],
+ [
+  "nhl points o0.5",
+  {
+   "res": "W",
+   "actual": 1,
+   "stat": "1"
+  }
+ ],
+ [
+  "nfl game",
+  "2026_14_MIN_NE",
+  "401873109",
+  "MIN",
+  10,
+  "NE",
+  9
+ ],
+ [
+  "nfl ML home",
+  {
+   "res": "L",
+   "actual": -1,
+   "stat": "MIN 10-9 NE"
+  }
+ ],
+ [
+  "nfl total o40.5",
+  {
+   "res": "L",
+   "actual": 19,
+   "stat": "MIN 10-9 NE"
+  }
+ ],
+ [
+  "nba LaVine last",
+  "2026-11-24",
+  "SAS",
+  "401910045",
+  "{\"homeScore\":107,\"awayScore\":123,\"score\":\"123-107\",\"result\":\"L\",\"keys\":[\"id\",\"links\",\"atVs\",\"gameDate\",\"score\",\"homeTeamId\",\"awayTeamId\",\"homeTeamScore\",\"awayTeamScore\",\"gameResult\",\"opponent\",\"leagueName\",\"leagueAbbreviation\",\"leagueShortName\",\"team\"]}",
+  "{\"minutes\":30,\"fieldGoalsMade-fieldGoalsAttempted\":8,\"fieldGoalPct\":47.1,\"threePointFieldGoalsMade-threePointFieldGoalsAttempted\":2,\"threePointPct\":33.3,\"freeThrowsMade-freeThrowsAttempted\":0,\"freeThrowPct\":0,\"totalRebounds\":6,\"assists\":2,\"blocks\":1,\"steals\":0,\"fouls\":1,\"turnovers\":1,\"points\":18}"
+ ],
+ [
+  "nba assists o2.5",
+  {
+   "res": "L",
+   "actual": 2,
+   "stat": "2"
+  }
+ ]
+]
