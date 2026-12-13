@@ -130,7 +130,9 @@ export function fails250(c) {
     if (c.sport === "nhl" && c.market === "SHOTS_ON_GOAL" && c.line >= 1.5) return "NHL 2+ SOG";
     if (c.hits10 < 7 || c.hits5 < 4) return "hit rate";
     if (c.l10Avg == null || c.l10Avg < 1.5 * c.line) return "cushion";
-    if (!c.oppRank || c.oppRank.rank > c.oppRank.of - 14) return "defense";
+    // No free NBA defense source answers from GitHub, so NBA legs skip this one check (the ticket says so).
+    if (c.sport === "nba" && !c.oppRank) { /* skipped */ }
+    else if (!c.oppRank || c.oppRank.rank > c.oppRank.of - 14) return "defense";
   }
   if (fam(c.sport) === "basketball") {
     const m = c.min5 ?? [];

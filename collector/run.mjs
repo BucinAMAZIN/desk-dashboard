@@ -404,6 +404,7 @@ function writeDesk(day) {
       const i = day.items.filter((x) => x.cat === "plus250" && x.sport === sport).pop();
       if (i) {
         s250.sports[key] = { sport: key, n: i.legs.length, id: `${today}|alt250|${key}|${i.n}`, ticket_key: "alt250", label: "+250", odds: fmtOdds(i.odds), posted: etClock(i.postedAt), rule: RULE_IDS.plus250, odds_window: [3.0, 4.25], max_legs: 4, locked: true, status: i.result ? resWord[i.result.res] : "Pending", legs: i.legs.map((l) => playRow(l)) };
+        if (sport === "nba") s250.notes[key] = "NBA legs skip the defense-rank check: no free NBA defense source answers from GitHub.";
       } else if (day.status.plus250[sport]) {
         s250.availability[key] = { available: false, reason: day.status.plus250[sport] };
       }
