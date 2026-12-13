@@ -1,0 +1,29 @@
+[
+ {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212",
+  "status": 403,
+  "headers": {
+   "server": "AkamaiGHost",
+   "content-type": "text/html"
+  },
+  "body": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;site&#46;api&#46;espn&#46;com&#47;apis&#47;site&#47;v2&#47;sports&#47;basketball&#47;nba&#47;scoreboard&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;f6521cb8&#46;1797180415&#46;ef21964\n<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;f6521cb8&#46;1797180415&#46;ef21964</P>\n</BODY>\n</HTML>\n"
+ },
+ {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261212",
+  "status": 403,
+  "headers": {
+   "server": "AkamaiGHost",
+   "content-type": "text/html"
+  },
+  "body": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;site&#46;api&#46;espn&#46;com&#47;apis&#47;site&#47;v2&#47;sports&#47;hockey&#47;nhl&#47;scoreboard&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;f6521cb8&#46;1797180418&#46;ef24964\n<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;f6521cb8&#46;1797180418&#46;ef24964</P>\n</BODY>\n</HTML>\n"
+ },
+ {
+  "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3112335/gamelog",
+  "status": 200,
+  "headers": {
+   "via": "1.1 22b7749da47a (Varnish/7.5)",
+   "content-type": "application/json;charset=UTF-8"
+  },
+  "body": "{\"filters\":[{\"displayName\":\"League\",\"name\":\"league\",\"value\":\"nba\",\"options\":[{\"value\":\"nba\",\"displayValue\":\"National Basketball Association\",\"shortDisplayName\":\"NBA\"}]},{\"displayName\":\"Season\",\"name\":\"season\",\"value\":\"2027\",\"options\":[{\"value\":\"2027\",\"displayValue\":\"2026-27\"},{\"value\":\"2026\",\"displayValue\":\"2025-26\"},{\"value\":\"2025\",\"displayValue\":\"2024-25\"},{\"value\":\"2024\",\"displayValue\":\"2023-24\"},{\"value\":\"2023\",\"displayValue\":\"2022-23\"},{\"value\":\"2022\",\"displayValue\":\"2021-22\"},{\"value\":\"2021\",\"displayValue\":\"2020-21\"},{\"value\":\"2020\",\"displayValue\":\"2019-20\"},{\"value\":\"2019\",\"displayValue"
+ }
+]
