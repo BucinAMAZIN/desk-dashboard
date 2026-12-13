@@ -10,6 +10,7 @@ import { makeFeeds } from "./lib/feeds.mjs";
 import { save as saveArchive } from "./lib/archive.mjs";
 import { loadAllowed, oppRank } from "./lib/enrich.mjs";
 import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
+import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -75,6 +76,12 @@ async function rowsFor(sport) {
 }
 const feeds = makeFeeds({ stateDir: STATE, now, log, rowsFor });
 const gamesFor = (sport, date) => feeds.games(sport, date);
+const injCache = new Map();
+async function injFor(sport) {
+  if (!["nba", "nhl", "nfl"].includes(sport)) return null;
+  if (!injCache.has(sport)) injCache.set(sport, await loadInjuries(`${STATE}/injuries`, sport, today, hour, log));
+  return injCache.get(sport);
+}
 
 /** Today's priced Hard Rock lines for one sport, tied to ESPN games, with history and matchup rank. */
 async function candidatesFor(sport) {
@@ -87,10 +94,21 @@ async function candidatesFor(sport) {
     // Long shots and very steep lines never pass any category, so they don't need ESPN lookups.
     .filter((c) => c.hrOdds >= -600 && c.hrOdds <= 400);
   const enriched = await feeds.enrichAll(raw, games, matchGame);
-  const allowed = loadAllowed(`${STATE}/allowed`, sport);
+  const allowed = sport === "nba" ? feeds.nbaAllowed(`${STATE}/allowed`, today) : loadAllowed(`${STATE}/allowed`, sport);
   for (const c of enriched) c.oppRank = oppRank(allowed, c);
-  log(`  ${sport}: ${rows.length} Linemate rows, ${raw.length} Hard Rock lines in range, ${enriched.length} tied to games`);
-  return enriched;
+  // Injuries: Out, IR, Doubtful and the like never get picked; Questionable and GTD stay, with a note.
+  const inj = await injFor(sport);
+  let held = 0;
+  const ok = enriched.filter((c) => {
+    if (c.kind !== "player" || !inj) return true;
+    const x = injuryOf(inj, sport, c.player, c.team);
+    if (!x) return true;
+    c.injury = { status: x.status, part: x.part };
+    if (BLOCKING.has(x.status)) { held++; return false; }
+    return true;
+  });
+  log(`  ${sport}: ${rows.length} Linemate rows, ${raw.length} Hard Rock lines in range, ${enriched.length} tied to games, ${held} held out for injuries`);
+  return ok;
 }
 
 // ---------- pick text and rows in Grok's old shapes ----------
@@ -116,7 +134,8 @@ function whyText(c) {
   if (c.seasonGames) parts.push(`Season ${c.seasonHits}/${c.seasonGames}`);
   if (c.min5?.length) parts.push(`Minutes L5 ${c.min5.join("/")}`);
   if (c.toi10 != null) parts.push(`TOI L10 ${c.toi10}`);
-  if (c.oppRank) parts.push(`Matchup: ${c.opp} ${c.oppRank.rank}/${c.oppRank.of} vs this stat (${c.oppRank.pg}/g allowed, 1 = best for the side taken)`);
+  if (c.oppRank) parts.push(`Matchup: ${c.opp} ${c.oppRank.rank}/${c.oppRank.of} vs this stat (${c.oppRank.pg} allowed ${c.oppRank.per === "player" ? "per player with 20+ min" : "per game"}, 1 = best for the side taken)`);
+  if (c.injury) parts.push(`Sleeper lists ${c.injury.status}${c.injury.part ? ` (${c.injury.part})` : ""}`);
   if (c.fair != null) parts.push(`Fair ${fmtOdds(american(1 / c.fair))} from ${c.books} books (no-vig consensus, exchanges count double), edge ${(c.ev * 100).toFixed(1)}%`);
   return parts.join(" · ");
 }
@@ -146,6 +165,7 @@ function playRow(leg, extra = {}) {
     link_status: leg.hrSid ? "linked" : "unlinked",
     dk: { na: true },
     ...(leg.espnGame ? { gkey: `${GKEY[leg.sport]}:${leg.espnGame}`, espn_event: leg.espnGame } : {}),
+    ...(leg.pulled && !r ? { hr_absent: true, hr_state: "absent", hr_why: `${leg.pulledHow ?? "Hard Rock pulled this prop"} since it was posted (often an injury or late scratch).` } : {}),
     ...extra,
   };
 }
@@ -155,7 +175,7 @@ const cidOf = (cat, sport, n, legs) => `${today}|${cat}|${sport}|${n}|${legs.map
 const slim = (c) => {
   const keep = ["sport", "kind", "gameId", "feedGame", "espnGame", "nhlId", "start", "market", "side", "line", "player", "playerId", "espnId", "team", "opp", "away", "homeTeam", "awayName", "homeName", "homeAway",
     "hrOdds", "hrSid", "fair", "ev", "books", "sharp", "spread", "alt", "hits10", "n10", "hits5", "n5", "seasonHits", "seasonGames", "l10Avg", "seasonAvg", "l10", "min5", "toi10", "sog10", "oppRank",
-    "rank", "score", "grade", "sogL10", "sogAgree", "bigEdgeAssist"];
+    "rank", "score", "grade", "sogL10", "sogAgree", "bigEdgeAssist", "injury"];
   const o = {};
   for (const k of keep) if (c[k] !== undefined) o[k] = typeof c[k] === "number" && !Number.isInteger(c[k]) ? Math.round(c[k] * 10000) / 10000 : c[k];
   return o;
@@ -208,6 +228,56 @@ async function buildChains(day) {
       addItem(day, cat, sport, cat === "potd" ? [next] : next.legs);
     }
   }
+}
+
+// ---------- props Hard Rock pulled after posting ----------
+/** A posted prop that Hard Rock no longer lists at any line before the start is flagged; that usually means an injury or a scratch. */
+async function checkPulled(day) {
+  let changed = false;
+  const open = day.items.flatMap((i) => i.legs).filter((l) => l.kind === "player" && !l.result && Date.parse(l.start) > now.getTime());
+  for (const sport of new Set(open.map((l) => l.sport))) {
+    const rows = await rowsFor(sport);
+    if (!rows.length) continue;
+    const hrNow = new Set(playerCandidates(rows, sport).map((x) => `${x.gameId}|${x.player}|${x.market}`));
+    const inGame = new Set(rows.filter((r) => r.type === "player").map((r) => `${r.gameId}|${r.player?.fullName}`));
+    const gameLive = new Set(rows.map((r) => r.gameId));
+    for (const l of open.filter((x) => x.sport === sport)) {
+      if (!gameLive.has(l.gameId)) continue; // the whole game is off the feed: not about this player
+      const has = hrNow.has(`${l.gameId}|${l.player}|${l.market}`);
+      const listed = inGame.has(`${l.gameId}|${l.player}`);
+      if (!has && !l.pulled) { l.pulled = now.toISOString(); l.pulledHow = listed ? "Hard Rock no longer prices this prop" : "No book lists this player's props any more"; changed = true; log(`  pulled: ${pickText(l)} (${l.pulledHow})`); }
+      else if (has && l.pulled) { delete l.pulled; delete l.pulledHow; changed = true; }
+    }
+  }
+  return changed;
+}
+
+/** The app's player status list and injury stamp, for players with props today. */
+async function injuryBlock(day) {
+  const players = [];
+  const seen = new Set();
+  for (const sport of PICK_SPORTS) {
+    const inj = await injFor(sport);
+    if (!inj) continue;
+    const posted = inj.date === today ? inj.at : null;
+    for (const r of await rowsFor(sport)) {
+      if (r.type !== "player" || !r.player?.fullName || !r.gameId?.startsWith(today.replace(/-/g, ""))) continue;
+      const k = `${sport}|${r.player.fullName}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const x = injuryOf(inj, sport, r.player.fullName, r.team?.code);
+      const label = x && appLabel(x.status);
+      if (!label) continue;
+      players.push({ sp: BOARD_KEY[sport], team: [r.team?.city, r.team?.name].filter(Boolean).join(" "), label, raw: x.status, src: "Sleeper player list",
+        posted: x.updated ? `${etDate(x.updated)} ${etClock(x.updated)}` : posted ? `${etDate(posted)} ${etClock(posted)}` : "", note: x.part ?? "", name: r.player.fullName, key: r.player.fullName.toLowerCase() });
+    }
+  }
+  const flags = day.items.flatMap((i) => i.legs.map((l) => ({ i, l }))).filter(({ l }) => !l.result && (l.pulled || BLOCKING.has(l.injury?.status)))
+    .map(({ i, l }) => ({ pick: pickText(l), sport: BOARD_KEY[l.sport], cat: CAT[i.cat].cat, why: l.pulled ? (l.pulledHow ?? "Hard Rock pulled the prop") : `Listed ${l.injury.status}` }));
+  return {
+    player_status: { built: `${today} ${etClock(now)}`, sources: { sleeper: "Sleeper player list (once a day)", hardrock: "Hard Rock props pulled after posting (every run)" }, players },
+    late_injury: { date: today, checked_et: `${today} ${etClock(now)}`, stage: "Sleeper + pulled props", flags },
+  };
 }
 
 // ---------- closing prices and grades ----------
@@ -305,7 +375,7 @@ function resultRows(i) {
   ];
 }
 
-function writeDesk(day) {
+function writeDesk(day, extra = null) {
   const data = readJson(DATA, null);
   if (!data) throw new Error(`no ${DATA}`);
   const rv = (data.results_v2 ??= { rows: [] });
@@ -406,13 +476,13 @@ function writeDesk(day) {
       const i = day.items.filter((x) => x.cat === "plus250" && x.sport === sport).pop();
       if (i) {
         s250.sports[key] = { sport: key, n: i.legs.length, id: `${today}|alt250|${key}|${i.n}`, ticket_key: "alt250", label: "+250", odds: fmtOdds(i.odds), posted: etClock(i.postedAt), rule: RULE_IDS.plus250, odds_window: [3.0, 4.25], max_legs: 4, locked: true, status: i.result ? resWord[i.result.res] : "Pending", legs: i.legs.map((l) => playRow(l)) };
-        if (sport === "nba") s250.notes[key] = "NBA legs skip the defense-rank check: no free NBA defense source answers from GitHub.";
       } else if (day.status.plus250[sport]) {
         s250.availability[key] = { available: false, reason: day.status.plus250[sport] };
       }
     }
     data.safe250 = { ...(data.safe250 ?? {}), date: today, label: "+250", ...s250, trial: { rule: RULE_IDS.plus250, since: data.safe250?.trial?.rule === RULE_IDS.plus250 ? data.safe250.trial.since : today } };
   }
+  if (extra) Object.assign(data, extra);
   data.generated = now.getTime() / 1000;
   writeJson(DATA, data, 1);
 }
@@ -447,13 +517,14 @@ if (!noPicks) {
 }
 
 // 4. Closing prices and grades, for yesterday's late games too.
+await checkPulled(day);
 await closeAndGrade(prev);
 await closeAndGrade(day);
 if (!noPicks && day.runs.morning) await buildChains(day);
 
 // 5. Save state and the app's file.
 writeDesk(prev);
-writeDesk(day);
+writeDesk(day, noPicks ? null : await injuryBlock(day).catch((e) => (log(`  injury block: ${e.message}`), null)));
 writeJson(dayFile(yesterday), prev, 1);
 if (day.runs.morning || day.items.length || Object.keys(day.runs).length) writeJson(dayFile(today), day, 1);
 log(`Done ${now.toISOString()}: ${day.items.length} items today, ${day.items.filter((i) => i.result).length} graded.`);
