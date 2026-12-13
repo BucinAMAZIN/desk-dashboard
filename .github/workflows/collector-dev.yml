@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: 22
       - name: Run dev task
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ -f collector/dev-task.sh ]; then bash collector/dev-task.sh; fi
       - name: Save output on this branch
