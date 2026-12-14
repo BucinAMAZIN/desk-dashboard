@@ -700,7 +700,9 @@
       "gp": 12,
       "src": "nflverse weekly stats",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "pulled": "2026-12-14T21:32:37.708Z",
+     "pulledHow": "Hard Rock no longer prices this prop"
     }
    ],
    "counted": {
@@ -1194,7 +1196,8 @@
  "runs": {
   "snap07": "2026-12-14T16:18:21.841Z",
   "morning": "2026-12-14T16:18:21.841Z",
-  "tickets": "2026-12-14T16:18:21.841Z"
+  "tickets": "2026-12-14T16:18:21.841Z",
+  "snap13": "2026-12-14T21:32:37.708Z"
  },
  "status": {
   "potd": {
@@ -1259,6 +1262,48 @@
     "rows": 212,
     "entries": 195,
     "bytes": 55111
+   }
+  },
+  "1632": {
+   "nfl": {
+    "rows": 273,
+    "entries": 115,
+    "bytes": 140202
+   },
+   "nba": {
+    "rows": 3484,
+    "entries": 2088,
+    "bytes": 2069781
+   },
+   "nhl": {
+    "rows": 422,
+    "entries": 374,
+    "bytes": 176909
+   },
+   "ncaab": {
+    "rows": 299,
+    "entries": 149,
+    "bytes": 161606
+   },
+   "epl": {
+    "rows": 172,
+    "entries": 159,
+    "bytes": 54245
+   },
+   "laliga": {
+    "rows": 186,
+    "entries": 168,
+    "bytes": 47127
+   },
+   "seriea": {
+    "rows": 288,
+    "entries": 240,
+    "bytes": 84036
+   },
+   "bundesliga": {
+    "rows": 213,
+    "entries": 195,
+    "bytes": 57678
    }
   }
  }

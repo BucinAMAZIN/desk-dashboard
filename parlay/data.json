@@ -1,5 +1,5 @@
 {
- "generated": 1797265395.025,
+ "generated": 1797283957.708,
  "today": {
   "title": "Dec 14 picks (Hard Rock)",
   "tickets": [],
@@ -347,6 +347,9 @@
      },
      "gkey": "NFL:401873123",
      "espn_event": "401873123",
+     "hr_absent": true,
+     "hr_state": "absent",
+     "hr_why": "Hard Rock no longer prices this prop since it was posted (often an injury or late scratch).",
      "why_src": "POTD #1",
      "name": "POTD #1"
     },
@@ -116181,12 +116184,19 @@
  },
  "late_injury": {
   "date": "2026-12-14",
-  "checked_et": "2026-12-14 11:23 AM ET",
+  "checked_et": "2026-12-14 4:32 PM ET",
   "stage": "Sleeper + pulled props",
-  "flags": []
+  "flags": [
+   {
+    "pick": "Trevor Lawrence Over 225.5 Passing Yards",
+    "sport": "NFL",
+    "cat": "POTD",
+    "why": "Hard Rock no longer prices this prop"
+   }
+  ]
  },
  "player_status": {
-  "built": "2026-12-14 11:23 AM ET",
+  "built": "2026-12-14 4:32 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -116202,17 +116212,6 @@
     "note": "Hamstring",
     "name": "Norman Powell",
     "key": "norman powell"
-   },
-   {
-    "sp": "NBA",
-    "team": "Boston Celtics",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 11:25 AM ET",
-    "note": "Personal",
-    "name": "Payton Pritchard",
-    "key": "payton pritchard"
    },
    {
     "sp": "NBA",
@@ -116235,6 +116234,17 @@
     "note": "Knee",
     "name": "Jaren Jackson",
     "key": "jaren jackson"
+   },
+   {
+    "sp": "NBA",
+    "team": "Minnesota Timberwolves",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 10:45 AM ET",
+    "note": "Ankle",
+    "name": "LaMelo Ball",
+    "key": "lamelo ball"
    },
    {
     "sp": "NBA",
@@ -116271,25 +116281,14 @@
    },
    {
     "sp": "NBA",
-    "team": "Milwaukee Bucks",
+    "team": "Boston Celtics",
     "label": "GTD",
     "raw": "GTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-14 3:30 AM ET",
-    "note": "Groin",
-    "name": "Kyle Kuzma",
-    "key": "kyle kuzma"
-   },
-   {
-    "sp": "NBA",
-    "team": "Minnesota Timberwolves",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 10:45 AM ET",
-    "note": "Ankle",
-    "name": "LaMelo Ball",
-    "key": "lamelo ball"
+    "posted": "2026-12-13 11:25 AM ET",
+    "note": "Personal",
+    "name": "Payton Pritchard",
+    "key": "payton pritchard"
    },
    {
     "sp": "NBA",
@@ -116348,6 +116347,17 @@
    },
    {
     "sp": "NBA",
+    "team": "Milwaukee Bucks",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 3:30 AM ET",
+    "note": "Groin",
+    "name": "Kyle Kuzma",
+    "key": "kyle kuzma"
+   },
+   {
+    "sp": "NBA",
     "team": "Chicago Bulls",
     "label": "Out",
     "raw": "Out",
@@ -116356,6 +116366,17 @@
     "note": "Hand",
     "name": "Caleb Wilson",
     "key": "caleb wilson"
+   },
+   {
+    "sp": "NBA",
+    "team": "Toronto Raptors",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-13 2:35 PM ET",
+    "note": "Lower Leg",
+    "name": "Collin Murray-Boyles",
+    "key": "collin murray-boyles"
    },
    {
     "sp": "NHL",
@@ -116370,17 +116391,6 @@
    },
    {
     "sp": "NHL",
-    "team": "Philadelphia Flyers",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 10:50 AM ET",
-    "note": "Illness",
-    "name": "Porter Martone",
-    "key": "porter martone"
-   },
-   {
-    "sp": "NHL",
     "team": "Montreal Canadiens",
     "label": "Out (IR)",
     "raw": "IR",
@@ -116389,6 +116399,17 @@
     "note": "Upper Body",
     "name": "Kaiden Guhle",
     "key": "kaiden guhle"
+   },
+   {
+    "sp": "NHL",
+    "team": "Philadelphia Flyers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 10:50 AM ET",
+    "note": "Illness",
+    "name": "Porter Martone",
+    "key": "porter martone"
    },
    {
     "sp": "NFL",
