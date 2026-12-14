@@ -103,6 +103,7 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), lines: out })));
     log(`  ledger ${date} ${sport}: ${JSON.stringify(tally)}`);
     if (!pending || final) addTotals(stateDir, sport, date, out);
+    addDaily(sport, date, out, pending, now);
   }
   return { done: pendingAll === 0, counts };
 }
@@ -122,4 +123,36 @@ function addTotals(stateDir, sport, date, out) {
   t.days[`${date}|${sport}`] = out.length;
   mkdirSync(`${stateDir}/ledger`, { recursive: true });
   writeFileSync(f, JSON.stringify(t, null, 0));
+}
+
+/**
+ * The app's Data chip: each day's graded lines summed by prop, side and main or alternate line, and by side and price band.
+ * Rows are [market, side, alt 0/1, W, L, P, V, units, needSum] and [side, band, W, L, P, V, units, needSum];
+ * needSum adds up the chance each won or lost price needed, so needSum / (W + L) is the average hit rate the prices needed.
+ * Rewritten on every grading try, so a day still being graded fills in as results arrive.
+ */
+function addDaily(sport, date, out, pending, now) {
+  const f = process.env.COLLECTOR_LEDGER_PUBLIC ?? "parlay/ledger.json";
+  const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { days: {} };
+  const props = new Map();
+  const bands = new Map();
+  const add = (m, k, head, x) => {
+    const r = m.get(k) ?? [...head, 0, 0, 0, 0, 0, 0];
+    const i = head.length;
+    r[i + "WLPV".indexOf(x.res)]++;
+    r[i + 4] = Math.round((r[i + 4] + (x.res === "W" ? dec(x.odds) - 1 : x.res === "L" ? -1 : 0)) * 100) / 100;
+    if (x.res === "W" || x.res === "L") r[i + 5] = Math.round((r[i + 5] + 1 / dec(x.odds)) * 10000) / 10000;
+    m.set(k, r);
+  };
+  for (const x of out) {
+    if (!x.res || x.odds == null) continue;
+    add(props, `${x.market}|${x.side}|${x.alt ? 1 : 0}`, [x.market, x.side, x.alt ? 1 : 0], x);
+    add(bands, `${x.side}|${bucket(x.odds)}`, [x.side, bucket(x.odds)], x);
+  }
+  const day = (t.days[date] ??= {});
+  day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()] };
+  const keep = Object.keys(t.days).sort().slice(-180);
+  t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
+  t.updated = now.toISOString();
+  writeFileSync(f, JSON.stringify(t));
 }
