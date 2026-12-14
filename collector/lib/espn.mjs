@@ -99,6 +99,9 @@ export async function gameLog(sport, id) {
         (ev.stats ?? []).forEach((v, i) => {
           const n = num(String(v));
           if (n != null) raw[names[i]] = n;
+          // "made-attempted" pairs keep their attempts too (the made count stays under the pair's own name).
+          const pair = /^(\d+)-(\d+)$/.exec(String(v));
+          if (pair && /-/.test(names[i] ?? "")) raw[`${names[i].split("-")[1]}`] = Number(pair[2]);
         });
         const home = meta.atVs === "vs";
         const hs = num(String(meta.homeTeamScore ?? "")), as = num(String(meta.awayTeamScore ?? ""));

@@ -83,7 +83,7 @@ async function nhlGames(date, now) {
     };
   });
 }
-const toiMin = (v) => (v == null ? null : num(String(v)));
+const toiMin = (v) => { const n = v == null ? null : num(String(v)); return n == null ? null : Math.round(n * 100) / 100; };
 async function nhlBox(id) {
   const b = await getJson(`https://api-web.nhle.com/v1/gamecenter/${id}/boxscore`);
   const players = [];
