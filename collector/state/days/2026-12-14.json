@@ -338,11 +338,23 @@
      },
      "grade": "B",
      "sogL10": 2.2,
-     "sogAgree": false
+     "sogAgree": false,
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 SOG",
+      "at": "2026-12-14T22:00:27.933Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 175,
+    "at": "2026-12-14T22:00:27.933Z"
    }
   },
   {
@@ -631,11 +643,23 @@
       "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
+     },
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 SOG",
+      "at": "2026-12-14T22:00:27.933Z"
      }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": -105,
+    "at": "2026-12-14T22:00:27.933Z"
    }
   },
   {
@@ -1183,6 +1207,78 @@
       "of": 32,
       "pg": 7.6,
       "gp": 31,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true
+   }
+  },
+  {
+   "cid": "2026-12-14|potd|nhl|2|20261214-FLO-PHI:Trevor Zegras:POINTS:under:0.5",
+   "cat": "potd",
+   "sport": "nhl",
+   "n": 2,
+   "odds": -135,
+   "postedAt": "2026-12-14T22:00:27.933Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261214-FLO-PHI",
+     "feedGame": "2026020532",
+     "espnGame": null,
+     "nhlId": "8481533",
+     "start": "2026-12-15T00:00:00.000+00:00",
+     "market": "POINTS",
+     "side": "under",
+     "line": 0.5,
+     "player": "Trevor Zegras",
+     "playerId": "e3fb4782-f792-4ca1-a3de-08eb6b25516d",
+     "team": "PHI",
+     "opp": "FLA",
+     "away": "FLA",
+     "homeTeam": "PHI",
+     "awayName": "Panthers",
+     "homeName": "Flyers",
+     "homeAway": "home",
+     "hrOdds": -135,
+     "hrSid": "7742073491958137229",
+     "fair": 0.5124,
+     "ev": -0.108,
+     "books": 13,
+     "sharp": 3,
+     "spread": 0.0096,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 22,
+     "seasonGames": 34,
+     "l10Avg": 0.1,
+     "seasonAvg": 0.5,
+     "l10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "toi10": 16.5,
+     "sog10": 1.2,
+     "oppRank": {
+      "rank": 7,
+      "of": 32,
+      "pg": 7.5,
+      "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      }

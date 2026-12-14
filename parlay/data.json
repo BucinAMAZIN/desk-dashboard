@@ -1,5 +1,5 @@
 {
- "generated": 1797283957.708,
+ "generated": 1797285627.933,
  "today": {
   "title": "Dec 14 picks (Hard Rock)",
   "tickets": [],
@@ -158,27 +158,27 @@
    "NHL": {
     "potd": {
      "sport": "NHL",
-     "pick": "Thomas Chabot Under 1.5 Shots On Goal",
-     "odds": "-105",
-     "hr": "-105",
-     "game": "Senators vs. Sabres",
-     "start_et": "Mon 12/14 02:00 PM ET",
+     "pick": "Trevor Zegras Under 0.5 Points",
+     "odds": "-135",
+     "hr": "-135",
+     "game": "Flyers vs. Panthers",
+     "start_et": "Mon 12/14 07:00 PM ET",
      "status": "Pending",
      "res": "",
      "stat": "",
      "alt": false,
-     "why": "Hit: 9/10 at line, 5/5 (L10 avg 1.1 vs 1.5 line) · Season 20/31 · TOI L10 22 · Matchup: BUF 18/32 vs this stat (28.2 allowed per game, 1 = best for the side taken) · Fair +107 from 16 books (no-vig consensus, exchanges count double), edge -5.5%",
+     "why": "Hit: 9/10 at line, 5/5 (L10 avg 0.1 vs 0.5 line) · Season 22/34 · TOI L10 16.5 · Matchup: FLA 7/32 vs this stat (7.5 allowed per game, 1 = best for the side taken) · Fair -105 from 13 books (no-vig consensus, exchanges count double), edge -10.8%",
      "ctx": {
-      "game": "Senators vs. Sabres",
-      "team": "OTT",
-      "opp": "BUF",
-      "away": "BUF",
-      "home": "OTT",
-      "start_et": "Mon 12/14 02:00 PM ET",
+      "game": "Flyers vs. Panthers",
+      "team": "PHI",
+      "opp": "FLA",
+      "away": "FLA",
+      "home": "PHI",
+      "start_et": "Mon 12/14 07:00 PM ET",
       "opp_rank": {
-       "rank": 18,
+       "rank": 7,
        "of": 32,
-       "pg": 28.2,
+       "pg": 7.5,
        "gp": 30,
        "src": "NHL box scores",
        "scale": "1 = best matchup for the side taken"
@@ -188,19 +188,19 @@
        "n": 10,
        "l5_hits": 5,
        "l5_n": 5,
-       "season_hits": 20,
-       "season_n": 31,
-       "avg": 1.1
+       "season_hits": 22,
+       "season_n": 34,
+       "avg": 0.1
       }
      },
-     "hr_sid": "1148978391117070724",
-     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1148978391117070724",
+     "hr_sid": "7742073491958137229",
+     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7742073491958137229",
      "link_status": "linked",
      "dk": {
       "na": true
      },
-     "why_src": "POTD #1",
-     "name": "POTD #1"
+     "why_src": "POTD #2",
+     "name": "POTD #2"
     },
     "parlay": {
      "pick": "2-leg",
@@ -2060,10 +2060,10 @@
  "record": {
   "overall": {
    "potd": {
-    "w": 33,
+    "w": 34,
     "l": 47,
     "p": 0,
-    "pct": 41
+    "pct": 42
    },
    "legs": {
     "w": 39,
@@ -10837,6 +10837,14 @@
    ],
    [
     "12/13",
+    -155
+   ],
+   [
+    "12/14",
+    -156
+   ],
+   [
+    "12/14",
     -155
    ]
   ],
@@ -35122,9 +35130,9 @@
     "hr": "+175",
     "game": "Senators vs. Sabres",
     "start_et": "Mon 12/14 02:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "1 SOG",
     "alt": true,
     "why": "Hit: 1/10 at line, 0/5 (L10 avg 2.2 vs 3.5 line) · Season 14/32 · TOI L10 20.7 · Matchup: OTT 21/32 vs this stat (26.3 allowed per game, 1 = best for the side taken) · Fair +159 from 6 books (no-vig consensus, exchanges count double), edge 6.2%",
     "ctx": {
@@ -35601,11 +35609,11 @@
  "edge_record": {
   "overall": {
    "w": 168,
-   "l": 306,
+   "l": 307,
    "p": 3,
    "pct": 35,
-   "units": -9.14,
-   "pending": 25
+   "units": -10.14,
+   "pending": 24
   },
   "by_sport": {
    "MLB": {
@@ -35650,11 +35658,11 @@
    },
    "NHL": {
     "w": 139,
-    "l": 222,
+    "l": 223,
     "p": 1,
-    "pct": 39,
-    "units": 14.58,
-    "pending": 21
+    "pct": 38,
+    "units": 13.58,
+    "pending": 20
    },
    "WNBA": {
     "w": 0,
@@ -35852,11 +35860,11 @@
    },
    "NHL SOG": {
     "w": 39,
-    "l": 37,
+    "l": 38,
     "p": 0,
     "pct": 51,
-    "units": 5.06,
-    "pending": 5
+    "units": 4.06,
+    "pending": 4
    },
    "NHL assists": {
     "w": 54,
@@ -115296,10 +115304,10 @@
     "prop": "NHL SOG",
     "pick": "Tage Thompson Over 3.5 Shots On Goal",
     "odds": "+175",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "1 SOG",
     "alt": true,
-    "uu": 0,
+    "uu": -1,
     "game": "Senators vs. Sabres",
     "leg": false,
     "img": null,
@@ -115384,10 +115392,10 @@
     "prop": "NHL SOG",
     "pick": "Thomas Chabot Under 1.5 Shots On Goal",
     "odds": "-105",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "1 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": 0.9524,
     "game": "Senators vs. Sabres",
     "leg": false,
     "img": null,
@@ -115606,16 +115614,37 @@
      "legacy": false,
      "product": "plus100"
     }
+   },
+   {
+    "date": "2026-12-14",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "POTD",
+    "cid": "2026-12-14|potd|nhl|2|20261214-FLO-PHI:Trevor Zegras:POINTS:under:0.5",
+    "rule": "collector-potd-v1",
+    "src": "collector",
+    "prop": "NHL POINTS",
+    "pick": "Trevor Zegras Under 0.5 Points",
+    "odds": "-135",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Flyers vs. Panthers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "POINTS"
    }
   ],
   "summary": {
    "O": {
     "tickets": {
-     "w": 577,
+     "w": 578,
      "l": 419,
      "p": 32,
      "pending": 21,
-     "units": -29.11,
+     "units": -28.16,
      "pct": 58
     },
     "legs": {
@@ -115629,10 +115658,10 @@
    "E": {
     "tickets": {
      "w": 168,
-     "l": 306,
+     "l": 307,
      "p": 19,
-     "pending": 9,
-     "units": -9.14,
+     "pending": 8,
+     "units": -10.14,
      "pct": 35
     },
     "legs": {
@@ -116184,7 +116213,7 @@
  },
  "late_injury": {
   "date": "2026-12-14",
-  "checked_et": "2026-12-14 4:32 PM ET",
+  "checked_et": "2026-12-14 5:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": [
    {
@@ -116196,7 +116225,7 @@
   ]
  },
  "player_status": {
-  "built": "2026-12-14 4:32 PM ET",
+  "built": "2026-12-14 5:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -116267,6 +116296,17 @@
     "note": "Rest",
     "name": "Neemias Queta",
     "key": "neemias queta"
+   },
+   {
+    "sp": "NBA",
+    "team": "Toronto Raptors",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-13 2:35 PM ET",
+    "note": "Lower Leg",
+    "name": "Collin Murray-Boyles",
+    "key": "collin murray-boyles"
    },
    {
     "sp": "NBA",
@@ -116366,17 +116406,6 @@
     "note": "Hand",
     "name": "Caleb Wilson",
     "key": "caleb wilson"
-   },
-   {
-    "sp": "NBA",
-    "team": "Toronto Raptors",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 2:35 PM ET",
-    "note": "Lower Leg",
-    "name": "Collin Murray-Boyles",
-    "key": "collin murray-boyles"
    },
    {
     "sp": "NHL",
