@@ -102,11 +102,18 @@ export async function gameLog(sport, id) {
         });
         const home = meta.atVs === "vs";
         const hs = num(String(meta.homeTeamScore ?? "")), as = num(String(meta.awayTeamScore ?? ""));
-        rows.push({ date: String(meta.gameDate ?? "").slice(0, 10), opp: canon(meta.opponent?.abbreviation, sport), home, raw, id: String(ev.eventId),
+        rows.push({ date: etDay(meta.gameDate), opp: canon(meta.opponent?.abbreviation, sport), home, raw, id: String(ev.eventId),
           meta: { homeScore: hs, awayScore: as, score: meta.score ?? null, result: meta.gameResult ?? null, keys: Object.keys(meta) } });
       }
     }
   }
   const seen = new Set();
   return rows.filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// ESPN gives game times in UTC (a 7 PM ET tip is listed as the next day), so dates are read in Eastern time.
+function etDay(v) {
+  const s = String(v ?? "");
+  const t = s.length > 10 ? Date.parse(s) : NaN;
+  return Number.isNaN(t) ? s.slice(0, 10) : new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 }

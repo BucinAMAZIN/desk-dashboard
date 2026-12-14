@@ -172,13 +172,13 @@ async function nflHistory(name, team, now) {
 // ======================= NBA (Linemate games + ESPN game logs) =======================
 let nbaIds = null;
 /** ESPN NBA player ids by name, from Wikidata, cached for a week. */
+const NBA_IDS_EXTRA = JSON.parse(readFileSync(new URL("./nba-ids-extra.json", import.meta.url), "utf8")).ids;
 async function nbaIdMap(stateDir, now, log) {
   if (nbaIds) return nbaIds;
   const f = `${stateDir}/ids/nba-espn.json`;
   const saved = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
-  // Wikidata lacks some players (even stars); Sleeper's list fills those names only.
-  const sf = `${stateDir}/ids/nba-sleeper.json`;
-  const fill = (m) => { const sl = existsSync(sf) ? JSON.parse(readFileSync(sf, "utf8")).byName ?? {} : {}; for (const [k, v] of Object.entries(sl)) m[k] ??= v; return m; };
+  // Wikidata lacks some players, even stars. A short hand list (each id checked against ESPN's own player page) fills those names only.
+  const fill = (m) => { for (const [k, v] of Object.entries(NBA_IDS_EXTRA)) m[nameKey(k)] ??= v; return m; };
   if (saved && now.getTime() - Date.parse(saved.at) < 7 * 86400e3) return (nbaIds = fill({ ...saved.byName }));
   try {
     const q = 'SELECT ?espn ?name WHERE { ?p wdt:P3685 ?espn . ?p rdfs:label ?name . FILTER(lang(?name) = "en") }';
