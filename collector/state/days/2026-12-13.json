@@ -14,7 +14,7 @@
      "kind": "player",
      "gameId": "20261213-NOP-SAC",
      "feedGame": "20261213-NOP-SAC",
-     "espnGame": null,
+     "espnGame": "401910103",
      "start": "2026-12-14T02:00:00.000+00:00",
      "market": "ASSISTS",
      "side": "over",
@@ -65,11 +65,23 @@
       36
      ],
      "oppRank": null,
-     "grade": "A"
+     "grade": "A",
+     "result": {
+      "res": "W",
+      "actual": 3,
+      "stat": "3 ast",
+      "at": "2026-12-14T16:23:15.025Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 155,
+    "at": "2026-12-14T16:23:15.025Z"
    }
   },
   {
@@ -126,7 +138,7 @@
      "kind": "player",
      "gameId": "20261213-NOP-SAC",
      "feedGame": "20261213-NOP-SAC",
-     "espnGame": null,
+     "espnGame": "401910103",
      "start": "2026-12-14T02:00:00.000+00:00",
      "market": "REBOUNDS",
      "side": "over",
@@ -176,11 +188,23 @@
       32,
       36
      ],
-     "oppRank": null
+     "oppRank": null,
+     "result": {
+      "res": "W",
+      "actual": 8,
+      "stat": "8 reb",
+      "at": "2026-12-14T16:23:15.025Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": -120,
+    "at": "2026-12-14T16:23:15.025Z"
    }
   },
   {
@@ -701,7 +725,7 @@
      "kind": "player",
      "gameId": "20261213-NOP-SAC",
      "feedGame": "20261213-NOP-SAC",
-     "espnGame": null,
+     "espnGame": "401910103",
      "start": "2026-12-14T02:00:00.000+00:00",
      "market": "REBOUNDS",
      "side": "over",
@@ -751,7 +775,13 @@
       32,
       36
      ],
-     "oppRank": null
+     "oppRank": null,
+     "result": {
+      "res": "W",
+      "actual": 8,
+      "stat": "8 reb",
+      "at": "2026-12-14T16:23:15.025Z"
+     }
     },
     {
      "sport": "nba",
@@ -826,7 +856,13 @@
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 124,
+    "at": "2026-12-14T16:23:15.025Z"
    }
   },
   {
@@ -905,7 +941,7 @@
      "kind": "player",
      "gameId": "20261213-LAC-SAS",
      "feedGame": "20261213-LAC-SAS",
-     "espnGame": null,
+     "espnGame": "401910102",
      "start": "2026-12-14T00:00:00.000+00:00",
      "market": "THREE_POINTS_MADE",
      "side": "over",
@@ -955,14 +991,20 @@
       36,
       31
      ],
-     "oppRank": null
+     "oppRank": null,
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 3PM",
+      "at": "2026-12-14T16:23:15.025Z"
+     }
     },
     {
      "sport": "nba",
      "kind": "player",
      "gameId": "20261213-NOP-SAC",
      "feedGame": "20261213-NOP-SAC",
-     "espnGame": null,
+     "espnGame": "401910103",
      "start": "2026-12-14T02:00:00.000+00:00",
      "market": "THREE_POINTS_MADE",
      "side": "over",
@@ -1012,7 +1054,13 @@
       32,
       36
      ],
-     "oppRank": null
+     "oppRank": null,
+     "result": {
+      "res": "W",
+      "actual": 3,
+      "stat": "3 3PM",
+      "at": "2026-12-14T16:23:15.025Z"
+     }
     }
    ],
    "rule": "collector-plus250-v1",

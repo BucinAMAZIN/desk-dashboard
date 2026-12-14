@@ -1,5 +1,5 @@
 {
- "generated": 1797265101.841,
+ "generated": 1797265395.025,
  "today": {
   "title": "Dec 14 picks (Hard Rock)",
   "tickets": [],
@@ -2057,22 +2057,22 @@
  "record": {
   "overall": {
    "potd": {
-    "w": 32,
+    "w": 33,
     "l": 47,
     "p": 0,
     "pct": 41
    },
    "legs": {
-    "w": 37,
+    "w": 39,
     "l": 33,
     "p": 1,
-    "pct": 53
+    "pct": 54
    },
    "parlay": {
-    "w": 50,
+    "w": 51,
     "l": 58,
     "p": 0,
-    "pct": 46
+    "pct": 47
    },
    "pending": 6
   },
@@ -10823,6 +10823,18 @@
    [
     "12/13",
     -158
+   ],
+   [
+    "12/13",
+    -157
+   ],
+   [
+    "12/13",
+    -156
+   ],
+   [
+    "12/13",
+    -155
    ]
   ],
   "counted_elsewhere": []
@@ -35585,12 +35597,12 @@
  },
  "edge_record": {
   "overall": {
-   "w": 167,
+   "w": 168,
    "l": 306,
    "p": 3,
    "pct": 35,
-   "units": -10.69,
-   "pending": 26
+   "units": -9.14,
+   "pending": 25
   },
   "by_sport": {
    "MLB": {
@@ -35602,12 +35614,12 @@
     "pending": 0
    },
    "NBA": {
-    "w": 6,
+    "w": 7,
     "l": 19,
     "p": 0,
-    "pct": 24,
-    "units": -12.05,
-    "pending": 3
+    "pct": 27,
+    "units": -10.5,
+    "pending": 2
    },
    "NCAAF": {
     "w": 11,
@@ -35948,12 +35960,12 @@
     "pending": 0
    },
    "NBA Assists": {
-    "w": 0,
+    "w": 1,
     "l": 0,
     "p": 0,
-    "pct": 0,
-    "units": 0,
-    "pending": 1
+    "pct": 100,
+    "units": 1.55,
+    "pending": 0
    },
    "NBA Team total": {
     "w": 0,
@@ -114774,10 +114786,10 @@
     "prop": "NBA Assists",
     "pick": "Zach LaVine Over 2.5 Assists",
     "odds": "+155",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "3 ast",
     "alt": true,
-    "uu": 0,
+    "uu": 1.55,
     "game": "Kings vs. Pelicans",
     "leg": false,
     "img": null,
@@ -114816,10 +114828,10 @@
     "prop": "NBA Rebounds",
     "pick": "Zach LaVine Over 2.5 Rebounds",
     "odds": "-120",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "8 reb",
     "alt": false,
-    "uu": 0,
+    "uu": 0.8333,
     "game": "Kings vs. Pelicans",
     "leg": false,
     "img": null,
@@ -114963,19 +114975,19 @@
     "prop": "NBA parlay",
     "pick": "2-leg",
     "odds": "+124",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "Win",
     "sub": "Zach LaVine Over 2.5 Rebounds + Immanuel Quickley Over 4.5 Assists",
     "leg": false,
     "img": null,
     "alt": true,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": 1.24,
     "legs": [
      {
       "pick": "Zach LaVine Over 2.5 Rebounds",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "8 reb"
      },
      {
       "pick": "Immanuel Quickley Over 4.5 Assists",
@@ -115069,8 +115081,8 @@
     "prop": "NBA +250 leg",
     "pick": "Stephon Castle Over 1.5 Threes",
     "odds": "-220",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "1 3PM",
     "alt": true,
     "fam": "3PM",
     "img": null,
@@ -115098,8 +115110,8 @@
     "prop": "NBA +250 leg",
     "pick": "Zach LaVine Over 1.5 Threes",
     "odds": "-155",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "3 3PM",
     "alt": false,
     "fam": "3PM",
     "img": null,
@@ -115596,11 +115608,11 @@
   "summary": {
    "O": {
     "tickets": {
-     "w": 575,
+     "w": 577,
      "l": 419,
      "p": 32,
-     "pending": 23,
-     "units": -31.18,
+     "pending": 21,
+     "units": -29.11,
      "pct": 58
     },
     "legs": {
@@ -115613,11 +115625,11 @@
    },
    "E": {
     "tickets": {
-     "w": 167,
+     "w": 168,
      "l": 306,
      "p": 19,
-     "pending": 10,
-     "units": -10.69,
+     "pending": 9,
+     "units": -9.14,
      "pct": 35
     },
     "legs": {
@@ -116169,12 +116181,12 @@
  },
  "late_injury": {
   "date": "2026-12-14",
-  "checked_et": "2026-12-14 11:18 AM ET",
+  "checked_et": "2026-12-14 11:23 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-14 11:18 AM ET",
+  "built": "2026-12-14 11:23 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
