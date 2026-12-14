@@ -171,3 +171,48 @@ export function oppRank(allowed, c) {
   const src = c.sport === "nhl" ? "NHL box scores" : c.sport === "nfl" ? "nflverse weekly stats" : c.sport === "nba" ? "ESPN game logs, per player with 20+ minutes" : "box scores";
   return { rank: i + 1, of: list.length, pg: round1(list[i][1]), gp: allowed[c.opp].games, src, ...(c.sport === "nba" ? { per: "player" } : {}), scale: "1 = best matchup for the side taken" };
 }
+
+/**
+ * What each team allowed using only games before `before` (YYYY-MM-DD), so a graded line carries the matchup
+ * as it stood that morning. NHL and NFL from the saved box-score totals; NBA from the saved per-player game logs
+ * (players with 20+ minutes), the same sources and rules as the morning picks.
+ */
+export function loadAllowedAsOf(dir, sport, before) {
+  const f = `${dir}/${sport}.json`;
+  if (!existsSync(f)) return null;
+  const st = JSON.parse(readFileSync(f, "utf8"));
+  const avg = {};
+  if (sport === "nba") {
+    const keys = ["points", "rebounds", "assists", "threes", "steals", "blocks", "turnovers"];
+    const sum = {};
+    for (const g of Object.values(st.players ?? {})) {
+      for (const [ev, v] of Object.entries(g)) {
+        if (!(v[0] < before) || v[2] < 20) continue;
+        const s = (sum[v[1]] ??= { n: 0, games: new Set(), tot: Object.fromEntries(keys.map((k) => [k, 0])) });
+        s.n++; s.games.add(ev);
+        keys.forEach((k, i) => { s.tot[k] += v[3 + i]; });
+      }
+    }
+    for (const [team, s] of Object.entries(sum)) {
+      if (s.games.size < 3 || s.n < 15) continue;
+      avg[team] = { games: s.games.size, per: Object.fromEntries(keys.map((k) => [k, s.tot[k] / s.n])) };
+    }
+    return avg;
+  }
+  const sum = {};
+  for (const g of Object.values(st.games ?? {})) {
+    if (!(g.d < before)) continue;
+    for (const [team, opp] of [[g.away, g.home], [g.home, g.away]]) {
+      const theirs = g.t?.[opp];
+      if (!theirs) continue;
+      const s = (sum[team] ??= { games: 0, tot: {} });
+      s.games++;
+      for (const [k, v] of Object.entries(theirs)) s.tot[k] = (s.tot[k] ?? 0) + v;
+    }
+  }
+  for (const [team, s] of Object.entries(sum)) {
+    if (s.games < 3) continue;
+    avg[team] = { games: s.games, per: Object.fromEntries(Object.entries(s.tot).map(([k, v]) => [k, v / s.games])) };
+  }
+  return avg;
+}

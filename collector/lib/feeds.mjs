@@ -91,7 +91,7 @@ async function nhlBox(id) {
     const team = canon(b[side]?.abbrev, "nhl");
     const g = b.playerByGameStats?.[side] ?? {};
     for (const p of [...(g.forwards ?? []), ...(g.defense ?? []), ...(g.defensemen ?? [])]) {
-      players.push({ name: p.name?.default ?? "", id: String(p.playerId ?? ""), team, didNotPlay: false, stats: { goals: p.goals ?? 0, assists: p.assists ?? 0, sog: p.sog ?? p.shots ?? 0, toi: toiMin(p.toi) } });
+      players.push({ name: p.name?.default ?? "", id: String(p.playerId ?? ""), team, didNotPlay: false, stats: { goals: p.goals ?? 0, assists: p.assists ?? 0, sog: p.sog ?? p.shots ?? 0, toi: toiMin(p.toi), ppg: p.powerPlayGoals ?? null, pm: p.plusMinus ?? null, hits: p.hits ?? null, blk: p.blockedShots ?? null, pim: p.pim ?? null, shifts: p.shifts ?? null, fo: p.faceoffWinningPctg ?? null } });
     }
   }
   return {
@@ -112,7 +112,7 @@ async function nhlPlayerId(team, name) {
 }
 async function nhlLog(id) {
   const j = await getJson(`https://api-web.nhle.com/v1/player/${id}/game-log/now`);
-  return (j.gameLog ?? []).map((r) => ({ date: r.gameDate, opp: canon(r.opponentAbbrev, "nhl"), gameId: String(r.gameId), line: { goals: r.goals ?? 0, assists: r.assists ?? 0, sog: r.shots ?? 0, toi: toiMin(r.toi) } }))
+  return (j.gameLog ?? []).map((r) => ({ date: r.gameDate, opp: canon(r.opponentAbbrev, "nhl"), gameId: String(r.gameId), line: { goals: r.goals ?? 0, assists: r.assists ?? 0, sog: r.shots ?? 0, toi: toiMin(r.toi), ppp: r.powerPlayPoints ?? null, shifts: r.shifts ?? null } }))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -167,6 +167,30 @@ async function nflHistory(name, team, now) {
   const k = nameKey(name);
   const mine = (await nflWeek(now)).filter((r) => nameKey(r.player_display_name || r.player_name) === k && (!team || canon(r.team, "nfl") === team));
   return mine.map((r) => ({ date: games.get(r.game_id) ?? "", opp: canon(r.opponent_team, "nfl"), gameId: r.game_id, line: nflLine(r) })).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+const NFL_KEEP = ["completions", "attempts", "carries", "targets", "receptions", "target_share", "air_yards_share", "wopr", "passing_air_yards", "receiving_air_yards", "sacks_suffered", "passing_yards", "rushing_yards", "receiving_yards"];
+/** One player's weekly nflverse rows, newest first, with the date of each game and the fields the ledger keeps. */
+async function nflRows(name, team, now) {
+  const games = new Map((await nflGamesAll(now)).map((g) => [g.game_id, g.gameday]));
+  const k = nameKey(name);
+  return (await nflWeek(now))
+    .filter((r) => nameKey(r.player_display_name || r.player_name) === k && (!team || canon(r.team, "nfl") === team))
+    .map((r) => ({ date: games.get(r.game_id) ?? "", gameId: r.game_id, keep: Object.fromEntries(NFL_KEEP.filter((f) => r[f] !== "" && r[f] != null).map((f) => [f, Number(r[f])])) }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+let nflSnaps = null;
+/** nflverse snap counts (from Pro Football Reference), by game and player; empty if the file isn't there. */
+async function nflSnapFor(gameId, name, team, now) {
+  if (nflSnaps == null) {
+    nflSnaps = [];
+    for (const url of [`${NFLV}/snap_counts/snap_counts_${SEASON(now)}.csv.gz`, `${NFLV}/snap_counts/snap_counts_${SEASON(now)}.csv`]) {
+      try { const buf = await fetchText(url); nflSnaps = parseCsv((url.endsWith(".gz") ? gunzipSync(buf) : buf).toString("utf8")); break; } catch { /* try the next */ }
+    }
+  }
+  const k = nameKey(name);
+  const r = nflSnaps.find((x) => x.game_id === gameId && nameKey(x.player) === k && (!team || canon(x.team, "nfl") === team));
+  return r ? { snaps: Number(r.offense_snaps || 0), snapPct: r.offense_pct === "" ? null : Number(r.offense_pct) } : null;
 }
 
 // ======================= NBA (Linemate games + ESPN game logs) =======================
@@ -452,5 +476,51 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     return avg;
   }
 
-  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed };
+  /**
+   * Ledger context for one player on one game day, from the same feeds grading reads: the box line for that
+   * game, days of rest, and the games before it (newest first) for averages, streaks and role.
+   */
+  const dayCache = new Map();
+  async function playerDay(l, date) {
+    const k = `${l.sport}|${l.team}|${l.player}|${date}`;
+    if (dayCache.has(k)) return dayCache.get(k);
+    let out = null;
+    try {
+      const h = await history(l);
+      if (h) {
+        const prior = h.rows.filter((r) => r.date && r.date < date);
+        const played = h.rows.find((r) => r.date === date) ?? null;
+        let g = null;
+        let role = null;
+        const mean = (xs) => { const v = xs.filter((x) => x != null); return v.length ? round1(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+        if (l.sport === "nba") {
+          const raw = h.id ? (await espnLog(h.id)).find((r) => r.date === date)?.raw : null;
+          g = raw ?? null;
+          role = { min5: mean(prior.slice(0, 5).map((r) => r.line.minutes)), min: played ? round1(played.line.minutes) : null };
+        } else if (l.sport === "nhl") {
+          const b = l.feedGame ? await box("nhl", l.feedGame) : null;
+          const pl = b ? findPlayer(b.players, l.player, l.team) ?? findPlayer(b.players, l.player) : null;
+          g = pl?.stats ?? played?.line ?? null;
+          role = { toi10: mean(prior.slice(0, 10).map((r) => r.line.toi)), toi: g?.toi ?? null, ppp10: mean(prior.slice(0, 10).map((r) => r.line.ppp)) };
+        } else if (l.sport === "nfl") {
+          const rows = await nflRows(l.player, l.team, now);
+          const mine = rows.find((r) => r.date === date);
+          const before = rows.filter((r) => r.date && r.date < date).slice(0, 3);
+          const snap = mine ? await nflSnapFor(mine.gameId, l.player, l.team, now) : null;
+          g = mine ? { ...mine.keep, ...(snap ?? {}) } : null;
+          role = {
+            tgt3: mean(before.map((r) => r.keep.targets)), car3: mean(before.map((r) => r.keep.carries)), att3: mean(before.map((r) => r.keep.attempts)),
+            share3: mean(before.map((r) => r.keep.target_share)),
+          };
+        }
+        const last = prior[0]?.date ?? null;
+        const rest = last ? Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${last}T12:00:00Z`)) / 864e5) - 1 : null;
+        out = { prior, g, role, rest, b2b: rest === 0, last };
+      }
+    } catch (e) { log(`  ledger context ${l.player}: ${e.message}`); }
+    dayCache.set(k, out);
+    return out;
+  }
+
+  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay };
 }

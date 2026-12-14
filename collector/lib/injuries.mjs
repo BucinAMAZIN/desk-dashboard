@@ -1,13 +1,14 @@
 // Injury status from Sleeper's free player lists (no key; its docs allow non-commercial use and ask for
 // at most one pull of the full list a day). Pulled once per Eastern day, before the 7 AM picks, and kept slim.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { canon, nameKey } from "./shared.js";
 
 const UA = { "user-agent": "parlaybot-collector/1.0" };
 // Statuses that keep a player out of every pick. Questionable, GTD and day-to-day stay pickable with a note.
 export const BLOCKING = new Set(["Out", "IR", "Sus", "PUP", "NA", "COV", "Doubtful", "NFI"]);
 
-export async function loadInjuries(dir, sport, today, hour, log = () => {}) {
+export async function loadInjuries(dir, sport, today, hour, log = () => {}, archiveDir = null) {
   const f = `${dir}/${sport}.json`;
   const old = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
   if (old && (old.date === today || hour < 6)) return old;
@@ -26,6 +27,18 @@ export async function loadInjuries(dir, sport, today, hour, log = () => {}) {
     const out = { sport, date: today, at: new Date().toISOString(), src: "Sleeper player list", players };
     mkdirSync(dir, { recursive: true });
     writeFileSync(f, JSON.stringify(out));
+    if (archiveDir) {
+      // A dated copy for the graded-prop ledger: who was listed that morning, and for the NFL each team's depth chart.
+      const depth = {};
+      if (sport === "nfl") {
+        for (const v of Object.values(all)) {
+          if (!v?.team || !v.full_name || v.depth_chart_order == null || !v.depth_chart_position) continue;
+          (depth[canon(v.team, sport)] ??= []).push([v.full_name, v.depth_chart_position, v.depth_chart_order, v.position ?? null]);
+        }
+      }
+      mkdirSync(`${archiveDir}/${today}`, { recursive: true });
+      writeFileSync(`${archiveDir}/${today}/injuries-${sport}.json.gz`, gzipSync(JSON.stringify({ ...out, ...(sport === "nfl" ? { depth } : {}) })));
+    }
     log(`  ${sport} injuries: ${Object.keys(players).length} players listed by Sleeper`);
     return out;
   } catch (e) {

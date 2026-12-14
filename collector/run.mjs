@@ -80,7 +80,7 @@ const gamesFor = (sport, date) => feeds.games(sport, date);
 const injCache = new Map();
 async function injFor(sport) {
   if (!["nba", "nhl", "nfl"].includes(sport)) return null;
-  if (!injCache.has(sport)) injCache.set(sport, await loadInjuries(`${STATE}/injuries`, sport, today, hour, log));
+  if (!injCache.has(sport)) injCache.set(sport, await loadInjuries(`${STATE}/injuries`, sport, today, hour, log, process.env.COLLECTOR_NO_ARCHIVE === "1" || dry ? null : ARCHIVE));
   return injCache.get(sport);
 }
 
@@ -494,6 +494,7 @@ const yesterday = etDate(now.getTime() - 24 * 3600e3);
 const prev = readDay(yesterday);
 
 // 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
+let snappedNow = false;
 const snapAt = hour >= 18 ? "18" : hour >= 13 ? "13" : hour >= 7 ? "07" : null;
 if (snapAt && !day.runs[`snap${snapAt}`] && process.env.COLLECTOR_NO_ARCHIVE !== "1") {
   const stamp = `${String(hour).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`;
@@ -506,6 +507,37 @@ if (snapAt && !day.runs[`snap${snapAt}`] && process.env.COLLECTOR_NO_ARCHIVE !==
   log(`Archive ${stamp}: ${JSON.stringify(sizes)}`);
   day.runs[`snap${snapAt}`] = now.toISOString();
   day.archive = { ...(day.archive ?? {}), [stamp]: sizes };
+  for (const sport of ARCHIVE_SPORTS) {
+    const rows = rowsCache.get(sport) ?? [];
+    if (rows.length) (day.starts ??= {})[sport] = [...new Set(rows.map((r) => r.timestamp).filter(Boolean))].sort();
+  }
+  snappedNow = true;
+  // The morning injury list, saved dated for the ledger (one pull a day, the same one the picks use).
+  if (snapAt === "07") for (const sport of ["nba", "nhl", "nfl"]) await injFor(sport).catch((e) => log(`  injuries ${sport}: ${e.message}`));
+}
+
+// 1b. Closing prices: every run, the lines of each game that starts within the next 45 minutes, so the last
+// pregame price on file is minutes old, not hours. Start times come from the day's full snapshots.
+if (process.env.COLLECTOR_NO_ARCHIVE !== "1" && !snappedNow) {
+  if (!day.starts && hour >= 7) {
+    for (const sport of ["nba", "nhl", "nfl"]) {
+      const rows = await rowsFor(sport);
+      if (rows.length) (day.starts ??= {})[sport] = [...new Set(rows.map((r) => r.timestamp).filter(Boolean))].sort();
+    }
+  }
+  const soon = (iso) => { const t = Date.parse(iso); return t > now.getTime() && t - now.getTime() <= 45 * 60e3; };
+  const stamp = `${String(hour).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}`;
+  const sizes = {};
+  for (const sport of ARCHIVE_SPORTS) {
+    if (!(day.starts?.[sport] ?? []).some(soon)) continue;
+    const rows = (await rowsFor(sport)).filter((r) => soon(r.timestamp));
+    if (!rows.length) continue;
+    sizes[sport] = { rows: rows.length, ...(dry ? {} : saveArchive(ARCHIVE, today, stamp, sport, rows, now.toISOString())) };
+  }
+  if (Object.keys(sizes).length) {
+    log(`Closing lines ${stamp}: ${JSON.stringify(sizes)}`);
+    day.closes = { ...(day.closes ?? {}), [stamp]: sizes };
+  }
 }
 
 // 2. What each team allows, from NHL box scores and nflverse weekly stats (a few at a time until the season is in).

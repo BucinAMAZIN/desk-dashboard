@@ -3,8 +3,10 @@
 // on the release; the graded file goes back to the release, and running totals stay in collector/state.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { dec } from "./shared.js";
+import { dec, MARKETS, settle } from "./shared.js";
 import { playerCandidates } from "./edge.mjs";
+import { loadAllowedAsOf, oppRank } from "./enrich.mjs";
+import { injuryOf } from "./injuries.mjs";
 
 export const LEDGER_SPORTS = ["nba", "nhl", "nfl"];
 const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
@@ -67,9 +69,33 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
       .sort((a, b) => a.name.localeCompare(b.name));
     if (!snaps.length) { counts[sport] = { lines: 0, note: "no snapshot saved that day" }; continue; }
     const lines = new Map();
+    const sigs = new Map(); // game|player|market|side|line -> Linemate's hit-rate signals in the last pregame save
+    const pos = new Map(); // game|player -> position
+    const gameLines = {}; // game -> consensus main spread, game total and team totals in the last pregame save
     for (const s of snaps) {
       const d = await download(s.tag, s.name);
       const at = Date.parse(d.at);
+      for (const e of d.entries) {
+        if (!(Date.parse(e.start) > at)) continue;
+        if (e.type === "player") {
+          if (e.player?.pos) pos.set(`${e.game}|${e.player.name}`, e.player.pos);
+          for (const r of e.rows ?? []) {
+            if (!r.signals?.length) continue;
+            sigs.set(`${e.game}|${e.player?.name}|${e.market}|${String(r.outcome).toLowerCase()}|${r.line}`,
+              r.signals.map((x) => [x.type, x.hits, x.games, x.avg == null ? null : Math.round(x.avg * 10) / 10]));
+          }
+        } else if (["SPREAD", "GAME_TOTAL", "TEAM_TOTAL"].includes(e.market)) {
+          const side = e.market === "SPREAD" ? "cover" : "over";
+          const mains = [];
+          for (const b of Object.values(e.books ?? {})) for (const r of b[side] ?? []) if (r[2] === 1 && typeof r[0] === "number") mains.push(r[0]);
+          if (!mains.length) continue;
+          mains.sort((a, b) => a - b);
+          const mid = mains[Math.floor(mains.length / 2)];
+          const g = (gameLines[e.game] ??= {});
+          if (e.market === "GAME_TOTAL") g.total = mid;
+          else (g[e.market === "SPREAD" ? "spread" : "tt"] ??= {})[e.team] = mid;
+        }
+      }
       const rows = d.entries.filter((e) => e.type === "player").map(unpackRows);
       for (const c of playerCandidates(rows, sport)) {
         if (!(Date.parse(c.start) > at)) continue; // a price saved after the start is a live price, not a pregame one
@@ -81,6 +107,7 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     }
     const games = sport === "nba" ? [] : await feeds.games(sport, date);
     const out = [];
+    const legs = [];
     let pending = 0;
     for (const c of lines.values()) {
       const l = { ...c };
@@ -89,18 +116,21 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
       // By the next morning an NBA player missing from their game log, or an NFL player missing from a final stat file, did not play.
       try { r = await feeds.gradeLeg(l, unitOf, { fresh: false, nbaVoidH: 12, nflVoidH: 12 }); } catch (e) { log(`  ledger ${sport} ${l.player}: ${e.message}`); }
       if (!r) pending++;
+      legs.push(l);
       out.push({
         game: l.gameId, start: l.start, player: l.player, team: l.team, opp: l.opp, market: l.market, side: l.side, line: l.line, alt: l.alt,
         odds: l.hrOdds, open: l.openOdds, priceAt: l.priceAt, fair: l.fair == null ? null : Math.round(l.fair * 10000) / 10000,
         ev: l.ev == null ? null : Math.round(l.ev * 10000) / 10000, books: l.books, res: r?.res ?? null, actual: r?.actual ?? null, ...(r?.res === "V" ? { why: r.stat } : {}),
       });
     }
+    let extra = {};
+    try { extra = await addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds, stateDir, assets, log }); } catch (e) { log(`  ledger context ${sport}: ${e.message}`); }
     pendingAll += pending;
     const tally = { lines: out.length, W: 0, L: 0, P: 0, V: 0, pending };
     for (const x of out) if (x.res) tally[x.res]++;
     counts[sport] = tally;
     mkdirSync(`${archiveDir}/${date}`, { recursive: true });
-    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), lines: out })));
+    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...extra, lines: out })));
     log(`  ledger ${date} ${sport}: ${JSON.stringify(tally)}`);
     if (!pending || final) addTotals(stateDir, sport, date, out);
     addDaily(sport, date, out, pending, now);
@@ -155,4 +185,62 @@ function addDaily(sport, date, out, pending, now) {
   t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
   t.updated = now.toISOString();
   writeFileSync(f, JSON.stringify(t));
+}
+
+const r1 = (x) => (x == null || Number.isNaN(x) ? null : Math.round(x * 10) / 10);
+
+/**
+ * Everything a later filter might want, written onto each graded line and into the file:
+ *  - per line: position, home or away, Linemate's hit-rate signals, the player's recent and season averages,
+ *    hits against this exact line, the current streak on this side, the opponent's rank as it stood that
+ *    morning, and the player's injury listing that morning;
+ *  - per player (file "players"): that game's box line (minutes, ice time, shots tried, targets, snaps...),
+ *    role before it (minutes, ice time, targets, carries), days of rest and back-to-backs;
+ *  - per game (file "games"): consensus main spread, game total and team totals in the last pregame save;
+ *  - per team (file "injuries"): everyone Sleeper listed that morning, from the dated copy saved at 7 AM.
+ */
+async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds, stateDir, assets, log }) {
+  const players = {};
+  if (feeds.playerDay) {
+    for (const l of legs) {
+      const key = `${l.team}|${l.player}`;
+      if (key in players) continue;
+      const pd = await feeds.playerDay(l, date);
+      players[key] = pd ? { g: pd.g, role: pd.role, rest: pd.rest, b2b: pd.b2b, last: pd.last } : null;
+    }
+  }
+  if (sport === "nba" && feeds.nbaAllowed) { try { feeds.nbaAllowed(`${stateDir}/allowed`, date); } catch (e) { log(`  ledger nba allowed: ${e.message}`); } }
+  const allowed = loadAllowedAsOf(`${stateDir}/allowed`, sport, date);
+  let inj = null;
+  const injAsset = assets.find((a) => a.name === `${date}_injuries-${sport}.json.gz`);
+  if (injAsset) { try { inj = await download(injAsset.tag, injAsset.name); } catch (e) { log(`  ledger injuries ${sport}: ${e.message}`); } }
+  // Days before the dated copies began (Dec 13 and 14, 2026) keep theirs in state, rebuilt from that day's saved list.
+  const old = `${stateDir}/ledger/injuries/${date}_injuries-${sport}.json.gz`;
+  if (!inj && existsSync(old)) inj = JSON.parse(gunzipSync(readFileSync(old)));
+  const injuries = {};
+  if (inj) for (const list of Object.values(inj.players ?? {})) for (const p of list) (injuries[p.team] ??= []).push([p.name, p.status, p.part ?? null]);
+  for (let i = 0; i < out.length; i++) {
+    const x = out[i];
+    const l = legs[i];
+    x.pos = pos.get(`${x.game}|${x.player}`) ?? null;
+    x.home = l.home ?? null;
+    const sg = sigs.get(`${x.game}|${x.player}|${x.market}|${x.side}|${x.line}`);
+    if (sg) x.sig = sg;
+    const stat = MARKETS[sport]?.[x.market]?.stat;
+    const pd = feeds.playerDay ? await feeds.playerDay(l, date) : null;
+    if (stat && pd) {
+      const vals = pd.prior.map((r) => stat(r.line)).filter((v) => v != null);
+      const avg = (xs) => (xs.length ? r1(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+      const hits = (xs) => xs.filter((v) => settle(x.side, x.line, v) === "W").length;
+      let streak = 0;
+      for (const v of vals) { const won = settle(x.side, x.line, v) === "W"; if (streak === 0) streak = won ? 1 : -1; else if (won === streak > 0) streak += won ? 1 : -1; else break; }
+      x.form = { n: vals.length, a5: avg(vals.slice(0, 5)), a10: avg(vals.slice(0, 10)), aS: avg(vals), h5: hits(vals.slice(0, 5)), h10: hits(vals.slice(0, 10)), hS: hits(vals), streak };
+    }
+    const rk = oppRank(allowed, { kind: "player", sport, market: x.market, side: x.side, opp: x.opp });
+    if (rk) x.oppRank = [rk.rank, rk.of, rk.pg];
+    if (inj) x.inj = injuryOf(inj, sport, x.player, x.team)?.status ?? null;
+  }
+  const games = {};
+  for (const x of out) if (gameLines[x.game]) games[x.game] = gameLines[x.game];
+  return { games, players, ...(inj ? { injuries, injuriesAt: inj.at ?? null } : {}) };
 }
