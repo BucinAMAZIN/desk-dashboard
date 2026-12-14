@@ -113,7 +113,15 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "close": {
+      "hrOdds": -120,
+      "fair": 0.5039,
+      "books": 18,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": -0.093,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -425,7 +433,15 @@
      },
      "grade": "C",
      "sogL10": 2.3,
-     "sogAgree": false
+     "sogAgree": false,
+     "close": {
+      "hrOdds": 150,
+      "fair": 0.4316,
+      "books": 15,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": 0.079,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -498,7 +514,15 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "C"
+     "grade": "C",
+     "close": {
+      "hrOdds": 260,
+      "fair": 0.2708,
+      "books": 12,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": 0.0156,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -571,7 +595,15 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "C"
+     "grade": "C",
+     "close": {
+      "hrOdds": 210,
+      "fair": 0.332,
+      "books": 17,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": 0.0291,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -869,7 +901,15 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "close": {
+      "hrOdds": -325,
+      "fair": null,
+      "books": 0,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": null,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -947,7 +987,15 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "close": {
+      "hrOdds": -225,
+      "fair": 0.6556,
+      "books": 3,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": -0.0593,
+     "clvLogged": true
     },
     {
      "sport": "nba",
@@ -1077,7 +1125,15 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "close": {
+      "hrOdds": -175,
+      "fair": 0.6017,
+      "books": 22,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": -0.0545,
+     "clvLogged": true
     }
    ],
    "rule": "collector-plus250-v1",
@@ -1281,7 +1337,15 @@
       "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "close": {
+      "hrOdds": -135,
+      "fair": 0.5124,
+      "books": 13,
+      "at": "2026-12-14T23:00:34.785Z"
+     },
+     "clv": -0.108,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1293,7 +1357,8 @@
   "snap07": "2026-12-14T16:18:21.841Z",
   "morning": "2026-12-14T16:18:21.841Z",
   "tickets": "2026-12-14T16:18:21.841Z",
-  "snap13": "2026-12-14T21:32:37.708Z"
+  "snap13": "2026-12-14T21:32:37.708Z",
+  "snap18": "2026-12-14T23:00:34.785Z"
  },
  "status": {
   "potd": {
@@ -1390,6 +1455,48 @@
     "rows": 186,
     "entries": 168,
     "bytes": 47127
+   },
+   "seriea": {
+    "rows": 288,
+    "entries": 240,
+    "bytes": 84036
+   },
+   "bundesliga": {
+    "rows": 213,
+    "entries": 195,
+    "bytes": 57678
+   }
+  },
+  "1800": {
+   "nfl": {
+    "rows": 275,
+    "entries": 115,
+    "bytes": 139747
+   },
+   "nba": {
+    "rows": 3676,
+    "entries": 2211,
+    "bytes": 2253022
+   },
+   "nhl": {
+    "rows": 422,
+    "entries": 374,
+    "bytes": 176909
+   },
+   "ncaab": {
+    "rows": 305,
+    "entries": 149,
+    "bytes": 166673
+   },
+   "epl": {
+    "rows": 172,
+    "entries": 159,
+    "bytes": 54245
+   },
+   "laliga": {
+    "rows": 186,
+    "entries": 168,
+    "bytes": 47125
    },
    "seriea": {
     "rows": 288,
