@@ -16,6 +16,19 @@ export async function loadInjuries(dir, sport, today, hour, log = () => {}) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const all = await r.json();
     const players = {};
+    // Sleeper also lists each player's ESPN id; keep them to fill gaps in the Wikidata id map for grading.
+    if (sport === "nba") {
+      const ids = {};
+      for (const v of Object.values(all)) {
+        const id = String(v?.espn_id ?? "");
+        if (v?.full_name && /^\d+$/.test(id)) ids[nameKey(v.full_name)] = id;
+      }
+      if (Object.keys(ids).length) {
+        mkdirSync(`${dir}/../ids`, { recursive: true });
+        writeFileSync(`${dir}/../ids/nba-sleeper.json`, JSON.stringify({ at: new Date().toISOString(), src: "Sleeper player list", byName: ids }));
+        log(`  nba ESPN ids from Sleeper: ${Object.keys(ids).length}`);
+      }
+    }
     for (const v of Object.values(all)) {
       if (!v || !v.team || !v.injury_status || !v.full_name) continue;
       (players[nameKey(v.full_name)] ??= []).push({

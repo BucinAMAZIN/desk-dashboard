@@ -92,7 +92,7 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
       out.push({
         game: l.gameId, start: l.start, player: l.player, team: l.team, opp: l.opp, market: l.market, side: l.side, line: l.line, alt: l.alt,
         odds: l.hrOdds, open: l.openOdds, priceAt: l.priceAt, fair: l.fair == null ? null : Math.round(l.fair * 10000) / 10000,
-        ev: l.ev == null ? null : Math.round(l.ev * 10000) / 10000, books: l.books, res: r?.res ?? null, actual: r?.actual ?? null,
+        ev: l.ev == null ? null : Math.round(l.ev * 10000) / 10000, books: l.books, res: r?.res ?? null, actual: r?.actual ?? null, ...(r?.res === "V" ? { why: r.stat } : {}),
       });
     }
     pendingAll += pending;

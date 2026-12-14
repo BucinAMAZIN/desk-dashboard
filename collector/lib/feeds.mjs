@@ -176,7 +176,10 @@ async function nbaIdMap(stateDir, now, log) {
   if (nbaIds) return nbaIds;
   const f = `${stateDir}/ids/nba-espn.json`;
   const saved = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
-  if (saved && now.getTime() - Date.parse(saved.at) < 7 * 86400e3) return (nbaIds = saved.byName);
+  // Wikidata lacks some players (even stars); Sleeper's list fills those names only.
+  const sf = `${stateDir}/ids/nba-sleeper.json`;
+  const fill = (m) => { const sl = existsSync(sf) ? JSON.parse(readFileSync(sf, "utf8")).byName ?? {} : {}; for (const [k, v] of Object.entries(sl)) m[k] ??= v; return m; };
+  if (saved && now.getTime() - Date.parse(saved.at) < 7 * 86400e3) return (nbaIds = fill({ ...saved.byName }));
   try {
     const q = 'SELECT ?espn ?name WHERE { ?p wdt:P3685 ?espn . ?p rdfs:label ?name . FILTER(lang(?name) = "en") }';
     const j = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { headers: { ...UA, accept: "application/sparql-results+json" }, gap: 1000 });
@@ -191,10 +194,10 @@ async function nbaIdMap(stateDir, now, log) {
     mkdirSync(`${stateDir}/ids`, { recursive: true });
     writeFileSync(f, JSON.stringify({ at: now.toISOString(), src: "Wikidata P3685", byName }));
     log(`  NBA ids from Wikidata: ${Object.keys(byName).length}`);
-    return (nbaIds = byName);
+    return (nbaIds = fill({ ...byName }));
   } catch (e) {
     log(`  NBA ids: ${e.message}`);
-    return (nbaIds = saved?.byName ?? {});
+    return (nbaIds = fill({ ...(saved?.byName ?? {}) }));
   }
 }
 function nbaGames(date, rows, now) {
