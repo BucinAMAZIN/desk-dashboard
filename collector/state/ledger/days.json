@@ -17,5 +17,36 @@
     "note": "no snapshot saved that day"
    }
   }
+ },
+ "2026-12-13": {
+  "attempts": 1,
+  "done": false,
+  "last": "2026-12-14T09:04:33.267Z",
+  "counts": {
+   "nba": {
+    "lines": 3149,
+    "W": 535,
+    "L": 1142,
+    "P": 0,
+    "V": 276,
+    "pending": 1196
+   },
+   "nhl": {
+    "lines": 508,
+    "W": 202,
+    "L": 259,
+    "P": 0,
+    "V": 47,
+    "pending": 0
+   },
+   "nfl": {
+    "lines": 379,
+    "W": 186,
+    "L": 187,
+    "P": 0,
+    "V": 0,
+    "pending": 6
+   }
+  }
  }
 }
