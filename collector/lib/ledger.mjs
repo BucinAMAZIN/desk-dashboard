@@ -191,7 +191,8 @@ function addDaily(sport, date, out, pending, now) {
 /**
  * The Data chip's player rows, one file per day beside ledger.json (ledger-players/DATE.json), so the main file stays small
  * and the app loads only the days on screen. Per sport: names [[player, team]] and rows
- * [player index, market, side, alt 0/1, W, L, P, V, units, needSum], summed over that player's lines that day.
+ * [player index, market, side, alt 0/1, W, L, P, V, units, needSum], summed over that player's lines that day,
+ * and lines: [row index, line, price, result, actual stat], one per graded line.
  */
 function addPlayers(sport, date, out, now, ledgerPath) {
   const dir = ledgerPath.replace(/ledger\.json$/, "ledger-players");
@@ -200,6 +201,7 @@ function addPlayers(sport, date, out, now, ledgerPath) {
   const names = [];
   const idx = new Map();
   const rows = new Map();
+  const lines = [];
   for (const x of out) {
     if (!x.res || x.odds == null || !x.player) continue;
     let i = idx.get(x.player);
@@ -209,10 +211,14 @@ function addPlayers(sport, date, out, now, ledgerPath) {
     r[4 + "WLPV".indexOf(x.res)]++;
     r[8] = Math.round((r[8] + (x.res === "W" ? dec(x.odds) - 1 : x.res === "L" ? -1 : 0)) * 100) / 100;
     if (x.res === "W" || x.res === "L") r[9] = Math.round((r[9] + 1 / dec(x.odds)) * 10000) / 10000;
-    rows.set(k, r);
+    if (!rows.has(k)) rows.set(k, r);
+    lines.push([k, x.line, x.odds, x.res, x.actual ?? null]);
   }
   if (!names.length) return false;
-  t.sports[sport] = { names, rows: [...rows.values()] };
+  const keys = [...rows.keys()];
+  const at = new Map(keys.map((k, n) => [k, n]));
+  // Each graded line on its own: [row index, line, Hard Rock price, W/L/P/V, the player's actual stat].
+  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]) };
   t.updated = now.toISOString();
   mkdirSync(dir, { recursive: true });
   writeFileSync(f, JSON.stringify(t));
