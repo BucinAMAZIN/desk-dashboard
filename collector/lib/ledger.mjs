@@ -253,7 +253,7 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
     const fm = x?.form;
     return [fm?.a5 ?? null, fm?.a10 ?? null, fm?.aS ?? null, fm?.n ?? null, ...(x?.oppRank ?? [null, null, null])];
   });
-  // The last 10 games before this one, newest first: dates, opponents, time played, and the stat for each prop they had.
+  // The last 30 games before this one, newest first: dates, opponents, time played, and the stat for each prop they had.
   const hist = names.map(([n, team]) => ctx.hist?.[`${team}|${n}`] ?? null);
   const photo = names.map(([n, team]) => ctx.photos?.[`${team}|${n}`] ?? null);
   const head = names.map(([n, team]) => ctx.players?.[`${team}|${n}`]?.head ?? null);
@@ -332,7 +332,7 @@ async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds,
   const hist = {};
   for (const [k, pd] of pds) {
     if (!pd?.prior?.length) continue;
-    const rows = pd.prior.slice(0, 10);
+    const rows = pd.prior.slice(0, 30);
     const time = (r) => (sport === "nba" ? r.line?.minutes : sport === "nhl" ? r.line?.toi : null) ?? null;
     hist[k] = {
       d: rows.map((r) => r.date), o: rows.map((r) => r.opp ?? null), t: rows.map((r) => r1(time(r))),
