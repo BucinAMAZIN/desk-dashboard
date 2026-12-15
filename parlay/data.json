@@ -1,5 +1,5 @@
 {
- "generated": 1797337824.528,
+ "generated": 1797339633.29,
  "today": {
   "title": "Dec 15 picks (Hard Rock)",
   "tickets": [],
@@ -115897,17 +115897,28 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 7:30 AM ET",
+  "checked_et": "2026-12-15 8:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-15 7:30 AM ET",
+  "built": "2026-12-15 8:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
   },
   "players": [
+   {
+    "sp": "NBA",
+    "team": "San Antonio Spurs",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 6:10 PM ET",
+    "note": "Ankle",
+    "name": "Dylan Harper",
+    "key": "dylan harper"
+   },
    {
     "sp": "NBA",
     "team": "Portland Trail Blazers",
@@ -115920,15 +115931,59 @@
     "key": "toumani camara"
    },
    {
-    "sp": "NBA",
-    "team": "San Antonio Spurs",
+    "sp": "NHL",
+    "team": "Winnipeg Jets",
     "label": "GTD",
-    "raw": "GTD",
+    "raw": "DTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-14 6:10 PM ET",
-    "note": "Ankle",
-    "name": "Dylan Harper",
-    "key": "dylan harper"
+    "posted": "2026-12-12 3:15 PM ET",
+    "note": "Lower Body",
+    "name": "Alex Iafallo",
+    "key": "alex iafallo"
+   },
+   {
+    "sp": "NHL",
+    "team": "Los Angeles Kings",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-12 8:15 PM ET",
+    "note": "Lower Body",
+    "name": "Quinton Byfield",
+    "key": "quinton byfield"
+   },
+   {
+    "sp": "NHL",
+    "team": "New Jersey Devils",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-11 12:45 PM ET",
+    "note": "Undisclosed",
+    "name": "Evan Rodrigues",
+    "key": "evan rodrigues"
+   },
+   {
+    "sp": "NHL",
+    "team": "Calgary Flames",
+    "label": "Out (IR)",
+    "raw": "IR",
+    "src": "Sleeper player list",
+    "posted": "2026-12-09 6:35 PM ET",
+    "note": "Hip",
+    "name": "Jonathan Huberdeau",
+    "key": "jonathan huberdeau"
+   },
+   {
+    "sp": "NHL",
+    "team": "New Jersey Devils",
+    "label": "Out (IR)",
+    "raw": "IR",
+    "src": "Sleeper player list",
+    "posted": "2026-12-04 12:10 PM ET",
+    "note": "Face",
+    "name": "Jesper Bratt",
+    "key": "jesper bratt"
    }
   ]
  },
