@@ -685,6 +685,24 @@ if (!existsSync(`${STATE}/fresh-start.json`)) {
   writeJson(`${STATE}/fresh-start.json`, { from: FRESH_FROM, at: now.toISOString() }, 1);
 }
 
+// Second step of the fresh start: older-app sections Main still showed (capper results, unused swaps, the old CLV table) move to the before file too.
+{
+  const mark = readJson(`${STATE}/fresh-start.json`, null);
+  const data = mark && !mark.legacy ? readJson(DATA, null) : null;
+  const before = data ? readJson(DATA_BEFORE, null) : null;
+  if (data && before) {
+    if (data.results_cappers) before.results_cappers = data.results_cappers;
+    if (data.unused_swaps) before.unused_swaps = data.unused_swaps;
+    writeJson(DATA_BEFORE, before);
+    if (data.results_cappers) data.results_cappers = { rows: [], capper_tree: [], totals: {} };
+    if (data.unused_swaps) data.unused_swaps = { ...data.unused_swaps, dates: {} };
+    if (data.clv) { delete data.clv.by_section; delete data.clv.totals; delete data.clv.snapshots; data.clv.built = now.toISOString(); }
+    writeJson(DATA, data, 1);
+    writeJson(`${STATE}/fresh-start.json`, { ...mark, legacy: now.toISOString() }, 1);
+    log("Fresh start: capper results, unused swaps and the old CLV table moved to the before file");
+  }
+}
+
 // 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
 let snappedNow = false;
 const snapAt = hour >= 18 ? "18" : hour >= 13 ? "13" : hour >= 7 ? "07" : null;
