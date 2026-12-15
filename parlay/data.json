@@ -1,5 +1,5 @@
 {
- "generated": 1797313003.859,
+ "generated": 1797314427.14,
  "today": {
   "title": "Dec 15 picks (Hard Rock)",
   "tickets": [],
@@ -267,9 +267,9 @@
        "hr": "-300",
        "game": "Sharks vs. Canucks",
        "start_et": "Mon 12/14 10:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "0 ast",
        "alt": false,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 0 vs 0.5 line) · Season 23/28 · TOI L10 15.7 · Matchup: VAN 32/32 vs this stat (7.6 allowed per game, 1 = best for the side taken) · Fair -229 from 13 books (no-vig consensus, exchanges count double), edge -7.1%",
        "ctx": {
@@ -10893,6 +10893,10 @@
    [
     "12/14",
     -160
+   ],
+   [
+    "12/14",
+    -161
    ]
   ],
   "counted_elsewhere": []
@@ -35373,9 +35377,9 @@
     "hr": "+135",
     "game": "Sharks vs. Canucks",
     "start_et": "Mon 12/14 10:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "5 SOG",
     "alt": false,
     "why": "Hit: 5/10 at line, 3/5 (L10 avg 1.5 vs 1.5 line) · Season 19/33 · TOI L10 19.8 · Matchup: SJS 31/32 vs this stat (30.3 allowed per game, 1 = best for the side taken) · Fair +127 from 17 books (no-vig consensus, exchanges count double), edge 3.3%",
     "ctx": {
@@ -35902,11 +35906,11 @@
  "edge_record": {
   "overall": {
    "w": 170,
-   "l": 310,
+   "l": 311,
    "p": 3,
    "pct": 35,
-   "units": -10.04,
-   "pending": 19
+   "units": -11.04,
+   "pending": 18
   },
   "by_sport": {
    "MLB": {
@@ -35951,11 +35955,11 @@
    },
    "NHL": {
     "w": 141,
-    "l": 225,
+    "l": 226,
     "p": 1,
-    "pct": 39,
-    "units": 14.68,
-    "pending": 16
+    "pct": 38,
+    "units": 13.68,
+    "pending": 15
    },
    "WNBA": {
     "w": 0,
@@ -36153,11 +36157,11 @@
    },
    "NHL SOG": {
     "w": 40,
-    "l": 39,
+    "l": 40,
     "p": 0,
-    "pct": 51,
-    "units": 4.06,
-    "pending": 2
+    "pct": 50,
+    "units": 3.06,
+    "pending": 1
    },
    "NHL assists": {
     "w": 54,
@@ -115574,10 +115578,10 @@
     "prop": "NHL SOG",
     "pick": "Marco Rossi Under 1.5 Shots On Goal",
     "odds": "+135",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "5 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Sharks vs. Canucks",
     "leg": false,
     "img": null,
@@ -115897,8 +115901,8 @@
      },
      {
       "pick": "Kiefer Sherwood Under 0.5 Assists",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "0 ast"
      }
     ],
     "display_label": "+100",
@@ -115951,10 +115955,10 @@
    "E": {
     "tickets": {
      "w": 170,
-     "l": 310,
+     "l": 311,
      "p": 19,
-     "pending": 3,
-     "units": -10.04,
+     "pending": 2,
+     "units": -11.04,
      "pct": 35
     },
     "legs": {
@@ -116506,12 +116510,12 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 12:36 AM ET",
+  "checked_et": "2026-12-15 1:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-15 12:36 AM ET",
+  "built": "2026-12-15 1:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
