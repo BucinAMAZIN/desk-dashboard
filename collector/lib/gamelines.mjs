@@ -56,13 +56,16 @@ const bandOf = (odds) => {
  * Grade a day's collected lines. scoreOf(gameId, game) gives [awayScore, homeScore] or null.
  * Returns { games, lines, summary, pending } in the compact shapes the ledger files keep.
  */
-export async function gradeGameLines(acc, scoreOf, log = () => {}) {
+export async function gradeGameLines(acc, scoreOf, log = () => {}, extraOf = null) {
   const ids = Object.keys(acc.games);
   const scores = {};
+  const extra = {};
   for (const id of ids) {
     try { scores[id] = await scoreOf(id, acc.games[id]); } catch (e) { log(`  game score ${id}: ${e.message}`); scores[id] = null; }
+    if (extraOf) { try { extra[id] = await extraOf(id, acc.games[id]); } catch (e) { log(`  game extra ${id}: ${e.message}`); } }
   }
-  const games = ids.map((id) => { const g = acc.games[id]; return [id, g.away, g.home, g.start, scores[id] ?? null]; });
+  // [game id, away, home, start, [away score, home score] or null, extra such as { wx: weather } or null]
+  const games = ids.map((id) => { const g = acc.games[id]; return [id, g.away, g.home, g.start, scores[id] ?? null, extra[id] ?? null]; });
   const gi = new Map(ids.map((id, i) => [id, i]));
   const lines = [];
   const sum = new Map();

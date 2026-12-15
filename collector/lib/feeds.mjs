@@ -9,6 +9,7 @@ import { gunzipSync } from "node:zlib";
 import { MARKETS, canon, familyOf, mlbLine, nameKey, settle, settleTeam, findPlayer, num } from "./shared.js";
 import { gameLog } from "./espn.mjs";
 import { logLine } from "./enrich.mjs";
+import { NFL_PARKS, weatherAt } from "./weather.mjs";
 
 const UA = { "user-agent": "parlaybot-collector/1.0", "accept-encoding": "gzip" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -660,5 +661,124 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     return null;
   }
 
-  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore };
+  /**
+   * Weather for an NFL game: { roof, t, wind, gust, rain } with t in °F, wind in mph and rain in inches over three hours.
+   * Roof, and temperature and wind where reported, come from nflverse; Open-Meteo fills outdoor home games. Domes get the roof only.
+   */
+  async function gameWeather(sport, g) {
+    if (sport !== "nfl") return null;
+    const row = (await nflGamesAll(now)).find((r) => canon(r.away_team, "nfl") === g.away && canon(r.home_team, "nfl") === g.home && etToIso(r.gameday, r.gametime) && Math.abs(Date.parse(etToIso(r.gameday, r.gametime)) - Date.parse(g.start)) < 12 * 3600e3);
+    const park = NFL_PARKS[g.home];
+    const neutral = row?.location && row.location !== "Home";
+    const roof = row?.roof || (neutral ? null : park?.[2]) || null;
+    const out = { roof, ...(row?.temp ? { t: Number(row.temp) } : {}), ...(row?.wind ? { wind: Number(row.wind) } : {}) };
+    if (park && !neutral && !["dome", "closed"].includes(roof)) {
+      try { Object.assign(out, await weatherAt(park[0], park[1], g.start)); } catch (e) { log(`  weather ${g.away}@${g.home}: ${e.message}`); }
+    }
+    return out;
+  }
+
+  /**
+   * Pace for one finished game, per team [away, home]:
+   *   NBA: estimated possessions (FGA + 0.44 FTA + turnovers, from the ESPN logs of the players with props, scaled to 240 minutes;
+   *        offensive rebounds aren't in those logs, so it runs a little high, the same for every team).
+   *   NHL: shots on goal, from the NHL box score.  NFL: offensive plays, from nflverse snap counts.
+   */
+  async function gamePace(sport, g) {
+    const date = new Date(g.start).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    if (sport === "nhl") {
+      const x = (await games("nhl", date)).find((y) => y.away === g.away && y.home === g.home);
+      if (!x || x.state !== "post") return null;
+      const b = await getJson(`https://api-web.nhle.com/v1/gamecenter/${x.id}/boxscore`);
+      const a = b.awayTeam?.sog, h = b.homeTeam?.sog;
+      return a == null || h == null ? null : { unit: "shots", v: [a, h] };
+    }
+    if (sport === "nfl") {
+      const row = (await nflGamesAll(now)).find((r) => canon(r.away_team, "nfl") === g.away && canon(r.home_team, "nfl") === g.home && r.gameday === date);
+      if (!row) return null;
+      if (nflSnaps == null) await nflSnapFor(row.game_id, "", "", now);
+      const most = (team) => Math.max(0, ...(nflSnaps ?? []).filter((x) => x.game_id === row.game_id && canon(x.team, "nfl") === team).map((x) => Number(x.offense_snaps || 0)));
+      const a = most(g.away), h = most(g.home);
+      return a && h ? { unit: "plays", v: [a, h] } : null;
+    }
+    if (sport === "nba") {
+      const ids = await nbaIdMap(stateDir, now, log);
+      const tot = { [g.away]: { p: 0, m: 0 }, [g.home]: { p: 0, m: 0 } };
+      for (const [name, team] of g.players) {
+        const id = ids[nameKey(name)];
+        if (!id || !tot[team]) continue;
+        const opp = team === g.home ? g.away : g.home;
+        const r = (await espnLog(id)).find((x) => x.date === date && x.opp === opp)?.raw;
+        if (!r || !r.minutes) continue;
+        tot[team].p += (r.fieldGoalsAttempted ?? 0) + 0.44 * (r.freeThrowsAttempted ?? 0) + (r.turnovers ?? 0);
+        tot[team].m += r.minutes;
+      }
+      const est = (t) => (t.m >= 150 ? Math.round((t.p * 240) / t.m * 10) / 10 : null);
+      const a = est(tot[g.away]), h = est(tot[g.home]);
+      return a && h ? { unit: "poss", v: [a, h], est: 1 } : null;
+    }
+    return null;
+  }
+
+  /**
+   * Each team's record and league rank on the morning of the game (games before that day only): { [team]: [W, L, OTL or null, rank, of] }.
+   * NHL: the NHL's standings for that day. NFL: nflverse scores (ties count half). NBA: the season's final scores in the ESPN logs of players with props.
+   */
+  const recCache = new Map();
+  async function teamRecords(sport, date, players = []) {
+    const k = `${sport}|${date}`;
+    if (recCache.has(k)) return recCache.get(k);
+    let out = null;
+    const rank = (rows) => {
+      // rows: [team, w, l, otl, pct]; rank 1 = best.
+      const sorted = rows.slice().sort((a, b) => b[4] - a[4] || b[1] - a[1]);
+      return Object.fromEntries(sorted.map((r, i) => [r[0], [r[1], r[2], r[3], i + 1, sorted.length]]));
+    };
+    try {
+      if (sport === "nhl") {
+        const prev = new Date(`${date}T12:00:00Z`); prev.setUTCDate(prev.getUTCDate() - 1);
+        const j = await getJson(`https://api-web.nhle.com/v1/standings/${prev.toISOString().slice(0, 10)}`);
+        out = Object.fromEntries((j.standings ?? []).map((t) => [canon(t.teamAbbrev?.default, "nhl"), [t.wins, t.losses, t.otLosses, t.leagueSequence, (j.standings ?? []).length]]));
+      } else if (sport === "nfl") {
+        const t = {};
+        for (const r of await nflGamesAll(now)) {
+          if (!(r.gameday < date) || r.away_score === "" || r.home_score === "" || r.game_type !== "REG") continue;
+          const a = canon(r.away_team, "nfl"), h = canon(r.home_team, "nfl"), as = Number(r.away_score), hs = Number(r.home_score);
+          for (const [team, mine, theirs] of [[a, as, hs], [h, hs, as]]) {
+            const x = (t[team] ??= { w: 0, l: 0, tie: 0 });
+            if (mine > theirs) x.w++; else if (mine < theirs) x.l++; else x.tie++;
+          }
+        }
+        out = rank(Object.entries(t).map(([team, x]) => [team, x.w, x.l, x.tie || null, (x.w + x.tie / 2) / Math.max(1, x.w + x.l + x.tie)]));
+      } else if (sport === "nba") {
+        const ids = await nbaIdMap(stateDir, now, log);
+        const seen = new Map(); // ESPN game id -> [team, opp, won]
+        const perTeam = {};
+        for (const [name, team] of players) {
+          if ((perTeam[team] ?? 0) >= 3) continue;
+          const id = ids[nameKey(name)];
+          if (!id) continue;
+          perTeam[team] = (perTeam[team] ?? 0) + 1;
+          for (const r of await espnLog(id)) {
+            if (!(r.date < date) || seen.has(`${team}|${r.id}`) || !r.meta?.result) continue;
+            seen.set(`${team}|${r.id}`, [team, r.opp, r.meta.result === "W"]);
+          }
+        }
+        // Only teams whose own players' logs were read have a full record; those are saved in state with the day they're as of.
+        // Teams not playing that day keep their last full record, so the league rank always covers all 30.
+        const t = {};
+        for (const [team, , won] of seen.values()) { const y = (t[team] ??= { w: 0, l: 0 }); if (won) y.w++; else y.l++; }
+        const f = `${stateDir}/standings/nba.json`;
+        const st = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+        for (const [team, x] of Object.entries(t)) if (!st[team] || st[team].d <= date) st[team] = { d: date, w: x.w, l: x.l };
+        mkdirSync(`${stateDir}/standings`, { recursive: true });
+        writeFileSync(f, JSON.stringify(st));
+        out = rank(Object.entries(st).map(([team, x]) => [team, x.w, x.l, null, x.w / Math.max(1, x.w + x.l)]));
+      }
+    } catch (e) { log(`  records ${sport} ${date}: ${e.message}`); }
+    recCache.set(k, out);
+    return out;
+  }
+
+  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore, gameWeather, gamePace, teamRecords };
 }

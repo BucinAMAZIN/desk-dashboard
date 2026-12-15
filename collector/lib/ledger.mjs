@@ -144,7 +144,16 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     let gl = null;
     try {
       for (const [id, g] of Object.entries(glAcc.games)) g.players = [...(glPlayers[id] ?? new Map())];
-      gl = await gradeGameLines(glAcc, (id, g) => feeds.finalScore(sport, g), log);
+      const allPlayers = Object.entries(glPlayers).flatMap(([, m]) => [...m]);
+      const recs = await feeds.teamRecords(sport, date, allPlayers);
+      gl = await gradeGameLines(glAcc, (id, g) => feeds.finalScore(sport, g), log, async (id, g) => {
+        // wx: weather (NFL); pace: { unit, v: [away, home] }; rec: [W, L, OTL or ties, league rank, teams] for away and home that morning.
+        const wx = await feeds.gameWeather(sport, g).catch(() => null);
+        const pace = await feeds.gamePace(sport, g).catch(() => null);
+        const rec = recs ? [recs[g.away] ?? null, recs[g.home] ?? null] : null;
+        const x = { ...(wx ? { wx } : {}), ...(pace ? { pace } : {}), ...(rec && (rec[0] || rec[1]) ? { rec } : {}) };
+        return Object.keys(x).length ? x : null;
+      });
       writeGameLedger(sport, date, gl, now);
       tally.games = { games: gl.games.length, lines: gl.lines.length, pending: gl.pending };
       pendingAll += gl.pending;
