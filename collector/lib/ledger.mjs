@@ -1,7 +1,7 @@
 // Every Hard Rock player prop Linemate showed for a day, overs and unders, main and alternate lines,
 // graded the next morning from the same free sources the picks use. Read from the day's saved snapshots
 // on the release; the graded file goes back to the release, and running totals stay in collector/state.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { dec, MARKETS, settle } from "./shared.js";
 import { playerCandidates } from "./edge.mjs";
@@ -180,11 +180,46 @@ function addDaily(sport, date, out, pending, now) {
     add(bands, `${x.side}|${bucket(x.odds)}`, [x.side, bucket(x.odds)], x);
   }
   const day = (t.days[date] ??= {});
-  day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()] };
+  const pf = addPlayers(sport, date, out, now, f);
+  day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}) };
   const keep = Object.keys(t.days).sort().slice(-180);
   t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
   t.updated = now.toISOString();
   writeFileSync(f, JSON.stringify(t));
+}
+
+/**
+ * The Data chip's player rows, one file per day beside ledger.json (ledger-players/DATE.json), so the main file stays small
+ * and the app loads only the days on screen. Per sport: names [[player, team]] and rows
+ * [player index, market, side, alt 0/1, W, L, P, V, units, needSum], summed over that player's lines that day.
+ */
+function addPlayers(sport, date, out, now, ledgerPath) {
+  const dir = ledgerPath.replace(/ledger\.json$/, "ledger-players");
+  const f = `${dir}/${date}.json`;
+  const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { date, sports: {} };
+  const names = [];
+  const idx = new Map();
+  const rows = new Map();
+  for (const x of out) {
+    if (!x.res || x.odds == null || !x.player) continue;
+    let i = idx.get(x.player);
+    if (i == null) { i = names.length; idx.set(x.player, i); names.push([x.player, x.team ?? ""]); }
+    const k = `${i}|${x.market}|${x.side}|${x.alt ? 1 : 0}`;
+    const r = rows.get(k) ?? [i, x.market, x.side, x.alt ? 1 : 0, 0, 0, 0, 0, 0, 0];
+    r[4 + "WLPV".indexOf(x.res)]++;
+    r[8] = Math.round((r[8] + (x.res === "W" ? dec(x.odds) - 1 : x.res === "L" ? -1 : 0)) * 100) / 100;
+    if (x.res === "W" || x.res === "L") r[9] = Math.round((r[9] + 1 / dec(x.odds)) * 10000) / 10000;
+    rows.set(k, r);
+  }
+  if (!names.length) return false;
+  t.sports[sport] = { names, rows: [...rows.values()] };
+  t.updated = now.toISOString();
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(f, JSON.stringify(t));
+  // Same 180 days as ledger.json.
+  const files = readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
+  for (const n of files.slice(0, Math.max(0, files.length - 180))) unlinkSync(`${dir}/${n}`);
+  return true;
 }
 
 const r1 = (x) => (x == null || Number.isNaN(x) ? null : Math.round(x * 10) / 10);
