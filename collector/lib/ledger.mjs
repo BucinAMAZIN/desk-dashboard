@@ -133,7 +133,7 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...extra, lines: out })));
     log(`  ledger ${date} ${sport}: ${JSON.stringify(tally)}`);
     if (!pending || final) addTotals(stateDir, sport, date, out);
-    addDaily(sport, date, out, pending, now);
+    addDaily(sport, date, out, pending, now, extra.players);
   }
   return { done: pendingAll === 0, counts };
 }
@@ -161,7 +161,7 @@ function addTotals(stateDir, sport, date, out) {
  * needSum adds up the chance each won or lost price needed, so needSum / (W + L) is the average hit rate the prices needed.
  * Rewritten on every grading try, so a day still being graded fills in as results arrive.
  */
-function addDaily(sport, date, out, pending, now) {
+function addDaily(sport, date, out, pending, now, ctx) {
   const f = process.env.COLLECTOR_LEDGER_PUBLIC ?? "parlay/ledger.json";
   const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { days: {} };
   const props = new Map();
@@ -180,7 +180,7 @@ function addDaily(sport, date, out, pending, now) {
     add(bands, `${x.side}|${bucket(x.odds)}`, [x.side, bucket(x.odds)], x);
   }
   const day = (t.days[date] ??= {});
-  const pf = addPlayers(sport, date, out, now, f);
+  const pf = addPlayers(sport, date, out, now, f, ctx);
   day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}) };
   const keep = Object.keys(t.days).sort().slice(-180);
   t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
@@ -194,7 +194,7 @@ function addDaily(sport, date, out, pending, now) {
  * [player index, market, side, alt 0/1, W, L, P, V, units, needSum], summed over that player's lines that day,
  * and lines: [row index, line, price, result, actual stat], one per graded line.
  */
-function addPlayers(sport, date, out, now, ledgerPath) {
+function addPlayers(sport, date, out, now, ledgerPath, ctx) {
   const dir = ledgerPath.replace(/ledger\.json$/, "ledger-players");
   const f = `${dir}/${date}.json`;
   const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { date, sports: {} };
@@ -218,7 +218,16 @@ function addPlayers(sport, date, out, now, ledgerPath) {
   const keys = [...rows.keys()];
   const at = new Map(keys.map((k, n) => [k, n]));
   // Each graded line on its own: [row index, line, Hard Rock price, W/L/P/V, the player's actual stat].
-  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]) };
+  // Time played that game, beside names: NBA minutes, NHL ice time in minutes, NFL [offense snaps, snap share 0-1]; null if unknown.
+  const time = names.map(([n, team]) => {
+    const c = ctx?.[`${team}|${n}`];
+    if (!c) return null;
+    if (sport === "nba") return c.role?.min ?? null;
+    if (sport === "nhl") return c.g?.toi ?? c.role?.toi ?? null;
+    if (sport === "nfl") return c.g?.snaps != null ? [c.g.snaps, c.g.snapPct ?? null] : null;
+    return null;
+  });
+  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time };
   t.updated = now.toISOString();
   mkdirSync(dir, { recursive: true });
   writeFileSync(f, JSON.stringify(t));
