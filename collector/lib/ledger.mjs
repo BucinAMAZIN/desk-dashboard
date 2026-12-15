@@ -3,11 +3,12 @@
 // on the release; the graded file goes back to the release, and running totals stay in collector/state.
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { dec, MARKETS, settle } from "./shared.js";
+import { canon, dec, MARKETS, settle } from "./shared.js";
 import { playerCandidates } from "./edge.mjs";
 import { loadAllowedAsOf, oppRank } from "./enrich.mjs";
 import { injuryOf } from "./injuries.mjs";
 import { photosFor } from "./photos.mjs";
+import { collectGameLines, gradeGameLines } from "./gamelines.mjs";
 
 export const LEDGER_SPORTS = ["nba", "nhl", "nfl", "mlb"];
 const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
@@ -74,13 +75,17 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     const pos = new Map(); // game|player -> position
     const gameLines = {}; // game -> consensus main spread, game total and team totals in the last pregame save
     const unmatched = new Map(); // Linemate player market -> entries seen with no grader
+    const glAcc = { games: {}, lines: new Map() };
+    const glPlayers = {}; // game -> player name -> team, for reading final scores from game logs // Hard Rock full-game lines, first and last pregame price
     for (const s of snaps) {
       const d = await download(s.tag, s.name);
       const at = Date.parse(d.at);
+      collectGameLines(glAcc, d.entries, d.at, sport, date);
       for (const e of d.entries) {
         if (!(Date.parse(e.start) > at)) continue;
         if (e.type === "player") {
           if (e.player?.pos) pos.set(`${e.game}|${e.player.name}`, e.player.pos);
+          if (e.player?.name) (glPlayers[e.game] ??= new Map()).set(e.player.name, canon(e.team, sport));
           // Linemate market names this ledger can't grade yet, so a new sport's names can be added once they post.
           if (e.market && !MARKETS[sport]?.[e.market]) unmatched.set(e.market, (unmatched.get(e.market) ?? 0) + 1);
           for (const r of e.rows ?? []) {
@@ -136,15 +141,38 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     pendingAll += pending;
     const tally = { lines: out.length, W: 0, L: 0, P: 0, V: 0, pending };
     for (const x of out) if (x.res) tally[x.res]++;
+    let gl = null;
+    try {
+      for (const [id, g] of Object.entries(glAcc.games)) g.players = [...(glPlayers[id] ?? new Map())];
+      gl = await gradeGameLines(glAcc, (id, g) => feeds.finalScore(sport, g), log);
+      writeGameLedger(sport, date, gl, now);
+      tally.games = { games: gl.games.length, lines: gl.lines.length, pending: gl.pending };
+      pendingAll += gl.pending;
+    } catch (e) { log(`  ledger game lines ${sport}: ${e.message}`); }
     if (unmatched.size) { tally.unmatched = Object.fromEntries(unmatched); log(`  ledger ${date} ${sport}: markets not graded yet ${JSON.stringify(tally.unmatched)}`); }
     counts[sport] = tally;
     mkdirSync(`${archiveDir}/${date}`, { recursive: true });
-    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...keep, lines: out })));
+    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...keep, lines: out, ...(gl ? { gameLines: { games: gl.games, lines: gl.lines } } : {}) })));
     log(`  ledger ${date} ${sport}: ${JSON.stringify(tally)}`);
     if (!pending || final) addTotals(stateDir, sport, date, out);
-    addDaily(sport, date, out, pending, now, { ...keep, hist, photos });
+    addDaily(sport, date, out, pending, now, { ...keep, hist, photos, gl });
   }
   return { done: pendingAll === 0, counts };
+}
+
+/**
+ * The day's game-lines file beside the player files: parlay/ledger-games/DATE.json.
+ * sports[sport] = { games: [[game id, away, home, start, [away score, home score] or null]],
+ *   lines: [[game index, market, team, side, line, alt 0/1, first price, last pregame price, other books at this number, W/L/P or null, margin or total]] }
+ */
+function writeGameLedger(sport, date, gl, now) {
+  const base = (process.env.COLLECTOR_LEDGER_PUBLIC ?? "parlay/ledger.json").replace(/ledger\.json$/, "ledger-games");
+  mkdirSync(base, { recursive: true });
+  const f = `${base}/${date}.json`;
+  const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { date, sports: {} };
+  t.sports[sport] = { games: gl.games, lines: gl.lines };
+  t.updated = now.toISOString();
+  writeFileSync(f, JSON.stringify(t));
 }
 
 /** Running hit rates by sport, market, side and price band (implied chance at Hard Rock), kept small in state. */
@@ -190,7 +218,9 @@ function addDaily(sport, date, out, pending, now, ctx) {
   }
   const day = (t.days[date] ??= {});
   const pf = addPlayers(sport, date, out, now, f, ctx ?? {});
-  day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}) };
+  // gl: Hard Rock game lines graded that day, [market, side, alt, W, L, P, V, units at the last pregame price, needSum], and how many wait on a score.
+  const gl = ctx?.gl ? { lines: ctx.gl.lines.length, pending: ctx.gl.pending, rows: ctx.gl.summary } : null;
+  day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}), ...(gl ? { gl } : {}) };
   const keep = Object.keys(t.days).sort().slice(-180);
   t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
   t.updated = now.toISOString();

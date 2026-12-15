@@ -633,5 +633,32 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     return out;
   }
 
-  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay };
+  /**
+   * A game's final score [away, home] for the game-lines ledger, or null while it isn't final.
+   * NHL and NFL read their own score feeds; NBA and MLB read the ESPN game log of a player in that game (g.players: [[name, team]]).
+   */
+  async function finalScore(sport, g) {
+    const date = new Date(g.start).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    if (sport === "nhl" || sport === "nfl") {
+      const x = (await games(sport, date)).find((y) => y.away === g.away && y.home === g.home);
+      return x && x.state === "post" && x.awayScore != null && x.homeScore != null ? [x.awayScore, x.homeScore] : null;
+    }
+    if (sport !== "nba" && sport !== "mlb") return null;
+    const ids = sport === "nba" ? await nbaIdMap(stateDir, now, log) : await mlbIdMap(stateDir, now, log);
+    for (const [name, team] of g.players.slice(0, 8)) {
+      const id = ids[nameKey(name)];
+      if (!id || (team !== g.away && team !== g.home)) continue;
+      const opp = team === g.home ? g.away : g.home;
+      const rows = sport === "nba" ? await espnLog(id) : await mlbLog(id);
+      const row = sport === "nba" ? rows.find((r) => r.date === date && r.opp === opp) : mlbRowFor(rows, date, opp, g.start);
+      const m = row?.meta;
+      if (!m || m.homeScore == null || m.awayScore == null || !m.result) continue;
+      // The log's home flag has to agree with the line's home team, or this row is some other game.
+      if (row.home !== (team === g.home)) continue;
+      return [m.awayScore, m.homeScore];
+    }
+    return null;
+  }
+
+  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore };
 }
