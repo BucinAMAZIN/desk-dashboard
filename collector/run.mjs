@@ -703,6 +703,27 @@ if (!existsSync(`${STATE}/fresh-start.json`)) {
   }
 }
 
+// Third step of the fresh start: each capper's old win-loss lines and recent parlays move to the before file; names and today's posts stay.
+{
+  const mark = readJson(`${STATE}/fresh-start.json`, null);
+  const data = mark && mark.legacy && !mark.cappers ? readJson(DATA, null) : null;
+  const before = data ? readJson(DATA_BEFORE, null) : null;
+  if (data && before && Array.isArray(data.cappers)) {
+    before.cappers = structuredClone(data.cappers);
+    writeJson(DATA_BEFORE, before);
+    for (const cap of data.cappers) {
+      if (!cap || typeof cap !== "object") continue;
+      cap.w = 0; cap.l = 0; cap.p = 0; cap.pct = 0;
+      cap.props = [];
+      cap.recent_parlays = [];
+      if ("record" in cap) delete cap.record;
+    }
+    writeJson(DATA, data, 1);
+    writeJson(`${STATE}/fresh-start.json`, { ...mark, cappers: now.toISOString() }, 1);
+    log("Fresh start: capper win-loss lines and recent parlays moved to the before file");
+  }
+}
+
 // 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
 let snappedNow = false;
 const snapAt = hour >= 18 ? "18" : hour >= 13 ? "13" : hour >= 7 ? "07" : null;
