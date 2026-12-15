@@ -257,10 +257,12 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
   const hist = names.map(([n, team]) => ctx.hist?.[`${team}|${n}`] ?? null);
   const photo = names.map(([n, team]) => ctx.photos?.[`${team}|${n}`] ?? null);
   const head = names.map(([n, team]) => ctx.players?.[`${team}|${n}`]?.head ?? null);
+  // The graded day's own box line and final score, to see why a line hit or missed.
+  const box = names.map(([n, team]) => { const p = ctx.players?.[`${team}|${n}`]; return p?.box || p?.sc ? { bx: p.box ?? null, sc: p.sc ?? null } : null; });
   // Everyone Sleeper listed for these teams that morning.
   const teams = new Set(names.map(([, team]) => team));
   const inj = Object.fromEntries(Object.entries(ctx.injuries ?? {}).filter(([team]) => teams.has(team)));
-  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, head, inj };
+  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, head, box, inj };
   t.updated = now.toISOString();
   mkdirSync(dir, { recursive: true });
   writeFileSync(f, JSON.stringify(t));
@@ -291,7 +293,7 @@ async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds,
       if (key in players) continue;
       const pd = await feeds.playerDay(l, date);
       pds.set(key, pd);
-      players[key] = pd ? { g: pd.g, role: pd.role, rest: pd.rest, b2b: pd.b2b, last: pd.last, head: pd.head ?? null } : null;
+      players[key] = pd ? { g: pd.g, role: pd.role, rest: pd.rest, b2b: pd.b2b, last: pd.last, head: pd.head ?? null, box: pd.box ?? null, sc: pd.sc ?? null } : null;
     }
   }
   if (sport === "nba" && feeds.nbaAllowed) { try { feeds.nbaAllowed(`${stateDir}/allowed`, date); } catch (e) { log(`  ledger nba allowed: ${e.message}`); } }
@@ -336,6 +338,7 @@ async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds,
     const time = (r) => (sport === "nba" ? r.line?.minutes : sport === "nhl" ? r.line?.toi : null) ?? null;
     hist[k] = {
       d: rows.map((r) => r.date), o: rows.map((r) => r.opp ?? null), t: rows.map((r) => r1(time(r))),
+      bx: rows.map((r) => r.box ?? null), sc: rows.map((r) => r.sc ?? null),
       v: Object.fromEntries([...(markets.get(k) ?? [])].map((m) => {
         const stat = MARKETS[sport]?.[m]?.stat;
         return [m, rows.map((r) => (stat ? r1(stat(r.line)) : null))];

@@ -112,7 +112,8 @@ async function nhlPlayerId(team, name) {
 }
 async function nhlLog(id) {
   const j = await getJson(`https://api-web.nhle.com/v1/player/${id}/game-log/now`);
-  return (j.gameLog ?? []).map((r) => ({ date: r.gameDate, opp: canon(r.opponentAbbrev, "nhl"), gameId: String(r.gameId), line: { goals: r.goals ?? 0, assists: r.assists ?? 0, sog: r.shots ?? 0, toi: toiMin(r.toi), ppp: r.powerPlayPoints ?? null, shifts: r.shifts ?? null } }))
+  return (j.gameLog ?? []).map((r) => ({ date: r.gameDate, opp: canon(r.opponentAbbrev, "nhl"), gameId: String(r.gameId), line: { goals: r.goals ?? 0, assists: r.assists ?? 0, sog: r.shots ?? 0, toi: toiMin(r.toi), ppp: r.powerPlayPoints ?? null, shifts: r.shifts ?? null },
+    box: { g: r.goals ?? 0, a: r.assists ?? 0, sog: r.shots ?? 0, toi: toiMin(r.toi), ppp: r.powerPlayPoints ?? null, pm: r.plusMinus ?? null, pim: r.pim ?? null, sh: r.shifts ?? null } }))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -166,7 +167,21 @@ async function nflHistory(name, team, now) {
   const games = new Map((await nflGamesAll(now)).map((g) => [g.game_id, g.gameday]));
   const k = nameKey(name);
   const mine = (await nflWeek(now)).filter((r) => nameKey(r.player_display_name || r.player_name) === k && (!team || canon(r.team, "nfl") === team));
-  return mine.map((r) => ({ date: games.get(r.game_id) ?? "", opp: canon(r.opponent_team, "nfl"), gameId: r.game_id, line: nflLine(r) })).sort((a, b) => b.date.localeCompare(a.date));
+  const rowsBy = new Map((await nflGamesAll(now)).map((g) => [g.game_id, g]));
+  return mine.map((r) => ({ date: games.get(r.game_id) ?? "", opp: canon(r.opponent_team, "nfl"), gameId: r.game_id, line: nflLine(r), box: nflBoxLine(r), sc: nflScore(rowsBy.get(r.game_id), canon(r.team, "nfl")) })).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** One NFL player's box line, kept short: passing, rushing and receiving. */
+function nflBoxLine(r) {
+  const v = (k) => (r[k] === "" || r[k] == null ? null : Number(r[k]));
+  const out = { cmp: v("completions"), att: v("attempts"), py: v("passing_yards"), car: v("carries"), ry: v("rushing_yards"), tgt: v("targets"), rec: v("receptions"), rcy: v("receiving_yards"), td: (v("passing_tds") ?? 0) + (v("rushing_tds") ?? 0) + (v("receiving_tds") ?? 0) };
+  return Object.fromEntries(Object.entries(out).filter(([k, x]) => x != null && !(x === 0 && ["cmp", "att", "py", "car", "ry", "tgt", "rec", "rcy"].includes(k))));
+}
+/** [team's points, opponent's points] for one finished NFL game. */
+function nflScore(g, team) {
+  if (!g || g.home_score === "" || g.away_score === "") return null;
+  const home = canon(g.home_team, "nfl") === team;
+  return home ? [Number(g.home_score), Number(g.away_score)] : [Number(g.away_score), Number(g.home_score)];
 }
 
 const NFL_KEEP = ["completions", "attempts", "carries", "targets", "receptions", "target_share", "air_yards_share", "wopr", "passing_air_yards", "receiving_air_yards", "sacks_suffered", "passing_yards", "rushing_yards", "receiving_yards"];
@@ -240,6 +255,23 @@ function nbaGames(date, rows, now) {
   return [...seen.values()];
 }
 const logCache = new Map();
+/** One NBA player's box line from ESPN's game log, kept short. */
+function nbaBoxLine(raw) {
+  const n = (...ks) => { for (const k of ks) if (raw[k] != null) return raw[k]; return null; };
+  return {
+    min: n("minutes"), pts: n("points"), reb: n("totalRebounds", "rebounds"), ast: n("assists"),
+    fgm: n("fieldGoalsMade-fieldGoalsAttempted", "fieldGoalsMade"), fga: n("fieldGoalsAttempted"),
+    tpm: n("threePointFieldGoalsMade-threePointFieldGoalsAttempted", "threePointFieldGoalsMade"), tpa: n("threePointFieldGoalsAttempted"),
+    ftm: n("freeThrowsMade-freeThrowsAttempted", "freeThrowsMade"), fta: n("freeThrowsAttempted"),
+    stl: n("steals"), blk: n("blocks"), to: n("turnovers"), pf: n("fouls", "personalFouls"),
+  };
+}
+/** [team's points, opponent's points] from a game log row. */
+function nbaScore(r) {
+  const h = r.meta?.homeScore, a = r.meta?.awayScore;
+  if (h == null || a == null) return null;
+  return r.home ? [h, a] : [a, h];
+}
 async function espnLog(id) {
   if (!logCache.has(id)) logCache.set(id, await gameLog("nba", id));
   return logCache.get(id);
@@ -275,7 +307,7 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     if (c.sport === "nba") {
       const id = (await nbaIdMap(stateDir, now, log))[nameKey(c.player)];
       if (!id) return null;
-      return { id, rows: (await espnLog(id)).map((r) => ({ date: r.date, opp: r.opp, gameId: r.id, line: logLine(r.raw, "nba"), meta: r.meta })) };
+      return { id, rows: (await espnLog(id)).map((r) => ({ date: r.date, opp: r.opp, gameId: r.id, line: logLine(r.raw, "nba"), meta: r.meta, box: nbaBoxLine(r.raw), sc: nbaScore(r) })) };
     }
     return null;
   }
@@ -528,7 +560,7 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
         const rest = last ? Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${last}T12:00:00Z`)) / 864e5) - 1 : null;
         // Where to find a face photo: the ESPN id (NBA), the NHL's own id, or the headshot nflverse lists (NFL).
         const head = l.sport === "nba" && h.id ? `e:${h.id}` : l.sport === "nhl" && h.id ? `n:${h.id}` : /^https:\/\/(static\.www\.nfl\.com|a\.espncdn\.com)\//.test(h.head ?? "") ? h.head : null;
-        out = { prior, g, role, rest, b2b: rest === 0, last, head };
+        out = { prior, g, role, rest, b2b: rest === 0, last, head, box: played?.box ?? null, sc: played?.sc ?? null };
       }
     } catch (e) { log(`  ledger context ${l.player}: ${e.message}`); }
     dayCache.set(k, out);
