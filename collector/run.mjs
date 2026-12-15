@@ -16,6 +16,11 @@ import { gradeDay } from "./lib/ledger.mjs";
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
 const DATA = process.env.COLLECTOR_DATA ?? "parlay/data.json";
+// Alt-line picks live in their own small file. The app lays it over data.json when the Alt tab is on, so each set keeps its own record.
+const DATA_ALT = process.env.COLLECTOR_DATA_ALT ?? DATA.replace(/\.json$/, "-alt.json");
+const SETS = ["main", "alt"];
+const setOf = (i) => (i.set === "alt" ? "alt" : "main");
+const inSet = (c, set) => (set === "alt" ? c.alt === true : c.alt !== true);
 const STATE = process.env.COLLECTOR_STATE ?? "collector/state";
 const ARCHIVE = process.env.COLLECTOR_ARCHIVE ?? "archive-out";
 const now = process.env.COLLECTOR_NOW ? new Date(process.env.COLLECTOR_NOW) : new Date();
@@ -66,6 +71,8 @@ function writeJson(f, v, indent) {
 }
 const dayFile = (date) => `${STATE}/days/${date}.json`;
 const readDay = (date) => readJson(dayFile(date), { date, items: [], runs: {}, status: { potd: {}, plus100: {}, plus250: {} }, slate: {} });
+/** Each line set keeps its own posted / none-qualified notes. Main uses the original status block. */
+const statusOf = (day, set) => (set === "alt" ? (day.statusAlt ??= { potd: {}, plus100: {}, plus250: {} }) : day.status);
 
 // ---------- Linemate + ESPN, loaded once per sport per run ----------
 const rowsCache = new Map();
@@ -213,7 +220,7 @@ async function addWatch(day) {
 }
 
 // ---------- building the day's categories ----------
-const cidOf = (cat, sport, n, legs) => `${today}|${cat}|${sport}|${n}|${legs.map((l) => [l.gameId, l.player ?? l.team, l.market, l.side, l.line].join(":")).join("+")}`;
+const cidOf = (cat, sport, n, legs, set = "main") => `${today}|${cat}|${sport}|${n}${set === "alt" ? "a" : ""}|${legs.map((l) => [l.gameId, l.player ?? l.team, l.market, l.side, l.line].join(":")).join("+")}`;
 const slim = (c) => {
   const keep = ["sport", "kind", "gameId", "feedGame", "espnGame", "nhlId", "start", "market", "side", "line", "player", "playerId", "espnId", "team", "opp", "away", "homeTeam", "awayName", "homeName", "homeAway",
     "hrOdds", "hrSid", "fair", "ev", "books", "sharp", "spread", "alt", "hits10", "n10", "hits5", "n5", "seasonHits", "seasonGames", "l10Avg", "seasonAvg", "l10", "min5", "toi10", "sog10", "oppRank",
@@ -222,12 +229,12 @@ const slim = (c) => {
   for (const k of keep) if (c[k] !== undefined) o[k] = typeof c[k] === "number" && !Number.isInteger(c[k]) ? Math.round(c[k] * 10000) / 10000 : c[k];
   return o;
 };
-function addItem(day, cat, sport, legs, extra = {}) {
-  const n = 1 + day.items.filter((i) => i.cat === cat && i.sport === sport).length;
+function addItem(day, cat, sport, legs, extra = {}, set = "main") {
+  const n = 1 + day.items.filter((i) => i.cat === cat && i.sport === sport && setOf(i) === set).length;
   const odds = legs.length === 1 ? legs[0].hrOdds : american(legs.reduce((a, c) => a * dec(c.hrOdds), 1));
-  const item = { cid: cidOf(cat, sport, n, legs), cat, sport, n, odds, postedAt: now.toISOString(), legs: legs.map(slim), ...extra };
+  const item = { cid: cidOf(cat, sport, n, legs, set), cat, sport, n, set, odds, postedAt: now.toISOString(), legs: legs.map(slim), ...extra };
   day.items.push(item);
-  log(`  + ${cat} ${sport} #${n}: ${legs.map(pickText).join(" + ")} (${fmtOdds(odds)})`);
+  log(`  + ${set} ${cat} ${sport} #${n}: ${legs.map(pickText).join(" + ")} (${fmtOdds(odds)})`);
   return item;
 }
 
@@ -246,10 +253,15 @@ async function buildMorning(day) {
     done[sport] = now.toISOString();
     (day.linesUp ??= {})[sport] = now.toISOString(); // first run that found this sport's lines, to learn when each board posts
     log(`  ${sport}: lines up, building morning picks`);
-    for (const c of legDay(cands, now)) addItem(day, "legday", sport, [c], { rank: c.rank });
-    for (const c of edgePicks(cands, now)) addItem(day, "edge", sport, [c]);
-    const p = potd(cands, now);
-    if (p) { addItem(day, "potd", sport, [p]); day.status.potd[sport] = "posted"; } else day.status.potd[sport] = "none_qualified";
+    // Main picks come from Hard Rock's main lines only, Alt picks from its alternate lines only, by the same category rules.
+    for (const set of SETS) {
+      const pool = cands.filter((c) => inSet(c, set));
+      const st = statusOf(day, set);
+      for (const c of legDay(pool, now)) addItem(day, "legday", sport, [c], { rank: c.rank }, set);
+      for (const c of edgePicks(pool, now)) addItem(day, "edge", sport, [c], {}, set);
+      const p = potd(pool, now);
+      if (p) { addItem(day, "potd", sport, [p], {}, set); st.potd[sport] = "posted"; } else st.potd[sport] = "none_qualified";
+    }
   }
 }
 
@@ -262,27 +274,32 @@ async function buildTickets(day) {
     const cands = await candidatesFor(sport);
     if (!cands.length) continue;
     done[sport] = now.toISOString();
-    const t = plus100(cands, now);
-    if (t) { addItem(day, "plus100", sport, t.legs); day.status.plus100[sport] = "posted"; } else day.status.plus100[sport] = "none_qualified";
-    const { ticket, eligible } = plus250(cands, now);
-    if (ticket) { addItem(day, "plus250", sport, ticket.legs, { rule: RULE_IDS.plus250 }); day.status.plus250[sport] = "posted"; }
-    else day.status.plus250[sport] = `No +250 ticket passed every check today (${eligible} leg${eligible === 1 ? "" : "s"} passed on their own).`;
+    for (const set of SETS) {
+      const pool = cands.filter((c) => inSet(c, set));
+      const st = statusOf(day, set);
+      const t = plus100(pool, now);
+      if (t) { addItem(day, "plus100", sport, t.legs, {}, set); st.plus100[sport] = "posted"; } else st.plus100[sport] = "none_qualified";
+      const { ticket, eligible } = plus250(pool, now);
+      if (ticket) { addItem(day, "plus250", sport, ticket.legs, { rule: RULE_IDS.plus250 }, set); st.plus250[sport] = "posted"; }
+      else st.plus250[sport] = `No +250 ticket passed every check today (${eligible} leg${eligible === 1 ? "" : "s"} passed on their own).`;
+    }
   }
 }
 
 /** After a POTD or +100 settles, the next one in the chain comes from a game not used yet that starts 10+ minutes from now. */
 async function buildChains(day) {
-  for (const cat of ["potd", "plus100"]) {
+  for (const set of SETS) for (const cat of ["potd", "plus100"]) {
+    const st = statusOf(day, set);
     for (const sport of PICK_SPORTS) {
-      const mine = day.items.filter((i) => i.cat === cat && i.sport === sport);
-      if (!mine.length || day.status[cat][sport] === "chain_done") continue;
+      const mine = day.items.filter((i) => i.cat === cat && i.sport === sport && setOf(i) === set);
+      if (!mine.length || st[cat][sport] === "chain_done") continue;
       const last = mine[mine.length - 1];
       if (!last.result || last.result.res === "V") continue;
       const used = new Set(mine.flatMap((i) => i.legs.map((l) => l.gameId)));
-      const cands = await candidatesFor(sport);
+      const cands = (await candidatesFor(sport)).filter((c) => inSet(c, set));
       const next = cat === "potd" ? potd(cands, now, used, 10) : plus100(cands, now, used, 10);
-      if (!next) { day.status[cat][sport] = "chain_done"; continue; }
-      addItem(day, cat, sport, cat === "potd" ? [next] : next.legs);
+      if (!next) { st[cat][sport] = "chain_done"; continue; }
+      addItem(day, cat, sport, cat === "potd" ? [next] : next.legs, {}, set);
     }
   }
 }
@@ -310,7 +327,7 @@ async function checkPulled(day) {
 }
 
 /** The app's player status list and injury stamp, for players with props today. */
-async function injuryBlock(day) {
+async function injuryBlock(day, set = "main") {
   const players = [];
   const seen = new Set();
   for (const sport of PICK_SPORTS) {
@@ -329,7 +346,7 @@ async function injuryBlock(day) {
         posted: x.updated ? `${etDate(x.updated)} ${etClock(x.updated)}` : posted ? `${etDate(posted)} ${etClock(posted)}` : "", note: x.part ?? "", name: r.player.fullName, key: r.player.fullName.toLowerCase() });
     }
   }
-  const flags = day.items.flatMap((i) => i.legs.map((l) => ({ i, l }))).filter(({ l }) => !l.result && (l.pulled || BLOCKING.has(l.injury?.status)))
+  const flags = day.items.filter((i) => setOf(i) === set).flatMap((i) => i.legs.map((l) => ({ i, l }))).filter(({ l }) => !l.result && (l.pulled || BLOCKING.has(l.injury?.status)))
     .map(({ i, l }) => ({ pick: pickText(l), sport: BOARD_KEY[l.sport], cat: CAT[i.cat].cat, why: l.pulled ? (l.pulledHow ?? "Hard Rock pulled the prop") : `Listed ${l.injury.status}` }));
   return {
     player_status: { built: `${today} ${etClock(now)}`, sources: { sleeper: "Sleeper player list (once a day)", hardrock: "Hard Rock props pulled after posting (every run)" }, players },
@@ -432,9 +449,20 @@ function resultRows(i) {
   ];
 }
 
-function writeDesk(day, extra = null) {
-  const data = readJson(DATA, null);
-  if (!data) throw new Error(`no ${DATA}`);
+/** A fresh alt file: only the keys the app lays over data.json, each record starting at zero. */
+const altSkeleton = () => ({
+  line_set: "alt",
+  results_v2: { rows: [], summary: { O: { tickets: blankU(), legs: blankU() }, E: { tickets: blankU(), legs: blankU() } } },
+  record: { chart: [], overall: {} }, edge_record: { overall: blankU(), by_sport: {}, by_prop: {} }, safe250_record: { overall: blank(), by_sport: {}, by_rule: {} },
+  clv: { plays: [] }, alt_lines: [], legday: null, edge: null, safe250: null,
+});
+
+function writeDesk(day, extra = null, set = "main") {
+  const FILE = set === "alt" ? DATA_ALT : DATA;
+  const data = set === "alt" ? readJson(FILE, null) ?? altSkeleton() : readJson(FILE, null);
+  if (!data) throw new Error(`no ${FILE}`);
+  const items = day.items.filter((i) => setOf(i) === set);
+  const status = statusOf(day, set);
   const rv = (data.results_v2 ??= { rows: [] });
   rv.rows ??= [];
   const byCid = new Map(rv.rows.filter((r) => r.cid).map((r) => [r.cid, r]));
@@ -447,7 +475,7 @@ function writeDesk(day, extra = null) {
   data.clv.plays ??= [];
   const summary = rv.summary ?? {};
 
-  for (const i of day.items) {
+  for (const i of items) {
     // Results ledger: rows go in when posted and are filled in when graded.
     for (const r of resultRows(i)) {
       const old = byCid.get(r.cid);
@@ -492,7 +520,7 @@ function writeDesk(day, extra = null) {
   }
 
   if (day.runs.morning) {
-    const mine = (cat) => day.items.filter((i) => i.cat === cat);
+    const mine = (cat) => items.filter((i) => i.cat === cat);
     // POTD and +100: the newest in each sport's chain is today's card.
     const sports = {};
     for (const sport of PICK_SPORTS) {
@@ -506,7 +534,7 @@ function writeDesk(day, extra = null) {
       };
     }
     const potdBy = {};
-    for (const [sport, code] of Object.entries(day.status.potd)) if (day.slate[sport] === "games") potdBy[BOARD_KEY[sport]] = code === "chain_done" ? "posted" : code;
+    for (const [sport, code] of Object.entries(status.potd)) if (day.slate[sport] === "games") potdBy[BOARD_KEY[sport]] = code === "chain_done" ? "posted" : code;
     const anyPosted = Object.values(potdBy).includes("posted");
     data.today = {
       title: `${new Date(`${today}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} picks (Hard Rock)`,
@@ -530,24 +558,59 @@ function writeDesk(day, extra = null) {
     for (const sport of PICK_SPORTS) {
       if (day.slate[sport] !== "games") continue;
       const key = BOARD_KEY[sport];
-      const i = day.items.filter((x) => x.cat === "plus250" && x.sport === sport).pop();
+      const i = items.filter((x) => x.cat === "plus250" && x.sport === sport).pop();
       if (i) {
         s250.sports[key] = { sport: key, n: i.legs.length, id: `${today}|alt250|${key}|${i.n}`, ticket_key: "alt250", label: "+250", odds: fmtOdds(i.odds), posted: etClock(i.postedAt), rule: RULE_IDS.plus250, odds_window: [3.0, 4.25], max_legs: 4, locked: true, status: i.result ? resWord[i.result.res] : "Pending", legs: i.legs.map((l) => playRow(l)) };
-      } else if (day.status.plus250[sport]) {
-        s250.availability[key] = { available: false, reason: day.status.plus250[sport] };
+      } else if (status.plus250[sport]) {
+        s250.availability[key] = { available: false, reason: status.plus250[sport] };
       }
     }
     data.safe250 = { ...(data.safe250 ?? {}), date: today, label: "+250", ...s250, trial: { rule: RULE_IDS.plus250, since: data.safe250?.trial?.rule === RULE_IDS.plus250 ? data.safe250.trial.since : today } };
   }
   if (extra) Object.assign(data, extra);
   data.generated = now.getTime() / 1000;
-  writeJson(DATA, data, 1);
+  writeJson(FILE, data, 1);
 }
 
 // ---------- main ----------
 const day = readDay(today);
 const yesterday = etDate(now.getTime() - 24 * 3600e3);
 const prev = readDay(yesterday);
+
+// One-time split (Dec 15): a day built before Main and Alt sets existed is rebuilt into both, as long as none of its games
+// is under way. Its posted rows and pending counts come back out of data.json first, so nothing is counted twice.
+if (!day.runs.split && !noPicks) {
+  const old = day.items.filter((i) => !i.set);
+  const started = old.some((i) => i.result || i.legs.some((l) => l.result || Date.parse(l.start) <= now.getTime() + 20 * 60e3));
+  if (old.length && !started) {
+    const data = readJson(DATA, null);
+    if (data) {
+      const cids = new Set(old.map((i) => i.cid));
+      const rv = data.results_v2 ?? { rows: [] };
+      const before = (rv.rows ?? []).length;
+      rv.rows = (rv.rows ?? []).filter((r) => !r.cid || !(cids.has(r.cid) || cids.has(String(r.cid).split("#")[0])));
+      for (const i of old.filter((x) => x.counted?.posted && !x.counted?.graded)) {
+        const sport = ROW_SPORT[i.sport];
+        if (i.cat === "edge" && data.edge_record) {
+          const fam = `${sport} ${FAM[i.legs[0].market] ?? i.legs[0].market}`;
+          for (const o of [data.edge_record.overall, data.edge_record.by_sport?.[sport], data.edge_record.by_prop?.[fam]]) if (o) o.pending = Math.max(0, (o.pending ?? 0) - 1);
+        }
+        const t = rv.summary?.[CAT[i.cat].grp]?.tickets;
+        if (t) t.pending = Math.max(0, (t.pending ?? 0) - 1);
+      }
+      writeJson(DATA, data, 1);
+      log(`Split: took ${old.length} unsplit picks back out (${before - rv.rows.length} result rows), rebuilding Main and Alt`);
+    }
+    day.items = day.items.filter((i) => i.set);
+    day.runs.morningBy = {};
+    day.runs.ticketsBy = {};
+    delete day.runs.morning;
+    delete day.runs.tickets;
+    day.status = { potd: {}, plus100: {}, plus250: {} };
+    delete day.statusAlt;
+  }
+  day.runs.split = now.toISOString();
+}
 
 // 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
 let snappedNow = false;
@@ -638,8 +701,10 @@ if (!noPicks && day.runs.morning) await buildChains(day);
 
 // 5. Save state and the app's file.
 await addWatch(day).catch((e) => log(`  watch flags: ${e.message}`));
-writeDesk(prev);
-writeDesk(day, noPicks ? null : await injuryBlock(day).catch((e) => (log(`  injury block: ${e.message}`), null)));
+for (const set of SETS) {
+  writeDesk(prev, null, set);
+  writeDesk(day, noPicks ? null : await injuryBlock(day, set).catch((e) => (log(`  injury block: ${e.message}`), null)), set);
+}
 writeJson(dayFile(yesterday), prev, 1);
 if (day.runs.morning || day.items.length || Object.keys(day.runs).length) writeJson(dayFile(today), day, 1);
 log(`Done ${now.toISOString()}: ${day.items.length} items today, ${day.items.filter((i) => i.result).length} graded.`);
