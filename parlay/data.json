@@ -1,5 +1,5 @@
 {
- "generated": 1797373824.333,
+ "generated": 1797375629.927,
  "today": {
   "title": "Dec 15 picks (Hard Rock)",
   "tickets": [],
@@ -15957,7 +15957,93 @@
  "clv": {
   "built": "2026-12-15T18:42:03.381Z",
   "source": "/workspace/dashboard/clv.jsonl",
-  "plays": [],
+  "plays": [
+   {
+    "pick_id": "2026-12-15|edge|nhl|7|20261215-NYR-NJD:Anthony Mantha:ASSISTS:over:0.5#0",
+    "pick": "Anthony Mantha Over 0.5 Assists",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "+300",
+    "close_odds": "+260",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": 3.76,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|edge|nhl|9|20261215-FLO-BOS:Brady Tkachuk:ASSISTS:over:0.5#0",
+    "pick": "Brady Tkachuk Over 0.5 Assists",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "+195",
+    "close_odds": "+110",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": 11.65,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|edge|nhl|10|20261215-CGY-BUF:Zayne Parekh:POINTS:over:0.5#0",
+    "pick": "Zayne Parekh Over 0.5 Points",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "+155",
+    "close_odds": "+130",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": 7.08,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nhl|1|20261215-CAR-CBJ:Jackson Blake:POINTS:over:0.5+20261215-SEA-NSH:Jonathan Marchessault:ASSISTS:under:0.5#0",
+    "pick": "Jackson Blake Over 0.5 Points",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-175",
+    "close_odds": "-165",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": -4.71,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus250|nhl|1|20261215-SEA-NSH:Steven Stamkos:POINTS:over:0.5+20261215-WSH-DAL:Wyatt Johnston:POINTS:over:0.5+20261215-CAR-CBJ:Jackson Blake:POINTS:over:0.5#2",
+    "pick": "Jackson Blake Over 0.5 Points",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-175",
+    "close_odds": "-165",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": -4.71,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   }
+  ],
   "error": null
  },
  "ui_build": "1794003075",
@@ -27965,12 +28051,12 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 5:30 PM ET",
+  "checked_et": "2026-12-15 6:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-15 5:30 PM ET",
+  "built": "2026-12-15 6:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
