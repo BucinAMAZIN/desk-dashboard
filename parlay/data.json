@@ -1,5 +1,5 @@
 {
- "generated": 1797341434.972,
+ "generated": 1797341672.44,
  "today": {
   "title": "Dec 15 picks (Hard Rock)",
   "tickets": [],
@@ -55,13 +55,63 @@
      "name": "POTD #1"
     },
     "parlay": null
+   },
+   "NHL": {
+    "potd": {
+     "sport": "NHL",
+     "pick": "Artemi Panarin Over 0.5 Assists",
+     "odds": "-125",
+     "hr": "-125",
+     "game": "Red Wings vs. Kings",
+     "start_et": "Tue 12/15 07:30 PM ET",
+     "status": "Pending",
+     "res": "",
+     "stat": "",
+     "alt": false,
+     "why": "Hit: 9/10 at line, 4/5 (L10 avg 1 vs 0.5 line) · Season 15/26 · TOI L10 19.4 · Matchup: DET 12/32 vs this stat (5.6 allowed per game, 1 = best for the side taken) · Fair +103 from 17 books (no-vig consensus, exchanges count double), edge -11.5%",
+     "ctx": {
+      "game": "Red Wings vs. Kings",
+      "team": "LAK",
+      "opp": "DET",
+      "away": "LAK",
+      "home": "DET",
+      "start_et": "Tue 12/15 07:30 PM ET",
+      "opp_rank": {
+       "rank": 12,
+       "of": 32,
+       "pg": 5.6,
+       "gp": 30,
+       "src": "NHL box scores",
+       "scale": "1 = best matchup for the side taken"
+      },
+      "l10": {
+       "hits": 9,
+       "n": 10,
+       "l5_hits": 4,
+       "l5_n": 5,
+       "season_hits": 15,
+       "season_n": 26,
+       "avg": 1
+      }
+     },
+     "hr_sid": "7864361536513507737",
+     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7864361536513507737",
+     "link_status": "linked",
+     "dk": {
+      "na": true
+     },
+     "why_src": "POTD #1",
+     "name": "POTD #1"
+    },
+    "parlay": null
    }
   },
   "date": "2026-12-15",
   "potd_status": "posted",
   "potd_status_text": "",
   "potd_status_by_sport": {
-   "NBA": "posted"
+   "NBA": "posted",
+   "NHL": "posted"
   },
   "collector": {
    "built": "2026-12-15T12:00:30.309Z",
@@ -34982,7 +35032,489 @@
  },
  "edge": {
   "date": "2026-12-15",
-  "picks": [],
+  "picks": [
+   {
+    "sport": "NHL",
+    "pick": "Mavrik Bourque Under 2.5 Shots On Goal",
+    "odds": "-125",
+    "hr": "-125",
+    "game": "Predators vs. Kraken",
+    "start_et": "Tue 12/15 08:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "why": "Hit: 5/10 at line, 3/5 (L10 avg 2.5 vs 2.5 line) · Season 16/28 · TOI L10 15.8 · Matchup: SEA 32/32 vs this stat (30.5 allowed per game, 1 = best for the side taken) · Fair -155 from 13 books (no-vig consensus, exchanges count double), edge 9.3%",
+    "ctx": {
+     "game": "Predators vs. Kraken",
+     "team": "NSH",
+     "opp": "SEA",
+     "away": "SEA",
+     "home": "NSH",
+     "start_et": "Tue 12/15 08:00 PM ET",
+     "opp_rank": {
+      "rank": 32,
+      "of": 32,
+      "pg": 30.5,
+      "gp": 28,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 5,
+      "n": 10,
+      "l5_hits": 3,
+      "l5_n": 5,
+      "season_hits": 16,
+      "season_n": 28,
+      "avg": 2.5
+     }
+    },
+    "hr_sid": "2376195425957970319",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2376195425957970319",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0929,
+    "fair": "-155",
+    "grade": "A",
+    "edge_single": true,
+    "sog_l10": 2.5,
+    "sog_agree": false
+   },
+   {
+    "sport": "NHL",
+    "pick": "Wyatt Johnston Under 2.5 Shots On Goal",
+    "odds": "+120",
+    "hr": "+120",
+    "game": "Stars vs. Capitals",
+    "start_et": "Tue 12/15 09:30 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "why": "Hit: 3/10 at line, 1/5 (L10 avg 3.7 vs 2.5 line) · Season 12/29 · TOI L10 19.1 · Matchup: WAS 6/32 vs this stat (25.4 allowed per game, 1 = best for the side taken) · Fair +109 from 15 books (no-vig consensus, exchanges count double), edge 5.2%",
+    "ctx": {
+     "game": "Stars vs. Capitals",
+     "team": "DAL",
+     "opp": "WAS",
+     "away": "WAS",
+     "home": "DAL",
+     "start_et": "Tue 12/15 09:30 PM ET",
+     "opp_rank": {
+      "rank": 6,
+      "of": 32,
+      "pg": 25.4,
+      "gp": 28,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 3,
+      "n": 10,
+      "l5_hits": 1,
+      "l5_n": 5,
+      "season_hits": 12,
+      "season_n": 29,
+      "avg": 3.7
+     }
+    },
+    "hr_sid": "4538480149735276944",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4538480149735276944",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0517,
+    "fair": "+109",
+    "grade": "B",
+    "edge_single": true,
+    "sog_l10": 3.7,
+    "sog_agree": false
+   },
+   {
+    "sport": "NHL",
+    "pick": "Arseny Gritsyuk Over 2.5 Shots On Goal",
+    "odds": "+155",
+    "hr": "+155",
+    "game": "Devils vs. Rangers",
+    "start_et": "Tue 12/15 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 7/10 at line, 3/5 (L10 avg 2.9 vs 2.5 line) · Season 12/33 · TOI L10 15.5 · Matchup: NYR 13/32 vs this stat (28.5 allowed per game, 1 = best for the side taken) · Fair +132 from 15 books (no-vig consensus, exchanges count double), edge 10.0%",
+    "ctx": {
+     "game": "Devils vs. Rangers",
+     "team": "NJD",
+     "opp": "NYR",
+     "away": "NYR",
+     "home": "NJD",
+     "start_et": "Tue 12/15 07:00 PM ET",
+     "opp_rank": {
+      "rank": 13,
+      "of": 32,
+      "pg": 28.5,
+      "gp": 29,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 7,
+      "n": 10,
+      "l5_hits": 3,
+      "l5_n": 5,
+      "season_hits": 12,
+      "season_n": 33,
+      "avg": 2.9
+     }
+    },
+    "hr_sid": "1642189638240174513",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1642189638240174513",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.1004,
+    "fair": "+132",
+    "grade": "A",
+    "edge_single": true,
+    "sog_l10": 2.9,
+    "sog_agree": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "Kaapo Kakko Over 0.5 Assists",
+    "odds": "+210",
+    "hr": "+210",
+    "game": "Predators vs. Kraken",
+    "start_et": "Tue 12/15 08:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "why": "Hit: 2/10 at line, 1/5 (L10 avg 0.2 vs 0.5 line) · Season 11/31 · TOI L10 17.2 · Matchup: NSH 20/32 vs this stat (5 allowed per game, 1 = best for the side taken) · Fair +183 from 15 books (no-vig consensus, exchanges count double), edge 9.7%",
+    "ctx": {
+     "game": "Predators vs. Kraken",
+     "team": "SEA",
+     "opp": "NSH",
+     "away": "SEA",
+     "home": "NSH",
+     "start_et": "Tue 12/15 08:00 PM ET",
+     "opp_rank": {
+      "rank": 20,
+      "of": 32,
+      "pg": 5,
+      "gp": 31,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 2,
+      "n": 10,
+      "l5_hits": 1,
+      "l5_n": 5,
+      "season_hits": 11,
+      "season_n": 31,
+      "avg": 0.2
+     }
+    },
+    "hr_sid": "2330596479730844046",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2330596479730844046",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0969,
+    "fair": "+183",
+    "grade": "A",
+    "edge_single": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "Cole Perfetti Over 2.5 Shots On Goal",
+    "odds": "+185",
+    "hr": "+185",
+    "game": "Blues vs. Jets",
+    "start_et": "Tue 12/15 08:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 3/10 at line, 1/5 (L10 avg 2 vs 2.5 line) · Season 16/35 · TOI L10 16.9 · Matchup: STL 5/32 vs this stat (30 allowed per game, 1 = best for the side taken) · Fair +162 from 8 books (no-vig consensus, exchanges count double), edge 8.9%",
+    "ctx": {
+     "game": "Blues vs. Jets",
+     "team": "WPG",
+     "opp": "STL",
+     "away": "WPG",
+     "home": "STL",
+     "start_et": "Tue 12/15 08:00 PM ET",
+     "opp_rank": {
+      "rank": 5,
+      "of": 32,
+      "pg": 30,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 3,
+      "n": 10,
+      "l5_hits": 1,
+      "l5_n": 5,
+      "season_hits": 16,
+      "season_n": 35,
+      "avg": 2
+     }
+    },
+    "hr_sid": "6525232240184656302",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6525232240184656302",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0892,
+    "fair": "+162",
+    "grade": "A",
+    "edge_single": true,
+    "sog_l10": 2,
+    "sog_agree": false
+   },
+   {
+    "sport": "NHL",
+    "pick": "Matthew Knies Over 0.5 Assists",
+    "odds": "+225",
+    "hr": "+225",
+    "game": "Blue Jackets vs. Hurricanes",
+    "start_et": "Tue 12/15 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "why": "Hit: 3/10 at line, 2/5 (L10 avg 0.3 vs 0.5 line) · Season 10/31 · TOI L10 19.2 · Matchup: CAR 32/32 vs this stat (3.3 allowed per game, 1 = best for the side taken) · Fair +201 from 13 books (no-vig consensus, exchanges count double), edge 7.9%",
+    "ctx": {
+     "game": "Blue Jackets vs. Hurricanes",
+     "team": "CBJ",
+     "opp": "CAR",
+     "away": "CAR",
+     "home": "CBJ",
+     "start_et": "Tue 12/15 07:00 PM ET",
+     "opp_rank": {
+      "rank": 32,
+      "of": 32,
+      "pg": 3.3,
+      "gp": 29,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 3,
+      "n": 10,
+      "l5_hits": 2,
+      "l5_n": 5,
+      "season_hits": 10,
+      "season_n": 31,
+      "avg": 0.3
+     }
+    },
+    "hr_sid": "9003711081903948200",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/9003711081903948200",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.079,
+    "fair": "+201",
+    "grade": "B",
+    "edge_single": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "William Nylander Over 0.5 Assists",
+    "odds": "+220",
+    "hr": "+220",
+    "game": "Wild vs. Maple Leafs",
+    "start_et": "Tue 12/15 08:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "why": "Hit: 1/10 at line, 0/5 (L10 avg 0.1 vs 0.5 line) · Season 10/34 · TOI L10 17.4 · Matchup: MIN 30/32 vs this stat (4.4 allowed per game, 1 = best for the side taken) · Fair +200 from 16 books (no-vig consensus, exchanges count double), edge 6.7%",
+    "ctx": {
+     "game": "Wild vs. Maple Leafs",
+     "team": "TOR",
+     "opp": "MIN",
+     "away": "TOR",
+     "home": "MIN",
+     "start_et": "Tue 12/15 08:00 PM ET",
+     "opp_rank": {
+      "rank": 30,
+      "of": 32,
+      "pg": 4.4,
+      "gp": 33,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 1,
+      "n": 10,
+      "l5_hits": 0,
+      "l5_n": 5,
+      "season_hits": 10,
+      "season_n": 34,
+      "avg": 0.1
+     }
+    },
+    "hr_sid": "3846272159108432296",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3846272159108432296",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0672,
+    "fair": "+200",
+    "grade": "B",
+    "edge_single": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "Cole Hutson Over 2.5 Shots On Goal",
+    "odds": "+190",
+    "hr": "+190",
+    "game": "Stars vs. Capitals",
+    "start_et": "Tue 12/15 09:30 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Matchup: DAL 31/32 vs this stat (24.1 allowed per game, 1 = best for the side taken) · Fair +172 from 4 books (no-vig consensus, exchanges count double), edge 6.7%",
+    "ctx": {
+     "game": "Stars vs. Capitals",
+     "team": "WAS",
+     "opp": "DAL",
+     "away": "WAS",
+     "home": "DAL",
+     "start_et": "Tue 12/15 09:30 PM ET",
+     "opp_rank": {
+      "rank": 31,
+      "of": 32,
+      "pg": 24.1,
+      "gp": 28,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     }
+    },
+    "hr_sid": "1051903214412235149",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1051903214412235149",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0666,
+    "fair": "+172",
+    "grade": "B",
+    "edge_single": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "Ben Kindel Over 2.5 Shots On Goal",
+    "odds": "+185",
+    "hr": "+185",
+    "game": "Penguins vs. Lightning",
+    "start_et": "Tue 12/15 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 5/10 at line, 1/5 (L10 avg 2.9 vs 2.5 line) · Season 10/30 · TOI L10 17.5 · Matchup: TBL 30/32 vs this stat (24.7 allowed per game, 1 = best for the side taken) · Fair +173 from 8 books (no-vig consensus, exchanges count double), edge 4.5%",
+    "ctx": {
+     "game": "Penguins vs. Lightning",
+     "team": "PIT",
+     "opp": "TBL",
+     "away": "TBL",
+     "home": "PIT",
+     "start_et": "Tue 12/15 07:00 PM ET",
+     "opp_rank": {
+      "rank": 30,
+      "of": 32,
+      "pg": 24.7,
+      "gp": 29,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 5,
+      "n": 10,
+      "l5_hits": 1,
+      "l5_n": 5,
+      "season_hits": 10,
+      "season_n": 30,
+      "avg": 2.9
+     }
+    },
+    "hr_sid": "7173387610249888142",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7173387610249888142",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0448,
+    "fair": "+173",
+    "grade": "C",
+    "edge_single": true,
+    "sog_l10": 2.9,
+    "sog_agree": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "Jack Quinn Under 0.5 Points",
+    "odds": "+160",
+    "hr": "+160",
+    "game": "Sabres vs. Flames",
+    "start_et": "Tue 12/15 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "why": "Hit: 4/10 at line, 2/5 (L10 avg 0.8 vs 0.5 line) · Season 13/33 · TOI L10 19.4 · Matchup: CGY 20/32 vs this stat (8.8 allowed per game, 1 = best for the side taken) · Fair +150 from 15 books (no-vig consensus, exchanges count double), edge 4.0%",
+    "ctx": {
+     "game": "Sabres vs. Flames",
+     "team": "BUF",
+     "opp": "CGY",
+     "away": "CGY",
+     "home": "BUF",
+     "start_et": "Tue 12/15 07:00 PM ET",
+     "opp_rank": {
+      "rank": 20,
+      "of": 32,
+      "pg": 8.8,
+      "gp": 31,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 4,
+      "n": 10,
+      "l5_hits": 2,
+      "l5_n": 5,
+      "season_hits": 13,
+      "season_n": 33,
+      "avg": 0.8
+     }
+    },
+    "hr_sid": "8998537192500494758",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/8998537192500494758",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0401,
+    "fair": "+150",
+    "grade": "C",
+    "edge_single": true
+   }
+  ],
   "big4": {
    "date": "2026-12-04",
    "picks": [],
@@ -35276,7 +35808,7 @@
    "p": 3,
    "pct": 35,
    "units": -11.04,
-   "pending": 18
+   "pending": 28
   },
   "by_sport": {
    "MLB": {
@@ -35325,7 +35857,7 @@
     "p": 1,
     "pct": 38,
     "units": 13.68,
-    "pending": 15
+    "pending": 25
    },
    "WNBA": {
     "w": 0,
@@ -35527,7 +36059,7 @@
     "p": 0,
     "pct": 50,
     "units": 3.06,
-    "pending": 1
+    "pending": 7
    },
    "NHL assists": {
     "w": 54,
@@ -35655,7 +36187,7 @@
     "p": 0,
     "pct": 0,
     "units": -1,
-    "pending": 0
+    "pending": 1
    },
    "NHL Assists": {
     "w": 4,
@@ -35663,7 +36195,7 @@
     "p": 0,
     "pct": 80,
     "units": 7.15,
-    "pending": 0
+    "pending": 3
    }
   },
   "deduped": 0
@@ -115319,6 +115851,247 @@
     "img": null,
     "sub": "",
     "fam": "RA"
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|1|20261215-SEA-NSH:Mavrik Bourque:SHOTS_ON_GOAL:under:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Mavrik Bourque Under 2.5 Shots On Goal",
+    "odds": "-125",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Predators vs. Kraken",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.5,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|2|20261215-WSH-DAL:Wyatt Johnston:SHOTS_ON_GOAL:under:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Wyatt Johnston Under 2.5 Shots On Goal",
+    "odds": "+120",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Stars vs. Capitals",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 3.7,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|3|20261215-NYR-NJD:Arseny Gritsyuk:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Arseny Gritsyuk Over 2.5 Shots On Goal",
+    "odds": "+155",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Devils vs. Rangers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.9,
+    "sog_agree": true
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|4|20261215-SEA-NSH:Kaapo Kakko:ASSISTS:over:0.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL Assists",
+    "pick": "Kaapo Kakko Over 0.5 Assists",
+    "odds": "+210",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Predators vs. Kraken",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Assists"
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|5|20261215-WPJ-STL:Cole Perfetti:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Cole Perfetti Over 2.5 Shots On Goal",
+    "odds": "+185",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Blues vs. Jets",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|6|20261215-CAR-CBJ:Matthew Knies:ASSISTS:over:0.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL Assists",
+    "pick": "Matthew Knies Over 0.5 Assists",
+    "odds": "+225",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Blue Jackets vs. Hurricanes",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Assists"
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|7|20261215-TOR-MIN:William Nylander:ASSISTS:over:0.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL Assists",
+    "pick": "William Nylander Over 0.5 Assists",
+    "odds": "+220",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Wild vs. Maple Leafs",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Assists"
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|8|20261215-WSH-DAL:Cole Hutson:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Cole Hutson Over 2.5 Shots On Goal",
+    "odds": "+190",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Stars vs. Capitals",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG"
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|9|20261215-TBL-PIT:Ben Kindel:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Ben Kindel Over 2.5 Shots On Goal",
+    "odds": "+185",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Penguins vs. Lightning",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.9,
+    "sog_agree": true
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|10|20261215-CGY-BUF:Jack Quinn:POINTS:under:0.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL POINTS",
+    "pick": "Jack Quinn Under 0.5 Points",
+    "odds": "+160",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Sabres vs. Flames",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "POINTS"
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "POTD",
+    "cid": "2026-12-15|potd|nhl|1|20261215-LAK-DET:Artemi Panarin:ASSISTS:over:0.5",
+    "rule": "collector-potd-v1",
+    "src": "collector",
+    "prop": "NHL Assists",
+    "pick": "Artemi Panarin Over 0.5 Assists",
+    "odds": "-125",
+    "res": "",
+    "stat": "",
+    "alt": false,
+    "uu": 0,
+    "game": "Red Wings vs. Kings",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Assists"
    }
   ],
   "summary": {
@@ -115327,7 +116100,7 @@
      "w": 579,
      "l": 424,
      "p": 32,
-     "pending": 16,
+     "pending": 17,
      "units": -32.36,
      "pct": 58
     },
@@ -115344,7 +116117,7 @@
      "w": 170,
      "l": 311,
      "p": 19,
-     "pending": 2,
+     "pending": 12,
      "units": -11.04,
      "pct": 35
     },
@@ -115897,12 +116670,12 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 8:30 AM ET",
+  "checked_et": "2026-12-15 8:34 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-15 8:30 AM ET",
+  "built": "2026-12-15 8:34 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
