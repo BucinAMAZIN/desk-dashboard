@@ -1,7 +1,7 @@
 {
- "generated": 1797309032.97,
+ "generated": 1797310844.726,
  "today": {
-  "title": "Dec 14 picks (Hard Rock)",
+  "title": "Dec 15 picks (Hard Rock)",
   "tickets": [],
   "runners_up": [],
   "ncaaf": [],
@@ -212,8 +212,8 @@
      "pick": "2-leg",
      "odds": "+104",
      "game": "",
-     "status": "Pending",
-     "desc": "2-leg +104 — Pending",
+     "status": "Loss",
+     "desc": "2-leg +104 — Loss",
      "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
      "legs": [
       {
@@ -223,9 +223,9 @@
        "hr": "-190",
        "game": "Avalanche vs. Mammoth",
        "start_et": "Mon 12/14 09:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Loss",
+       "res": "L",
+       "stat": "1 SOG",
        "alt": false,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 2.8 vs 1.5 line) · Season 25/32 · TOI L10 19.4 · Matchup: UTA 20/32 vs this stat (26.5 allowed per game, 1 = best for the side taken) · Fair -160 from 8 books (no-vig consensus, exchanges count double), edge -6.1%",
        "ctx": {
@@ -359,7 +359,7 @@
     "parlay": null
    }
   },
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "potd_status": "posted",
   "potd_status_text": "",
   "potd_status_by_sport": {
@@ -2070,13 +2070,13 @@
    },
    "legs": {
     "w": 39,
-    "l": 34,
+    "l": 35,
     "p": 1,
     "pct": 53
    },
    "parlay": {
     "w": 51,
-    "l": 59,
+    "l": 60,
     "p": 0,
     "pct": 46
    },
@@ -10873,6 +10873,14 @@
    [
     "12/14",
     -157
+   ],
+   [
+    "12/14",
+    -158
+   ],
+   [
+    "12/14",
+    -159
    ],
    [
     "12/14",
@@ -35084,7 +35092,7 @@
   ]
  },
  "safe250": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "label": "+250",
   "effective_from": "2026-11-07",
   "retired_safe_on": "2026-11-06",
@@ -35092,7 +35100,7 @@
    "NBA": {
     "sport": "NBA",
     "n": 3,
-    "id": "2026-12-14|alt250|NBA|1",
+    "id": "2026-12-15|alt250|NBA|1",
     "ticket_key": "alt250",
     "label": "+250",
     "odds": "+216",
@@ -35160,9 +35168,9 @@
       "hr": "-250",
       "game": "Suns vs. Hawks",
       "start_et": "Mon 12/14 09:00 PM ET",
-      "status": "Pending",
-      "res": "",
-      "stat": "",
+      "status": "Win",
+      "res": "W",
+      "stat": "2 ast",
       "alt": true,
       "why": "Hit: 8/10 at line, 5/5 (L10 avg 2.8 vs 1.5 line) · Season 20/24 · Minutes L5 29/25/27/28/32 · Matchup: ATL 7/30 vs this stat (3.8 allowed per player with 20+ min, 1 = best for the side taken) · Fair -210 from 2 books (no-vig consensus, exchanges count double), edge -5.2%",
       "ctx": {
@@ -35196,7 +35204,9 @@
       "link_status": "linked",
       "dk": {
        "na": true
-      }
+      },
+      "gkey": "NBA:401910112",
+      "espn_event": "401910112"
      },
      {
       "sport": "NBA",
@@ -35267,7 +35277,7 @@
   }
  },
  "edge": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "picks": [
    {
     "sport": "NBA",
@@ -35309,9 +35319,9 @@
     "hr": "+100",
     "game": "Avalanche vs. Mammoth",
     "start_et": "Mon 12/14 09:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "1 SOG",
     "alt": false,
     "why": "Hit: 4/10 at line, 1/5 (L10 avg 2.2 vs 2.5 line) · Season 14/32 · TOI L10 18 · Matchup: UTA 13/32 vs this stat (26.5 allowed per game, 1 = best for the side taken) · Fair -111 from 18 books (no-vig consensus, exchanges count double), edge 5.2%",
     "ctx": {
@@ -35887,12 +35897,12 @@
  },
  "edge_record": {
   "overall": {
-   "w": 169,
+   "w": 170,
    "l": 310,
    "p": 3,
    "pct": 35,
-   "units": -11.04,
-   "pending": 20
+   "units": -10.04,
+   "pending": 19
   },
   "by_sport": {
    "MLB": {
@@ -35936,12 +35946,12 @@
     "pending": 1
    },
    "NHL": {
-    "w": 140,
+    "w": 141,
     "l": 225,
     "p": 1,
-    "pct": 38,
-    "units": 13.68,
-    "pending": 17
+    "pct": 39,
+    "units": 14.68,
+    "pending": 16
    },
    "WNBA": {
     "w": 0,
@@ -36138,12 +36148,12 @@
     "pending": 0
    },
    "NHL SOG": {
-    "w": 39,
+    "w": 40,
     "l": 39,
     "p": 0,
-    "pct": 50,
-    "units": 3.06,
-    "pending": 3
+    "pct": 51,
+    "units": 4.06,
+    "pending": 2
    },
    "NHL assists": {
     "w": 54,
@@ -43794,7 +43804,7 @@
   "sports": {}
  },
  "legday": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "posted": {},
   "board": []
  },
@@ -115537,10 +115547,10 @@
     "prop": "NHL SOG",
     "pick": "Nazem Kadri Under 2.5 Shots On Goal",
     "odds": "+100",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "1 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": 1,
     "game": "Avalanche vs. Mammoth",
     "leg": false,
     "img": null,
@@ -115819,8 +115829,8 @@
     "prop": "NBA +250 leg",
     "pick": "Miles Bridges Over 1.5 Assists",
     "odds": "-250",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "2 ast",
     "alt": true,
     "fam": "Assists",
     "img": null,
@@ -115867,19 +115877,19 @@
     "prop": "NHL parlay",
     "pick": "2-leg",
     "odds": "+104",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "Loss",
     "sub": "Artturi Lehkonen Over 1.5 Shots On Goal + Kiefer Sherwood Under 0.5 Assists",
     "leg": false,
     "img": null,
     "alt": false,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": -1,
     "legs": [
      {
       "pick": "Artturi Lehkonen Over 1.5 Shots On Goal",
-      "result": null,
-      "stat": ""
+      "result": "L",
+      "stat": "1 SOG"
      },
      {
       "pick": "Kiefer Sherwood Under 0.5 Assists",
@@ -115920,10 +115930,10 @@
    "O": {
     "tickets": {
      "w": 579,
-     "l": 422,
+     "l": 423,
      "p": 32,
-     "pending": 17,
-     "units": -30.36,
+     "pending": 16,
+     "units": -31.36,
      "pct": 58
     },
     "legs": {
@@ -115936,11 +115946,11 @@
    },
    "E": {
     "tickets": {
-     "w": 169,
+     "w": 170,
      "l": 310,
      "p": 19,
-     "pending": 4,
-     "units": -11.04,
+     "pending": 3,
+     "units": -10.04,
      "pct": 35
     },
     "legs": {
@@ -116491,13 +116501,13 @@
   }
  },
  "late_injury": {
-  "date": "2026-12-14",
-  "checked_et": "2026-12-14 11:30 PM ET",
+  "date": "2026-12-15",
+  "checked_et": "2026-12-15 12:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-14 11:30 PM ET",
+  "built": "2026-12-15 12:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -116505,234 +116515,14 @@
   "players": [
    {
     "sp": "NBA",
-    "team": "Chicago Bulls",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-12 3:45 PM ET",
-    "note": "Hamstring",
-    "name": "Norman Powell",
-    "key": "norman powell"
-   },
-   {
-    "sp": "NBA",
-    "team": "New York Knicks",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:00 AM ET",
-    "note": "Wrist",
-    "name": "Jalen Brunson",
-    "key": "jalen brunson"
-   },
-   {
-    "sp": "NBA",
-    "team": "Utah Jazz",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:10 AM ET",
-    "note": "Knee",
-    "name": "Jaren Jackson",
-    "key": "jaren jackson"
-   },
-   {
-    "sp": "NBA",
-    "team": "Minnesota Timberwolves",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 10:45 AM ET",
-    "note": "Ankle",
-    "name": "LaMelo Ball",
-    "key": "lamelo ball"
-   },
-   {
-    "sp": "NBA",
-    "team": "Miami Heat",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:25 AM ET",
-    "note": "Ankle",
-    "name": "Pelle Larsson",
-    "key": "pelle larsson"
-   },
-   {
-    "sp": "NBA",
-    "team": "Boston Celtics",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 2:41 PM ET",
-    "note": "Rest",
-    "name": "Neemias Queta",
-    "key": "neemias queta"
-   },
-   {
-    "sp": "NBA",
-    "team": "Toronto Raptors",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 2:35 PM ET",
-    "note": "Lower Leg",
-    "name": "Collin Murray-Boyles",
-    "key": "collin murray-boyles"
-   },
-   {
-    "sp": "NBA",
-    "team": "Atlanta Hawks",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:05 AM ET",
-    "note": "Shoulder",
-    "name": "Luguentz Dort",
-    "key": "luguentz dort"
-   },
-   {
-    "sp": "NBA",
-    "team": "Boston Celtics",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 11:25 AM ET",
-    "note": "Personal",
-    "name": "Payton Pritchard",
-    "key": "payton pritchard"
-   },
-   {
-    "sp": "NBA",
-    "team": "Golden State Warriors",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:25 AM ET",
-    "note": "Shoulder",
-    "name": "Draymond Green",
-    "key": "draymond green"
-   },
-   {
-    "sp": "NBA",
-    "team": "Philadelphia 76ers",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:20 AM ET",
-    "note": "Knee",
-    "name": "Dominick Barlow",
-    "key": "dominick barlow"
-   },
-   {
-    "sp": "NBA",
-    "team": "Boston Celtics",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 2:45 PM ET",
-    "note": "Rest",
-    "name": "Paul George",
-    "key": "paul george"
-   },
-   {
-    "sp": "NBA",
-    "team": "Washington Wizards",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:15 AM ET",
-    "note": "Wrist",
-    "name": "Kyshawn George",
-    "key": "kyshawn george"
-   },
-   {
-    "sp": "NBA",
-    "team": "Phoenix Suns",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:15 AM ET",
-    "note": "Ankle",
-    "name": "Khaman Maluach",
-    "key": "khaman maluach"
-   },
-   {
-    "sp": "NBA",
-    "team": "Milwaukee Bucks",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 3:30 AM ET",
-    "note": "Groin",
-    "name": "Kyle Kuzma",
-    "key": "kyle kuzma"
-   },
-   {
-    "sp": "NBA",
-    "team": "Chicago Bulls",
-    "label": "Out",
-    "raw": "Out",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 2:30 AM ET",
-    "note": "Hand",
-    "name": "Caleb Wilson",
-    "key": "caleb wilson"
-   },
-   {
-    "sp": "NHL",
-    "team": "Colorado Avalanche",
+    "team": "San Antonio Spurs",
     "label": "GTD",
     "raw": "DTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-13 1:15 AM ET",
-    "note": "Upper Body",
-    "name": "Brock Nelson",
-    "key": "brock nelson"
-   },
-   {
-    "sp": "NHL",
-    "team": "Montreal Canadiens",
-    "label": "Out (IR)",
-    "raw": "IR",
-    "src": "Sleeper player list",
-    "posted": "2026-12-12 11:15 AM ET",
-    "note": "Upper Body",
-    "name": "Kaiden Guhle",
-    "key": "kaiden guhle"
-   },
-   {
-    "sp": "NHL",
-    "team": "Philadelphia Flyers",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 10:50 AM ET",
-    "note": "Illness",
-    "name": "Porter Martone",
-    "key": "porter martone"
-   },
-   {
-    "sp": "NFL",
-    "team": "Pittsburgh Steelers",
-    "label": "Questionable",
-    "raw": "Questionable",
-    "src": "Sleeper player list",
-    "posted": "2026-12-12 4:20 PM ET",
-    "note": "Concussion",
-    "name": "Rico Dowdle",
-    "key": "rico dowdle"
-   },
-   {
-    "sp": "NFL",
-    "team": "Jacksonville Jaguars",
-    "label": "Questionable",
-    "raw": "Questionable",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 1:05 PM ET",
+    "posted": "2026-12-13 6:35 PM ET",
     "note": "Ankle",
-    "name": "Bhayshul Tuten",
-    "key": "bhayshul tuten"
+    "name": "Dylan Harper",
+    "key": "dylan harper"
    }
   ]
  },
