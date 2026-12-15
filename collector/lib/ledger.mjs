@@ -7,6 +7,7 @@ import { dec, MARKETS, settle } from "./shared.js";
 import { playerCandidates } from "./edge.mjs";
 import { loadAllowedAsOf, oppRank } from "./enrich.mjs";
 import { injuryOf } from "./injuries.mjs";
+import { photosFor } from "./photos.mjs";
 
 export const LEDGER_SPORTS = ["nba", "nhl", "nfl"];
 const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
@@ -125,15 +126,19 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     }
     let extra = {};
     try { extra = await addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds, stateDir, assets, log }); } catch (e) { log(`  ledger context ${sport}: ${e.message}`); }
+    // Recent games and photos go to the Data chip's player file only, not the graded archive.
+    const { hist = {}, ...keep } = extra;
+    let photos = {};
+    try { photos = await photosFor(sport, out.filter((x) => x.res && x.player).map((x) => [x.player, x.team ?? ""]), stateDir, now, log); } catch (e) { log(`  photos ${sport}: ${e.message}`); }
     pendingAll += pending;
     const tally = { lines: out.length, W: 0, L: 0, P: 0, V: 0, pending };
     for (const x of out) if (x.res) tally[x.res]++;
     counts[sport] = tally;
     mkdirSync(`${archiveDir}/${date}`, { recursive: true });
-    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...extra, lines: out })));
+    writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...keep, lines: out })));
     log(`  ledger ${date} ${sport}: ${JSON.stringify(tally)}`);
     if (!pending || final) addTotals(stateDir, sport, date, out);
-    addDaily(sport, date, out, pending, now, extra.players);
+    addDaily(sport, date, out, pending, now, { ...keep, hist, photos });
   }
   return { done: pendingAll === 0, counts };
 }
@@ -180,7 +185,7 @@ function addDaily(sport, date, out, pending, now, ctx) {
     add(bands, `${x.side}|${bucket(x.odds)}`, [x.side, bucket(x.odds)], x);
   }
   const day = (t.days[date] ??= {});
-  const pf = addPlayers(sport, date, out, now, f, ctx);
+  const pf = addPlayers(sport, date, out, now, f, ctx ?? {});
   day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}) };
   const keep = Object.keys(t.days).sort().slice(-180);
   t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
@@ -202,6 +207,7 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
   const idx = new Map();
   const rows = new Map();
   const lines = [];
+  const firstX = new Map();
   for (const x of out) {
     if (!x.res || x.odds == null || !x.player) continue;
     let i = idx.get(x.player);
@@ -211,7 +217,7 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
     r[4 + "WLPV".indexOf(x.res)]++;
     r[8] = Math.round((r[8] + (x.res === "W" ? dec(x.odds) - 1 : x.res === "L" ? -1 : 0)) * 100) / 100;
     if (x.res === "W" || x.res === "L") r[9] = Math.round((r[9] + 1 / dec(x.odds)) * 10000) / 10000;
-    if (!rows.has(k)) rows.set(k, r);
+    if (!rows.has(k)) { rows.set(k, r); firstX.set(k, x); }
     lines.push([k, x.line, x.odds, x.res, x.actual ?? null]);
   }
   if (!names.length) return false;
@@ -220,14 +226,40 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
   // Each graded line on its own: [row index, line, Hard Rock price, W/L/P/V, the player's actual stat].
   // Time played that game, beside names: NBA minutes, NHL ice time in minutes, NFL [offense snaps, snap share 0-1]; null if unknown.
   const time = names.map(([n, team]) => {
-    const c = ctx?.[`${team}|${n}`];
+    const c = ctx.players?.[`${team}|${n}`];
     if (!c) return null;
     if (sport === "nba") return c.role?.min ?? null;
     if (sport === "nhl") return c.g?.toi ?? c.role?.toi ?? null;
     if (sport === "nfl") return c.g?.snaps != null ? [c.g.snaps, c.g.snapPct ?? null] : null;
     return null;
   });
-  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time };
+  // What each player walked into: opponent, home (1) or away (0), their team's spread, the game total and their team total,
+  // days of rest, back-to-back, position, injury listing that morning, and role coming in
+  // (NBA minutes over the last 5; NHL ice time and power-play points over the last 10; NFL targets, carries, attempts, target share over the last 3).
+  const firstOf = new Map();
+  for (const x of out) if (x.res && x.odds != null && x.player && !firstOf.has(x.player)) firstOf.set(x.player, x);
+  const info = names.map(([n, team]) => {
+    const x = firstOf.get(n);
+    const c = ctx.players?.[`${team}|${n}`];
+    const g = x ? ctx.games?.[x.game] : null;
+    const sp = g?.spread?.[team] ?? (g?.spread?.[x?.opp] != null ? -g.spread[x.opp] : null);
+    const role = c?.role ? Object.fromEntries(Object.entries(c.role).filter(([k]) => !["min", "toi"].includes(k))) : null;
+    return { o: x?.opp ?? null, h: x?.home == null ? null : x.home ? 1 : 0, sp, tot: g?.total ?? null, tt: g?.tt?.[team] ?? null, r: c?.rest ?? null, b2b: c?.b2b ? 1 : 0, pos: x?.pos ?? null, inj: x?.inj ?? null, role };
+  });
+  // Per row: the player's average on that stat over the last 5 and 10 games and the season, games counted,
+  // and how the opponent ranked against it that morning [rank, of, allowed per game].
+  const rx = keys.map((k) => {
+    const x = firstX.get(k);
+    const fm = x?.form;
+    return [fm?.a5 ?? null, fm?.a10 ?? null, fm?.aS ?? null, fm?.n ?? null, ...(x?.oppRank ?? [null, null, null])];
+  });
+  // The last 10 games before this one, newest first: dates, opponents, time played, and the stat for each prop they had.
+  const hist = names.map(([n, team]) => ctx.hist?.[`${team}|${n}`] ?? null);
+  const photo = names.map(([n, team]) => ctx.photos?.[`${team}|${n}`] ?? null);
+  // Everyone Sleeper listed for these teams that morning.
+  const teams = new Set(names.map(([, team]) => team));
+  const inj = Object.fromEntries(Object.entries(ctx.injuries ?? {}).filter(([team]) => teams.has(team)));
+  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, inj };
   t.updated = now.toISOString();
   mkdirSync(dir, { recursive: true });
   writeFileSync(f, JSON.stringify(t));
@@ -251,11 +283,13 @@ const r1 = (x) => (x == null || Number.isNaN(x) ? null : Math.round(x * 10) / 10
  */
 async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds, stateDir, assets, log }) {
   const players = {};
+  const pds = new Map();
   if (feeds.playerDay) {
     for (const l of legs) {
       const key = `${l.team}|${l.player}`;
       if (key in players) continue;
       const pd = await feeds.playerDay(l, date);
+      pds.set(key, pd);
       players[key] = pd ? { g: pd.g, role: pd.role, rest: pd.rest, b2b: pd.b2b, last: pd.last } : null;
     }
   }
@@ -292,5 +326,20 @@ async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds,
   }
   const games = {};
   for (const x of out) if (gameLines[x.game]) games[x.game] = gameLines[x.game];
-  return { games, players, ...(inj ? { injuries, injuriesAt: inj.at ?? null } : {}) };
+  const markets = new Map();
+  for (const x of out) { const k = `${x.team}|${x.player}`; if (!markets.has(k)) markets.set(k, new Set()); markets.get(k).add(x.market); }
+  const hist = {};
+  for (const [k, pd] of pds) {
+    if (!pd?.prior?.length) continue;
+    const rows = pd.prior.slice(0, 10);
+    const time = (r) => (sport === "nba" ? r.line?.minutes : sport === "nhl" ? r.line?.toi : null) ?? null;
+    hist[k] = {
+      d: rows.map((r) => r.date), o: rows.map((r) => r.opp ?? null), t: rows.map((r) => r1(time(r))),
+      v: Object.fromEntries([...(markets.get(k) ?? [])].map((m) => {
+        const stat = MARKETS[sport]?.[m]?.stat;
+        return [m, rows.map((r) => (stat ? r1(stat(r.line)) : null))];
+      })),
+    };
+  }
+  return { games, players, hist, ...(inj ? { injuries, injuriesAt: inj.at ?? null } : {}) };
 }
