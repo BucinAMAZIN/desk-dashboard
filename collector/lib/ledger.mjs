@@ -256,10 +256,11 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
   // The last 10 games before this one, newest first: dates, opponents, time played, and the stat for each prop they had.
   const hist = names.map(([n, team]) => ctx.hist?.[`${team}|${n}`] ?? null);
   const photo = names.map(([n, team]) => ctx.photos?.[`${team}|${n}`] ?? null);
+  const head = names.map(([n, team]) => ctx.players?.[`${team}|${n}`]?.head ?? null);
   // Everyone Sleeper listed for these teams that morning.
   const teams = new Set(names.map(([, team]) => team));
   const inj = Object.fromEntries(Object.entries(ctx.injuries ?? {}).filter(([team]) => teams.has(team)));
-  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, inj };
+  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, head, inj };
   t.updated = now.toISOString();
   mkdirSync(dir, { recursive: true });
   writeFileSync(f, JSON.stringify(t));
@@ -290,7 +291,7 @@ async function addContext({ sport, date, legs, out, sigs, pos, gameLines, feeds,
       if (key in players) continue;
       const pd = await feeds.playerDay(l, date);
       pds.set(key, pd);
-      players[key] = pd ? { g: pd.g, role: pd.role, rest: pd.rest, b2b: pd.b2b, last: pd.last } : null;
+      players[key] = pd ? { g: pd.g, role: pd.role, rest: pd.rest, b2b: pd.b2b, last: pd.last, head: pd.head ?? null } : null;
     }
   }
   if (sport === "nba" && feeds.nbaAllowed) { try { feeds.nbaAllowed(`${stateDir}/allowed`, date); } catch (e) { log(`  ledger nba allowed: ${e.message}`); } }

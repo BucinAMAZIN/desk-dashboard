@@ -265,7 +265,13 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
   /** History for one player: newest first [{ date, opp, gameId, line }], plus the id used. */
   async function history(c) {
     if (c.sport === "nhl") { const id = await nhlPlayerId(c.team, c.player); return id ? { id: String(id), rows: await nhlLog(id) } : null; }
-    if (c.sport === "nfl") { const rows = await nflHistory(c.player, c.team, now); return rows.length ? { id: null, rows } : null; }
+    if (c.sport === "nfl") {
+      const rows = await nflHistory(c.player, c.team, now);
+      if (!rows.length) return null;
+      const k = nameKey(c.player);
+      const r = (await nflWeek(now)).find((x) => nameKey(x.player_display_name || x.player_name) === k && x.headshot_url);
+      return { id: null, rows, head: r?.headshot_url || null };
+    }
     if (c.sport === "nba") {
       const id = (await nbaIdMap(stateDir, now, log))[nameKey(c.player)];
       if (!id) return null;
@@ -520,7 +526,9 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
         }
         const last = prior[0]?.date ?? null;
         const rest = last ? Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${last}T12:00:00Z`)) / 864e5) - 1 : null;
-        out = { prior, g, role, rest, b2b: rest === 0, last };
+        // Where to find a face photo: the ESPN id (NBA), the NHL's own id, or the headshot nflverse lists (NFL).
+        const head = l.sport === "nba" && h.id ? `e:${h.id}` : l.sport === "nhl" && h.id ? `n:${h.id}` : /^https:\/\/(static\.www\.nfl\.com|a\.espncdn\.com)\//.test(h.head ?? "") ? h.head : null;
+        out = { prior, g, role, rest, b2b: rest === 0, last, head };
       }
     } catch (e) { log(`  ledger context ${l.player}: ${e.message}`); }
     dayCache.set(k, out);
