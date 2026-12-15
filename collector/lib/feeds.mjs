@@ -102,7 +102,7 @@ async function nhlBox(id) {
 const nhlRoster = new Map();
 async function nhlPlayerId(team, name) {
   if (!nhlRoster.has(team)) {
-    const cs = await getJson(`https://api-web.nhle.com/v1/club-stats/${team}/now`);
+    const cs = await getJson(`https://api-web.nhle.com/v1/club-stats/${team === "WAS" ? "WSH" : team}/now`);
     nhlRoster.set(team, [...(cs.skaters ?? [])].map((s) => ({ id: s.playerId, name: `${s.firstName?.default ?? ""} ${s.lastName?.default ?? ""}`.trim() })));
   }
   const list = nhlRoster.get(team);
