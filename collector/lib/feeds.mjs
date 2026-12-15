@@ -752,6 +752,7 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
         out = rank(Object.entries(t).map(([team, x]) => [team, x.w, x.l, x.tie || null, (x.w + x.tie / 2) / Math.max(1, x.w + x.l + x.tie)]));
       } else if (sport === "nba") {
         const ids = await nbaIdMap(stateDir, now, log);
+        const y = Number(date.slice(0, 4)), season = Number(date.slice(5, 7)) >= 8 ? `${y}-09-01` : `${y - 1}-09-01`;
         const seen = new Map(); // ESPN game id -> [team, opp, won]
         const perTeam = {};
         for (const [name, team] of players) {
@@ -760,7 +761,8 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
           if (!id) continue;
           perTeam[team] = (perTeam[team] ?? 0) + 1;
           for (const r of await espnLog(id)) {
-            if (!(r.date < date) || seen.has(`${team}|${r.id}`) || !r.meta?.result) continue;
+            // This season only, and only games he played for this team (a traded player's old games don't count).
+            if (!(r.date < date) || r.date < season || (r.team && r.team !== team) || seen.has(`${team}|${r.id}`) || !r.meta?.result) continue;
             seen.set(`${team}|${r.id}`, [team, r.opp, r.meta.result === "W"]);
           }
         }

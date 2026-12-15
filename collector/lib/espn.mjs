@@ -105,7 +105,7 @@ export async function gameLog(sport, id) {
         });
         const home = meta.atVs === "vs";
         const hs = num(String(meta.homeTeamScore ?? "")), as = num(String(meta.awayTeamScore ?? ""));
-        rows.push({ date: etDay(meta.gameDate), at: meta.gameDate ?? null, opp: canon(meta.opponent?.abbreviation, sport), home, raw, id: String(ev.eventId),
+        rows.push({ date: etDay(meta.gameDate), at: meta.gameDate ?? null, opp: canon(meta.opponent?.abbreviation, sport), team: meta.team?.abbreviation ? canon(meta.team.abbreviation, sport) : null, home, raw, id: String(ev.eventId),
           meta: { homeScore: hs, awayScore: as, score: meta.score ?? null, result: meta.gameResult ?? null, keys: Object.keys(meta) } });
       }
     }
