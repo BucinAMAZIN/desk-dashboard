@@ -12,6 +12,7 @@ import { loadAllowed, oppRank } from "./lib/enrich.mjs";
 import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
 import { gradeDay } from "./lib/ledger.mjs";
+import { trendOf } from "./lib/trend.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -174,6 +175,7 @@ function playRow(leg, extra = {}) {
     dk: { na: true },
     ...(leg.espnGame ? { gkey: `${GKEY[leg.sport]}:${leg.espnGame}`, espn_event: leg.espnGame } : {}),
     ...(leg.watch?.length ? { watch: leg.watch } : {}),
+    ...(leg.trend ? { trend: leg.trend } : {}),
     ...(leg.watchInj?.length ? { watch_inj: leg.watchInj, ...(leg.watchInjAt ? { watch_inj_at: leg.watchInjAt } : {}) } : {}),
     ...(leg.pulled && !r ? { hr_absent: true, hr_state: "absent", hr_why: `${leg.pulledHow ?? "Hard Rock pulled this prop"} since it was posted (often an injury or late scratch).` } : {}),
     ...extra,
@@ -195,12 +197,19 @@ async function addWatch(day) {
       // The minutes and back-to-back check runs once (watchV 2). The teammate injury list is read again on every run
       // until the game starts, so it shows the latest report in full.
       const started = l.start && Date.parse(l.start) <= now.getTime();
-      if (l.watchV === 2 && started) continue;
+      // watchV 3 adds the "what changed" trend line for the Why.
+      if (l.watchV === 3 && started) continue;
       let base = l.watchBase;
-      if (l.watchV !== 2 || !Array.isArray(base)) {
+      if (l.watchV !== 3 || !Array.isArray(base)) {
         base = [];
         if (l.sport !== "nfl" && feeds.playerDay) {
           const pd = await feeds.playerDay(l, today);
+          const stat = MARKETS[l.sport]?.[l.market]?.stat;
+          if (pd && stat) {
+            const timeKey = l.sport === "nba" ? "minutes" : "toi";
+            const tr = trendOf(l.sport, TEXT[l.market] ?? MARKETS[l.sport][l.market].label, pd.prior.slice(0, 30).map((r) => ({ v: r.line ? stat(r.line) ?? null : null, t: r.line?.[timeKey] ?? null, box: r.box ?? null })));
+            if (tr) l.trend = tr.text;
+          }
           if (pd) {
             const key = l.sport === "nba" ? "minutes" : "toi";
             const xs = pd.prior.slice(0, 10).map((r) => r.line?.[key]).filter((v) => typeof v === "number");
@@ -233,7 +242,7 @@ async function addWatch(day) {
       const changed = JSON.stringify(flags) !== JSON.stringify(l.watch);
       l.watchBase = base;
       l.watch = flags;
-      l.watchV = 2;
+      l.watchV = 3;
       if (!changed) continue;
       if (flags.length) log(`  watch ${l.player}: ${flags.join(" · ")}`);
     }
