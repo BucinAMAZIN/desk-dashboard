@@ -240,6 +240,33 @@
     "dk": {
      "na": true
     },
+    "watch": [
+     "Teammates out: David Pastrnak, Elias Lindholm, Nikita Zadorov (+1 day-to-day)"
+    ],
+    "watch_inj": [
+     {
+      "name": "David Pastrnak",
+      "status": "IR",
+      "part": "Undisclosed"
+     },
+     {
+      "name": "Elias Lindholm",
+      "status": "IR",
+      "part": "Upper Body"
+     },
+     {
+      "name": "Nikita Zadorov",
+      "status": "IR",
+      "part": "Forearm",
+      "notes": "Fracture"
+     },
+     {
+      "name": "Hampus Lindholm",
+      "status": "DTD",
+      "part": "Undisclosed"
+     }
+    ],
+    "watch_inj_at": "2026-12-15T11:00:44.107Z",
     "edge": 0.0516,
     "fair": "+214",
     "grade": "B",
@@ -333,7 +360,16 @@
        },
        "watch": [
         "Teammates out: Spencer Jones"
-       ]
+       ],
+       "watch_inj": [
+        {
+         "name": "Spencer Jones",
+         "status": "Out",
+         "part": "Thumb",
+         "notes": "Sprain"
+        }
+       ],
+       "watch_inj_at": "2026-12-15T11:00:39.450Z"
       },
       {
        "sport": "NBA",
@@ -380,8 +416,40 @@
         "na": true
        },
        "watch": [
-        "Teammates out: Luke Kornet, De'Aaron Fox, Keldon Johnson and 1 more"
-       ]
+        "Teammates out: De'Aaron Fox, Jayden Quaintance, Keldon Johnson, Luke Kornet (+1 day-to-day)"
+       ],
+       "watch_inj": [
+        {
+         "name": "De'Aaron Fox",
+         "status": "Out",
+         "part": "Hamstring",
+         "notes": "Strain"
+        },
+        {
+         "name": "Jayden Quaintance",
+         "status": "Out",
+         "part": "Knee",
+         "notes": "Surgery"
+        },
+        {
+         "name": "Keldon Johnson",
+         "status": "Out",
+         "part": "Hamstring",
+         "notes": "Strain"
+        },
+        {
+         "name": "Luke Kornet",
+         "status": "Out",
+         "part": "Personal"
+        },
+        {
+         "name": "Dylan Harper",
+         "status": "GTD",
+         "part": "Ankle",
+         "notes": "Soreness"
+        }
+       ],
+       "watch_inj_at": "2026-12-15T11:00:39.450Z"
       }
      ]
     }
@@ -438,7 +506,29 @@
        "link_status": "linked",
        "dk": {
         "na": true
-       }
+       },
+       "watch": [
+        "Teammates out: Brennan Othmann, Jonathan Huberdeau, Kevin Bahl"
+       ],
+       "watch_inj": [
+        {
+         "name": "Brennan Othmann",
+         "status": "IR",
+         "part": "Upper Body"
+        },
+        {
+         "name": "Jonathan Huberdeau",
+         "status": "IR",
+         "part": "Hip",
+         "notes": "Surgery"
+        },
+        {
+         "name": "Kevin Bahl",
+         "status": "IR",
+         "part": "Lower Body"
+        }
+       ],
+       "watch_inj_at": "2026-12-15T11:00:44.107Z"
       },
       {
        "sport": "NHL",
@@ -484,8 +574,32 @@
         "na": true
        },
        "watch": [
-        "Teammates out: Ryan Pulock"
-       ]
+        "Teammates out: Ryan Pulock, Alexander Romanov, Anthony Duclair, Kyle Palmieri"
+       ],
+       "watch_inj": [
+        {
+         "name": "Ryan Pulock",
+         "status": "Out",
+         "part": "Shoulder"
+        },
+        {
+         "name": "Alexander Romanov",
+         "status": "IR",
+         "part": "Knee",
+         "notes": "Surgery"
+        },
+        {
+         "name": "Anthony Duclair",
+         "status": "IR",
+         "part": "Lower Body"
+        },
+        {
+         "name": "Kyle Palmieri",
+         "status": "IR",
+         "part": "Lower Body"
+        }
+       ],
+       "watch_inj_at": "2026-12-15T11:00:44.107Z"
       }
      ]
     }
@@ -504,9 +618,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797356006.563,
+ "generated": 1797357074.361,
  "player_status": {
-  "built": "2026-12-15 12:33 PM ET",
+  "built": "2026-12-15 12:51 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -593,7 +707,7 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 12:33 PM ET",
+  "checked_et": "2026-12-15 12:51 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
