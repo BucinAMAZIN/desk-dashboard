@@ -1,0 +1,600 @@
+{
+ "line_set": "alt",
+ "results_v2": {
+  "rows": [
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|1a|20261215-FLO-BOS:James Hagens:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "James Hagens Over 2.5 Shots On Goal",
+    "odds": "+230",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Bruins vs. Panthers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.1,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-15|plus100|nba|1a|20261215-DEN-POR:Christian Braun:ASSISTS:over:1.5+20261215-SAS-CLE:Stephon Castle:POINTS:over:14.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NBA parlay",
+    "pick": "2-leg",
+    "odds": "+103",
+    "res": "",
+    "stat": "—",
+    "sub": "Christian Braun Over 1.5 Assists + Stephon Castle Over 14.5 Points",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": 0,
+    "legs": [
+     {
+      "pick": "Christian Braun Over 1.5 Assists",
+      "result": null,
+      "stat": ""
+     },
+     {
+      "pick": "Stephon Castle Over 14.5 Points",
+      "result": null,
+      "stat": ""
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-15|plus100|nhl|1a|20261215-CGY-BUF:Zach Whitecloud:SHOTS_ON_GOAL:over:0.5+20261215-NYI-UTA:Mathew Barzal:SHOTS_ON_GOAL:over:1.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NHL parlay",
+    "pick": "2-leg",
+    "odds": "+105",
+    "res": "",
+    "stat": "—",
+    "sub": "Zach Whitecloud Over 0.5 Shots On Goal + Mathew Barzal Over 1.5 Shots On Goal",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": 0,
+    "legs": [
+     {
+      "pick": "Zach Whitecloud Over 0.5 Shots On Goal",
+      "result": null,
+      "stat": ""
+     },
+     {
+      "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+      "result": null,
+      "stat": ""
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   }
+  ],
+  "summary": {
+   "O": {
+    "tickets": {
+     "w": 0,
+     "l": 0,
+     "p": 0,
+     "pct": 0,
+     "units": 0,
+     "pending": 2
+    },
+    "legs": {
+     "w": 0,
+     "l": 0,
+     "p": 0,
+     "pct": 0,
+     "units": 0,
+     "pending": 0
+    }
+   },
+   "E": {
+    "tickets": {
+     "w": 0,
+     "l": 0,
+     "p": 0,
+     "pct": 0,
+     "units": 0,
+     "pending": 1
+    },
+    "legs": {
+     "w": 0,
+     "l": 0,
+     "p": 0,
+     "pct": 0,
+     "units": 0,
+     "pending": 0
+    }
+   }
+  }
+ },
+ "record": {
+  "chart": [],
+  "overall": {}
+ },
+ "edge_record": {
+  "overall": {
+   "w": 0,
+   "l": 0,
+   "p": 0,
+   "pct": 0,
+   "units": 0,
+   "pending": 1
+  },
+  "by_sport": {
+   "NHL": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": 0,
+    "units": 0,
+    "pending": 1
+   }
+  },
+  "by_prop": {
+   "NHL SOG": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": 0,
+    "units": 0,
+    "pending": 1
+   }
+  }
+ },
+ "safe250_record": {
+  "overall": {
+   "w": 0,
+   "l": 0,
+   "p": 0,
+   "pct": 0
+  },
+  "by_sport": {},
+  "by_rule": {}
+ },
+ "clv": {
+  "plays": []
+ },
+ "alt_lines": [],
+ "legday": {
+  "date": "2026-12-15",
+  "posted": {},
+  "board": []
+ },
+ "edge": {
+  "date": "2026-12-15",
+  "picks": [
+   {
+    "sport": "NHL",
+    "pick": "James Hagens Over 2.5 Shots On Goal",
+    "odds": "+230",
+    "hr": "+230",
+    "game": "Bruins vs. Panthers",
+    "start_et": "Tue 12/15 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 5/10 at line, 2/5 (L10 avg 2.1 vs 2.5 line) · Season 9/24 · TOI L10 13.4 · Matchup: FLA 23/32 vs this stat (26 allowed per game, 1 = best for the side taken) · Fair +214 from 4 books (no-vig consensus, exchanges count double), edge 5.2%",
+    "ctx": {
+     "game": "Bruins vs. Panthers",
+     "team": "BOS",
+     "opp": "FLA",
+     "away": "FLA",
+     "home": "BOS",
+     "start_et": "Tue 12/15 07:00 PM ET",
+     "opp_rank": {
+      "rank": 23,
+      "of": 32,
+      "pg": 26,
+      "gp": 31,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 5,
+      "n": 10,
+      "l5_hits": 2,
+      "l5_n": 5,
+      "season_hits": 9,
+      "season_n": 24,
+      "avg": 2.1
+     }
+    },
+    "hr_sid": "1906107613278503332",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1906107613278503332",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0516,
+    "fair": "+214",
+    "grade": "B",
+    "edge_single": true,
+    "sog_l10": 2.1,
+    "sog_agree": false
+   }
+  ]
+ },
+ "safe250": {
+  "date": "2026-12-15",
+  "label": "+250",
+  "sports": {},
+  "availability": {
+   "NBA": {
+    "available": false,
+    "reason": "No +250 ticket passed every check today (0 legs passed on their own)."
+   },
+   "NHL": {
+    "available": false,
+    "reason": "No +250 ticket passed every check today (2 legs passed on their own)."
+   }
+  },
+  "notes": {},
+  "extra": [],
+  "closed": [],
+  "trial": {
+   "rule": "collector-plus250-v1",
+   "since": "2026-12-15"
+  }
+ },
+ "today": {
+  "title": "Dec 15 picks (Hard Rock)",
+  "tickets": [],
+  "runners_up": [],
+  "ncaaf": [],
+  "sports": {
+   "NBA": {
+    "potd": null,
+    "parlay": {
+     "pick": "2-leg",
+     "odds": "+103",
+     "game": "",
+     "status": "Pending",
+     "desc": "2-leg +103 — Pending",
+     "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
+     "legs": [
+      {
+       "sport": "NBA",
+       "pick": "Christian Braun Over 1.5 Assists",
+       "odds": "-240",
+       "hr": "-240",
+       "game": "Trail Blazers vs. Nuggets",
+       "start_et": "Tue 12/15 11:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 10/10 at line, 5/5 (L10 avg 3 vs 1.5 line) · Season 18/22 · Minutes L5 29/30/34/34/31 · Matchup: POR 28/30 vs this stat (3 allowed per player with 20+ min, 1 = best for the side taken) · Fair -193 from 4 books (no-vig consensus, exchanges count double), edge -6.7%",
+       "ctx": {
+        "game": "Trail Blazers vs. Nuggets",
+        "team": "DEN",
+        "opp": "POR",
+        "away": "DEN",
+        "home": "POR",
+        "start_et": "Tue 12/15 11:00 PM ET",
+        "opp_rank": {
+         "rank": 28,
+         "of": 30,
+         "pg": 3,
+         "gp": 25,
+         "src": "ESPN game logs, per player with 20+ minutes",
+         "per": "player",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 10,
+         "n": 10,
+         "l5_hits": 5,
+         "l5_n": 5,
+         "season_hits": 18,
+         "season_n": 22,
+         "avg": 3
+        }
+       },
+       "hr_sid": "5991856929052426630",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5991856929052426630",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Teammates out: Spencer Jones"
+       ]
+      },
+      {
+       "sport": "NBA",
+       "pick": "Stephon Castle Over 14.5 Points",
+       "odds": "-230",
+       "hr": "-230",
+       "game": "Cavaliers vs. Spurs",
+       "start_et": "Tue 12/15 08:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 9/10 at line, 4/5 (L10 avg 20.3 vs 14.5 line) · Season 19/26 · Minutes L5 40/36/32/34/36 · Matchup: CLE 9/30 vs this stat (15.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair -193 from 2 books (no-vig consensus, exchanges count double), edge -5.5%",
+       "ctx": {
+        "game": "Cavaliers vs. Spurs",
+        "team": "SAS",
+        "opp": "CLE",
+        "away": "SAS",
+        "home": "CLE",
+        "start_et": "Tue 12/15 08:00 PM ET",
+        "opp_rank": {
+         "rank": 9,
+         "of": 30,
+         "pg": 15.5,
+         "gp": 25,
+         "src": "ESPN game logs, per player with 20+ minutes",
+         "per": "player",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 9,
+         "n": 10,
+         "l5_hits": 4,
+         "l5_n": 5,
+         "season_hits": 19,
+         "season_n": 26,
+         "avg": 20.3
+        }
+       },
+       "hr_sid": "1542637183991677362",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1542637183991677362",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Teammates out: Luke Kornet, De'Aaron Fox, Keldon Johnson and 1 more"
+       ]
+      }
+     ]
+    }
+   },
+   "NHL": {
+    "potd": null,
+    "parlay": {
+     "pick": "2-leg",
+     "odds": "+105",
+     "game": "",
+     "status": "Pending",
+     "desc": "2-leg +105 — Pending",
+     "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
+     "legs": [
+      {
+       "sport": "NHL",
+       "pick": "Zach Whitecloud Over 0.5 Shots On Goal",
+       "odds": "-275",
+       "hr": "-275",
+       "game": "Sabres vs. Flames",
+       "start_et": "Tue 12/15 07:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 9/10 at line, 5/5 (L10 avg 1.4 vs 0.5 line) · Season 25/34 · TOI L10 21.8 · Matchup: BUF 15/32 vs this stat (28 allowed per game, 1 = best for the side taken)",
+       "ctx": {
+        "game": "Sabres vs. Flames",
+        "team": "CGY",
+        "opp": "BUF",
+        "away": "CGY",
+        "home": "BUF",
+        "start_et": "Tue 12/15 07:00 PM ET",
+        "opp_rank": {
+         "rank": 15,
+         "of": 32,
+         "pg": 28,
+         "gp": 31,
+         "src": "NHL box scores",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 9,
+         "n": 10,
+         "l5_hits": 5,
+         "l5_n": 5,
+         "season_hits": 25,
+         "season_n": 34,
+         "avg": 1.4
+        }
+       },
+       "hr_sid": "3781066066753618342",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3781066066753618342",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       }
+      },
+      {
+       "sport": "NHL",
+       "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+       "odds": "-200",
+       "hr": "-200",
+       "game": "Mammoth vs. Islanders",
+       "start_et": "Tue 12/15 09:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 9/10 at line, 4/5 (L10 avg 2.6 vs 1.5 line) · Season 12/14 · TOI L10 18.5 · Matchup: UTA 19/32 vs this stat (26.3 allowed per game, 1 = best for the side taken) · Fair -150 from 9 books (no-vig consensus, exchanges count double), edge -10.0%",
+       "ctx": {
+        "game": "Mammoth vs. Islanders",
+        "team": "NYI",
+        "opp": "UTA",
+        "away": "NYI",
+        "home": "UTA",
+        "start_et": "Tue 12/15 09:00 PM ET",
+        "opp_rank": {
+         "rank": 19,
+         "of": 32,
+         "pg": 26.3,
+         "gp": 32,
+         "src": "NHL box scores",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 9,
+         "n": 10,
+         "l5_hits": 4,
+         "l5_n": 5,
+         "season_hits": 12,
+         "season_n": 14,
+         "avg": 2.6
+        }
+       },
+       "hr_sid": "7072060604363702665",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7072060604363702665",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Teammates out: Ryan Pulock"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "date": "2026-12-15",
+  "potd_status": "none_qualified",
+  "potd_status_text": "No qualifying ticket today",
+  "potd_status_by_sport": {
+   "NBA": "none_qualified",
+   "NHL": "none_qualified"
+  },
+  "collector": {
+   "built": "2026-12-15T17:33:26.563Z",
+   "tickets": "2026-12-15T17:33:26.563Z",
+   "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
+  }
+ },
+ "generated": 1797356006.563,
+ "player_status": {
+  "built": "2026-12-15 12:33 PM ET",
+  "sources": {
+   "sleeper": "Sleeper player list (once a day)",
+   "hardrock": "Hard Rock props pulled after posting (every run)"
+  },
+  "players": [
+   {
+    "sp": "NBA",
+    "team": "San Antonio Spurs",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 6:10 PM ET",
+    "note": "Ankle",
+    "name": "Dylan Harper",
+    "key": "dylan harper"
+   },
+   {
+    "sp": "NBA",
+    "team": "Portland Trail Blazers",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-15 12:00 AM ET",
+    "note": "Illness",
+    "name": "Toumani Camara",
+    "key": "toumani camara"
+   },
+   {
+    "sp": "NHL",
+    "team": "Winnipeg Jets",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-12 3:15 PM ET",
+    "note": "Lower Body",
+    "name": "Alex Iafallo",
+    "key": "alex iafallo"
+   },
+   {
+    "sp": "NHL",
+    "team": "Los Angeles Kings",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-12 8:15 PM ET",
+    "note": "Lower Body",
+    "name": "Quinton Byfield",
+    "key": "quinton byfield"
+   },
+   {
+    "sp": "NHL",
+    "team": "New Jersey Devils",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-11 12:45 PM ET",
+    "note": "Undisclosed",
+    "name": "Evan Rodrigues",
+    "key": "evan rodrigues"
+   },
+   {
+    "sp": "NHL",
+    "team": "Calgary Flames",
+    "label": "Out (IR)",
+    "raw": "IR",
+    "src": "Sleeper player list",
+    "posted": "2026-12-09 6:35 PM ET",
+    "note": "Hip",
+    "name": "Jonathan Huberdeau",
+    "key": "jonathan huberdeau"
+   },
+   {
+    "sp": "NHL",
+    "team": "New Jersey Devils",
+    "label": "Out (IR)",
+    "raw": "IR",
+    "src": "Sleeper player list",
+    "posted": "2026-12-04 12:10 PM ET",
+    "note": "Face",
+    "name": "Jesper Bratt",
+    "key": "jesper bratt"
+   }
+  ]
+ },
+ "late_injury": {
+  "date": "2026-12-15",
+  "checked_et": "2026-12-15 12:33 PM ET",
+  "stage": "Sleeper + pulled props",
+  "flags": []
+ }
+}
