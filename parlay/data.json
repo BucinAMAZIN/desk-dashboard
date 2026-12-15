@@ -1,5 +1,5 @@
 {
- "generated": 1797298223.53,
+ "generated": 1797300027.133,
  "today": {
   "title": "Dec 14 picks (Hard Rock)",
   "tickets": [],
@@ -32383,6 +32383,40 @@
     "close_line": 1.5,
     "clv_pct": -5.75,
     "close_at": "2026-12-15T01:00:24.597Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-14|edge|nhl|2|20261214-VAN-SJS:Marco Rossi:SHOTS_ON_GOAL:under:1.5#0",
+    "pick": "Marco Rossi Under 1.5 Shots On Goal",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NHL",
+    "date": "2026-12-14",
+    "book": "Hard Rock",
+    "posted_odds": "+135",
+    "close_odds": "+135",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": 3.1,
+    "close_at": "2026-12-15T02:00:27.133Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-14|plus100|nhl|1|20261214-UTA-COL:Artturi Lehkonen:SHOTS_ON_GOAL:over:1.5+20261214-VAN-SJS:Kiefer Sherwood:ASSISTS:under:0.5#1",
+    "pick": "Kiefer Sherwood Under 0.5 Assists",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-14",
+    "book": "Hard Rock",
+    "posted_odds": "-300",
+    "close_odds": "-300",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": -7.15,
+    "close_at": "2026-12-15T02:00:27.133Z",
     "close_state": "pregame",
     "product": "collector"
    }
@@ -116414,12 +116448,12 @@
  },
  "late_injury": {
   "date": "2026-12-14",
-  "checked_et": "2026-12-14 8:30 PM ET",
+  "checked_et": "2026-12-14 9:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-14 8:30 PM ET",
+  "built": "2026-12-14 9:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"

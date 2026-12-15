@@ -279,7 +279,15 @@
      },
      "grade": "C",
      "sogL10": 1.5,
-     "sogAgree": false
+     "sogAgree": false,
+     "close": {
+      "hrOdds": 135,
+      "fair": 0.4387,
+      "books": 18,
+      "at": "2026-12-15T02:00:27.133Z"
+     },
+     "clv": 0.031,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1295,7 +1303,15 @@
       "gp": 31,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "close": {
+      "hrOdds": -300,
+      "fair": 0.6964,
+      "books": 13,
+      "at": "2026-12-15T02:00:27.133Z"
+     },
+     "clv": -0.0715,
+     "clvLogged": true
     }
    ],
    "counted": {
