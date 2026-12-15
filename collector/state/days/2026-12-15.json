@@ -72,7 +72,10 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": [
+      "Teammates out: Spencer Jones"
+     ]
     }
    ],
    "counted": {
@@ -147,7 +150,8 @@
      },
      "grade": "A",
      "sogL10": 2.5,
-     "sogAgree": false
+     "sogAgree": false,
+     "watch": []
     }
    ],
    "counted": {
@@ -222,7 +226,10 @@
      },
      "grade": "B",
      "sogL10": 3.7,
-     "sogAgree": false
+     "sogAgree": false,
+     "watch": [
+      "Teammates out: Tyler Myers"
+     ]
     }
    ],
    "counted": {
@@ -297,7 +304,8 @@
      },
      "grade": "A",
      "sogL10": 2.9,
-     "sogAgree": true
+     "sogAgree": true,
+     "watch": []
     }
    ],
    "counted": {
@@ -370,7 +378,8 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "A"
+     "grade": "A",
+     "watch": []
     }
    ],
    "counted": {
@@ -445,7 +454,8 @@
      },
      "grade": "A",
      "sogL10": 2,
-     "sogAgree": false
+     "sogAgree": false,
+     "watch": []
     }
    ],
    "counted": {
@@ -518,7 +528,8 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "B"
+     "grade": "B",
+     "watch": []
     }
    ],
    "counted": {
@@ -591,7 +602,8 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "B"
+     "grade": "B",
+     "watch": []
     }
    ],
    "counted": {
@@ -641,7 +653,8 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "B"
+     "grade": "B",
+     "watch": []
     }
    ],
    "counted": {
@@ -716,7 +729,8 @@
      },
      "grade": "C",
      "sogL10": 2.9,
-     "sogAgree": true
+     "sogAgree": true,
+     "watch": []
     }
    ],
    "counted": {
@@ -789,7 +803,10 @@
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
      },
-     "grade": "C"
+     "grade": "C",
+     "watch": [
+      "Second night of a back-to-back"
+     ]
     }
    ],
    "counted": {
@@ -861,7 +878,8 @@
       "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": []
     }
    ],
    "counted": {
@@ -939,7 +957,10 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": [
+      "Teammates out: Luke Kornet, De'Aaron Fox, Keldon Johnson and 1 more"
+     ]
     },
     {
      "sport": "nba",
@@ -1004,7 +1025,10 @@
       "src": "ESPN game logs, per player with 20+ minutes",
       "per": "player",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": [
+      "Teammates out: Spencer Jones"
+     ]
     }
    ],
    "counted": {
@@ -1076,7 +1100,8 @@
       "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": []
     },
     {
      "sport": "nhl",
@@ -1135,7 +1160,8 @@
       "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": []
     }
    ],
    "counted": {
@@ -1207,7 +1233,11 @@
       "gp": 28,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": [
+      "Ice time down: 18.2 min in his last 3, was 20.9",
+      "Teammates out: Tyler Myers"
+     ]
     },
     {
      "sport": "nhl",
@@ -1266,7 +1296,8 @@
       "gp": 30,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": []
     },
     {
      "sport": "nhl",
@@ -1325,7 +1356,8 @@
       "gp": 29,
       "src": "NHL box scores",
       "scale": "1 = best matchup for the side taken"
-     }
+     },
+     "watch": []
     }
    ],
    "rule": "collector-plus250-v1",
