@@ -195,6 +195,7 @@ async function nflSnapFor(gameId, name, team, now) {
 
 // ======================= NBA (Linemate games + ESPN game logs) =======================
 let nbaIds = null;
+const nbaNoId = new Set();
 /** ESPN NBA player ids by name, from Wikidata, cached for a week. */
 const NBA_IDS_EXTRA = JSON.parse(readFileSync(new URL("./nba-ids-extra.json", import.meta.url), "utf8")).ids;
 async function nbaIdMap(stateDir, now, log) {
@@ -363,7 +364,11 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
       const opp = l.kind === "player" ? l.opp : null;
       if (l.kind === "player") {
         const id = l.espnId ?? (await nbaIdMap(stateDir, now, log))[nameKey(l.player)];
-        if (!id) return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "no player record" } : null;
+        if (!id) {
+          // Name each player once in the log, so a missing id can be added to nba-ids-extra.json.
+          if (!nbaNoId.has(l.player)) { nbaNoId.add(l.player); log(`  NBA: no ESPN id for ${l.player} (${l.team ?? "?"})`); }
+          return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "no player record" } : null;
+        }
         if (fresh) logCache.delete(id);
         const row = (await espnLog(id)).find((r) => r.date === date && (!opp || r.opp === opp));
         if (!row) return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "did not play" } : null;
