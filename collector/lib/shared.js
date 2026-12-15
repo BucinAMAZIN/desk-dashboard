@@ -100,7 +100,48 @@ const SOCCER = {
 MARKETS.wnba = MARKETS.nba;
 MARKETS.ncaab = MARKETS.nba;
 MARKETS.ncaaf = MARKETS.nfl;
-MARKETS.mlb = {}; // game lines only until baseball props are checked against real box scores
+// Baseball props, read from an ESPN game log line (mlbLine below). A pitcher's line has innings, a batter's does not,
+// so a shared name like STRIKEOUTS means strikeouts thrown for a pitcher and strikeouts taken for a batter.
+// Linemate's exact baseball market names are confirmed when the first lines post; names it uses that aren't here are listed by the ledger.
+const P = (f) => (s) => (s.pitcher ? f(s) : null);
+const B = (f) => (s) => (s.pitcher ? null : f(s));
+MARKETS.mlb = {};
+for (const [names, label, unit, stat] of [
+  [["HITS", "BATTER_HITS"], "Hits", "H", B((s) => s.hits)],
+  [["TOTAL_BASES", "BATTER_TOTAL_BASES"], "Total bases", "TB", B((s) => s.tb)],
+  [["HOME_RUNS", "BATTER_HOME_RUNS", "ANYTIME_HOME_RUN"], "Home runs", "HR", B((s) => s.hr)],
+  [["RBIS", "RBI", "RUNS_BATTED_IN", "BATTER_RBIS"], "RBIs", "RBI", B((s) => s.rbi)],
+  [["RUNS", "RUNS_SCORED", "BATTER_RUNS"], "Runs", "R", B((s) => s.runs)],
+  [["HITS_PLUS_RUNS_PLUS_RBIS", "HITS_RUNS_RBIS", "HITS_PLUS_RUNS_PLUS_RBI"], "Hits+Runs+RBIs", "H+R+RBI", B((s) => sum(s.hits, s.runs, s.rbi))],
+  [["SINGLES", "BATTER_SINGLES"], "Singles", "1B", B((s) => s.singles)],
+  [["DOUBLES", "BATTER_DOUBLES"], "Doubles", "2B", B((s) => s.doubles)],
+  [["STOLEN_BASES", "BATTER_STOLEN_BASES"], "Stolen bases", "SB", B((s) => s.sb)],
+  [["BATTER_WALKS"], "Walks", "BB", B((s) => s.walks)],
+  [["BATTER_STRIKEOUTS"], "Strikeouts", "K", B((s) => s.k)],
+  [["PITCHER_STRIKEOUTS", "STRIKEOUTS_THROWN"], "Strikeouts", "K", P((s) => s.k)],
+  [["STRIKEOUTS"], "Strikeouts", "K", (s) => s.k],
+  [["WALKS"], "Walks", "BB", (s) => s.walks],
+  [["HITS_ALLOWED", "PITCHER_HITS_ALLOWED"], "Hits allowed", "H", P((s) => s.hits)],
+  [["EARNED_RUNS", "EARNED_RUNS_ALLOWED", "PITCHER_EARNED_RUNS"], "Earned runs", "ER", P((s) => s.er)],
+  [["WALKS_ALLOWED", "PITCHER_WALKS", "PITCHER_WALKS_ALLOWED"], "Walks allowed", "BB", P((s) => s.walks)],
+  [["OUTS", "OUTS_RECORDED", "PITCHING_OUTS", "PITCHER_OUTS"], "Outs recorded", "outs", P((s) => s.outs)],
+]) for (const n of names) MARKETS.mlb[n] = { label, unit, stat };
+
+/** One ESPN baseball game log line as the stats the markets read. Innings like 6.1 mean 6 and one third. */
+export function mlbLine(raw) {
+  const n = (k) => (typeof raw[k] === "number" ? raw[k] : null);
+  if (n("innings") != null) {
+    const ip = n("innings");
+    const outs = Math.floor(ip) * 3 + Math.round((ip - Math.floor(ip)) * 10);
+    return { pitcher: true, outs, hits: n("hits"), er: n("earnedRuns"), walks: n("walks"), k: n("strikeouts"), hr: n("homeRuns"), pitches: n("pitches") };
+  }
+  if (n("atBats") == null) return null;
+  const hits = n("hits") ?? 0, d = n("doubles") ?? 0, t = n("triples") ?? 0, hr = n("homeRuns") ?? 0;
+  return {
+    pitcher: false, ab: n("atBats"), hits, doubles: d, triples: t, hr, singles: hits - d - t - hr, tb: hits + d + 2 * t + 3 * hr,
+    runs: n("runs"), rbi: n("RBIs"), walks: n("walks"), k: n("strikeouts"), sb: n("stolenBases"),
+  };
+}
 for (const k of ["epl", "laliga", "seriea", "bundesliga", "ligue1", "mls", "ucl"]) MARKETS[k] = SOCCER;
 
 export const TEAM_MARKETS = { GAME_TOTAL: "Game total", SPREAD: "Spread", MONEY_LINE: "Moneyline" };

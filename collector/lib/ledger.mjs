@@ -9,7 +9,7 @@ import { loadAllowedAsOf, oppRank } from "./enrich.mjs";
 import { injuryOf } from "./injuries.mjs";
 import { photosFor } from "./photos.mjs";
 
-export const LEDGER_SPORTS = ["nba", "nhl", "nfl"];
+export const LEDGER_SPORTS = ["nba", "nhl", "nfl", "mlb"];
 const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
 
 /** A packed snapshot entry back into the shape of a Linemate row, so the usual price code reads it. */
@@ -73,6 +73,7 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     const sigs = new Map(); // game|player|market|side|line -> Linemate's hit-rate signals in the last pregame save
     const pos = new Map(); // game|player -> position
     const gameLines = {}; // game -> consensus main spread, game total and team totals in the last pregame save
+    const unmatched = new Map(); // Linemate player market -> entries seen with no grader
     for (const s of snaps) {
       const d = await download(s.tag, s.name);
       const at = Date.parse(d.at);
@@ -80,6 +81,8 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
         if (!(Date.parse(e.start) > at)) continue;
         if (e.type === "player") {
           if (e.player?.pos) pos.set(`${e.game}|${e.player.name}`, e.player.pos);
+          // Linemate market names this ledger can't grade yet, so a new sport's names can be added once they post.
+          if (e.market && !MARKETS[sport]?.[e.market]) unmatched.set(e.market, (unmatched.get(e.market) ?? 0) + 1);
           for (const r of e.rows ?? []) {
             if (!r.signals?.length) continue;
             sigs.set(`${e.game}|${e.player?.name}|${e.market}|${String(r.outcome).toLowerCase()}|${r.line}`,
@@ -106,13 +109,13 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
         lines.set(k, { ...c, openOdds: old?.openOdds ?? c.hrOdds, openAt: old?.openAt ?? d.at, priceAt: d.at });
       }
     }
-    const games = sport === "nba" ? [] : await feeds.games(sport, date);
+    const games = sport === "nba" || sport === "mlb" ? [] : await feeds.games(sport, date);
     const out = [];
     const legs = [];
     let pending = 0;
     for (const c of lines.values()) {
       const l = { ...c };
-      if (sport !== "nba") { const m = matchGame(games, l); if (m) l.feedGame = m.game.id; }
+      if (games.length) { const m = matchGame(games, l); if (m) l.feedGame = m.game.id; }
       let r = null;
       // By the next morning an NBA player missing from their game log, or an NFL player missing from a final stat file, did not play.
       try { r = await feeds.gradeLeg(l, unitOf, { fresh: false, nbaVoidH: 12, nflVoidH: 12 }); } catch (e) { log(`  ledger ${sport} ${l.player}: ${e.message}`); }
@@ -133,6 +136,7 @@ export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, u
     pendingAll += pending;
     const tally = { lines: out.length, W: 0, L: 0, P: 0, V: 0, pending };
     for (const x of out) if (x.res) tally[x.res]++;
+    if (unmatched.size) { tally.unmatched = Object.fromEntries(unmatched); log(`  ledger ${date} ${sport}: markets not graded yet ${JSON.stringify(tally.unmatched)}`); }
     counts[sport] = tally;
     mkdirSync(`${archiveDir}/${date}`, { recursive: true });
     writeFileSync(`${archiveDir}/${date}/graded-${sport}.json.gz`, gzipSync(JSON.stringify({ sport, date, gradedAt: now.toISOString(), snapshots: snaps.map((s) => s.name), ...keep, lines: out })));

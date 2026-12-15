@@ -6,7 +6,7 @@
 //    game logs (that feed answers), with ESPN player ids from Wikidata (CC0, property P3685).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { MARKETS, canon, familyOf, nameKey, settle, settleTeam, findPlayer, num } from "./shared.js";
+import { MARKETS, canon, familyOf, mlbLine, nameKey, settle, settleTeam, findPlayer, num } from "./shared.js";
 import { gameLog } from "./espn.mjs";
 import { logLine } from "./enrich.mjs";
 
@@ -277,6 +277,48 @@ async function espnLog(id) {
   return logCache.get(id);
 }
 
+// ======================= MLB (ESPN game logs, ids from Wikidata P3571) =======================
+let mlbIds = null;
+const mlbNoId = new Set();
+/** ESPN MLB player ids by name, from Wikidata (CC0, property P3571), cached for a week. */
+async function mlbIdMap(stateDir, now, log) {
+  if (mlbIds) return mlbIds;
+  const f = `${stateDir}/ids/mlb-espn.json`;
+  const saved = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
+  if (saved && now.getTime() - Date.parse(saved.at) < 7 * 86400e3) return (mlbIds = { ...saved.byName });
+  try {
+    const q = 'SELECT ?espn ?name WHERE { ?p wdt:P3571 ?espn . ?p rdfs:label ?name . FILTER(lang(?name) = "en") }';
+    const j = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { headers: { ...UA, accept: "application/sparql-results+json" }, gap: 1000 });
+    const byName = {};
+    for (const b of j.results?.bindings ?? []) {
+      const k = nameKey(b.name?.value);
+      const id = String(b.espn?.value ?? "");
+      if (!k || !/^\d+$/.test(id)) continue;
+      if (!byName[k] || Number(id) > Number(byName[k])) byName[k] = id;
+    }
+    mkdirSync(`${stateDir}/ids`, { recursive: true });
+    writeFileSync(f, JSON.stringify({ at: now.toISOString(), src: "Wikidata P3571", byName }));
+    log(`  MLB ids from Wikidata: ${Object.keys(byName).length}`);
+    return (mlbIds = { ...byName });
+  } catch (e) {
+    log(`  MLB ids: ${e.message}`);
+    return (mlbIds = { ...(saved?.byName ?? {}) });
+  }
+}
+const mlbLogCache = new Map();
+async function mlbLog(id) {
+  if (!mlbLogCache.has(id)) mlbLogCache.set(id, await gameLog("mlb", id));
+  return mlbLogCache.get(id);
+}
+/** The player's game that day: same day and opponent; in a doubleheader, the one that started closest to the line's start time. */
+function mlbRowFor(rows, date, opp, start) {
+  let day = rows.filter((r) => r.date === date);
+  if (opp && day.some((r) => r.opp === opp)) day = day.filter((r) => r.opp === opp);
+  if (day.length < 2) return day[0] ?? null;
+  const t = Date.parse(start);
+  return day.slice().sort((a, b) => Math.abs(Date.parse(a.at) - t) - Math.abs(Date.parse(b.at) - t))[0];
+}
+
 // ======================= shared entry points =======================
 export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
   const gameCache = new Map();
@@ -303,6 +345,11 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
       const k = nameKey(c.player);
       const r = (await nflWeek(now)).find((x) => nameKey(x.player_display_name || x.player_name) === k && x.headshot_url);
       return { id: null, rows, head: r?.headshot_url || null };
+    }
+    if (c.sport === "mlb") {
+      const id = (await mlbIdMap(stateDir, now, log))[nameKey(c.player)];
+      if (!id) return null;
+      return { id, rows: (await mlbLog(id)).map((r) => ({ date: r.date, opp: r.opp, gameId: r.id, line: mlbLine(r.raw), meta: r.meta, sc: nbaScore(r) })) };
     }
     if (c.sport === "nba") {
       const id = (await nbaIdMap(stateDir, now, log))[nameKey(c.player)];
@@ -395,6 +442,25 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
       }
       const actual = MARKETS[l.sport][l.market].stat(pl.stats);
       return actual == null ? null : { res: settle(l.side, l.line, actual), actual, stat: `${actual} ${unitOf(l)}`.trim() };
+    }
+    if (l.sport === "mlb" && l.kind === "player") {
+      if (late < 4 * 3600e3) return null;
+      const date = new Date(started).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+      const id = (await mlbIdMap(stateDir, now, log))[nameKey(l.player)];
+      if (!id) {
+        if (!mlbNoId.has(l.player)) { mlbNoId.add(l.player); log(`  MLB: no ESPN id for ${l.player} (${l.team ?? "?"})`); }
+        return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "no player record" } : null;
+      }
+      if (fresh) mlbLogCache.delete(id);
+      const row = mlbRowFor(await mlbLog(id), date, l.opp, l.start);
+      // Not in his game log by the next morning: scratched, or the game was postponed.
+      if (!row) return late > nbaVoidH * 3600e3 ? { res: "V", actual: null, stat: "did not play" } : null;
+      const line = mlbLine(row.raw);
+      const actual = line ? MARKETS.mlb[l.market]?.stat(line) : null;
+      // A pitcher's market on a batter's line (or the other way round) can't be read: void it rather than leave it waiting.
+      if (actual == null) return { res: "V", actual: null, stat: "stat not in his game log" };
+      if (!l.espnGame && row.id) l.espnGame = row.id;
+      return { res: settle(l.side, l.line, actual), actual, stat: `${actual} ${unitOf(l)}`.trim() };
     }
     if (l.sport === "nba") {
       if (late < 3 * 3600e3) return null;
