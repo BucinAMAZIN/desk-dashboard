@@ -2,7 +2,7 @@
 // grades them from the NHL feed, nflverse open data and ESPN player game logs, and writes everything into parlay/data.json in the shapes the app already reads.
 // Usage: node collector/run.mjs [--dry] [--no-picks]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { MARKETS, SPORTS, dec, american, fmtOdds, hrLink, findPlayer, settle, settleTeam } from "./lib/shared.js";
+import { MARKETS, SPORTS, dec, american, fmtOdds, hrLink, findPlayer, settle, settleTeam, canon, nameKey } from "./lib/shared.js";
 import { playerCandidates, teamCandidates } from "./lib/edge.mjs";
 import { loadSport } from "./lib/linemate.mjs";
 import { matchGame } from "./lib/espn.mjs";
@@ -166,9 +166,50 @@ function playRow(leg, extra = {}) {
     link_status: leg.hrSid ? "linked" : "unlinked",
     dk: { na: true },
     ...(leg.espnGame ? { gkey: `${GKEY[leg.sport]}:${leg.espnGame}`, espn_event: leg.espnGame } : {}),
+    ...(leg.watch?.length ? { watch: leg.watch } : {}),
     ...(leg.pulled && !r ? { hr_absent: true, hr_state: "absent", hr_why: `${leg.pulledHow ?? "Hard Rock pulled this prop"} since it was posted (often an injury or late scratch).` } : {}),
     ...extra,
   };
+}
+
+// ---------- watch flags ----------
+/**
+ * Heads-ups from the graded-data watch list, shown on a pick: his minutes (or ice time) dropped over his last
+ * 3 games, his team is on the second night of a back-to-back, or teammates are listed Out that morning.
+ * Worked out once per leg after the picks are made. They never change which picks are made.
+ */
+async function addWatch(day) {
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  for (const i of day.items) {
+    for (const l of i.legs) {
+      if (l.watch !== undefined || l.kind !== "player" || l.result || !["nba", "nhl", "nfl"].includes(l.sport)) continue;
+      const flags = [];
+      if (l.sport !== "nfl" && feeds.playerDay) {
+        const pd = await feeds.playerDay(l, today);
+        if (pd) {
+          const key = l.sport === "nba" ? "minutes" : "toi";
+          const xs = pd.prior.slice(0, 10).map((r) => r.line?.[key]).filter((v) => typeof v === "number");
+          if (xs.length >= 6) {
+            const last3 = mean(xs.slice(0, 3)), before = mean(xs.slice(3));
+            if (before - last3 >= (l.sport === "nba" ? 4 : 2.5)) {
+              flags.push(l.sport === "nba" ? `Minutes down: ${r1(last3)} a game in his last 3, was ${r1(before)}` : `Ice time down: ${r1(last3)} min in his last 3, was ${r1(before)}`);
+            }
+          }
+          if (pd.b2b) flags.push("Second night of a back-to-back");
+        }
+      }
+      const inj = await injFor(l.sport);
+      if (inj && l.team) {
+        const team = canon(l.team, l.sport);
+        const me = nameKey(l.player);
+        const out = Object.values(inj.players ?? {}).flat().filter((p) => p.team === team && p.status === "Out" && nameKey(p.name) !== me).map((p) => p.name);
+        if (out.length) flags.push(`Teammates out: ${out.slice(0, 3).join(", ")}${out.length > 3 ? ` and ${out.length - 3} more` : ""}`);
+      }
+      l.watch = flags;
+      if (flags.length) log(`  watch ${l.player}: ${flags.join(" · ")}`);
+    }
+  }
 }
 
 // ---------- building the day's categories ----------
@@ -596,6 +637,7 @@ if (!noPicks && day.runs.morning) await buildChains(day);
 }
 
 // 5. Save state and the app's file.
+await addWatch(day).catch((e) => log(`  watch flags: ${e.message}`));
 writeDesk(prev);
 writeDesk(day, noPicks ? null : await injuryBlock(day).catch((e) => (log(`  injury block: ${e.message}`), null)));
 writeJson(dayFile(yesterday), prev, 1);
