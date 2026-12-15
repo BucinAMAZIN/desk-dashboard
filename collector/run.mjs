@@ -203,6 +203,8 @@ async function buildMorning(day) {
     if (!ahead) { done[sport] = now.toISOString(); continue; }
     if (!cands.length) { log(`  ${sport}: games ahead but no lines posted yet, trying again next run`); continue; }
     done[sport] = now.toISOString();
+    (day.linesUp ??= {})[sport] = now.toISOString(); // first run that found this sport's lines, to learn when each board posts
+    log(`  ${sport}: lines up, building morning picks`);
     for (const c of legDay(cands, now)) addItem(day, "legday", sport, [c], { rank: c.rank });
     for (const c of edgePicks(cands, now)) addItem(day, "edge", sport, [c]);
     const p = potd(cands, now);
