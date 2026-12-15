@@ -190,11 +190,19 @@ function addItem(day, cat, sport, legs, extra = {}) {
   return item;
 }
 
+/** Morning picks, one sport at a time. A sport whose games are ahead but whose props aren't posted yet (Linemate often
+ * has no NHL board at 7 AM) is tried again on every run until its lines show up, instead of being marked "no games". */
 async function buildMorning(day) {
+  const done = (day.runs.morningBy ??= {});
   for (const sport of PICK_SPORTS) {
-    const cands = await candidatesFor(sport);
-    day.slate[sport] = cands.length ? "games" : "none";
-    if (!cands.length) continue;
+    if (done[sport]) continue;
+    const games = await gamesFor(sport, today);
+    const ahead = games.some((g) => g.state === "pre");
+    const cands = ahead ? await candidatesFor(sport) : [];
+    day.slate[sport] = ahead ? "games" : "none";
+    if (!ahead) { done[sport] = now.toISOString(); continue; }
+    if (!cands.length) { log(`  ${sport}: games ahead but no lines posted yet, trying again next run`); continue; }
+    done[sport] = now.toISOString();
     for (const c of legDay(cands, now)) addItem(day, "legday", sport, [c], { rank: c.rank });
     for (const c of edgePicks(cands, now)) addItem(day, "edge", sport, [c]);
     const p = potd(cands, now);
@@ -203,9 +211,14 @@ async function buildMorning(day) {
 }
 
 async function buildTickets(day) {
+  const done = (day.runs.ticketsBy ??= {});
   for (const sport of PICK_SPORTS) {
+    if (done[sport]) continue;
+    const games = await gamesFor(sport, today);
+    if (!games.some((g) => g.state === "pre")) { done[sport] = now.toISOString(); continue; }
     const cands = await candidatesFor(sport);
     if (!cands.length) continue;
+    done[sport] = now.toISOString();
     const t = plus100(cands, now);
     if (t) { addItem(day, "plus100", sport, t.legs); day.status.plus100[sport] = "posted"; } else day.status.plus100[sport] = "none_qualified";
     const { ticket, eligible } = plus250(cands, now);
@@ -519,8 +532,11 @@ if (snapAt && !day.runs[`snap${snapAt}`] && process.env.COLLECTOR_NO_ARCHIVE !==
 // 1b. Closing prices: every run, the lines of each game that starts within the next 45 minutes, so the last
 // pregame price on file is minutes old, not hours. Start times come from the day's full snapshots.
 if (process.env.COLLECTOR_NO_ARCHIVE !== "1" && !snappedNow) {
-  if (!day.starts && hour >= 7) {
+  // Start times per sport: a sport missing from the morning snapshot (lines not posted yet) is looked up again each run.
+  if (hour >= 7) {
     for (const sport of ["nba", "nhl", "nfl"]) {
+      if (day.starts?.[sport]?.length) continue;
+      if (!(await gamesFor(sport, today)).some((g) => g.state === "pre")) continue;
       const rows = await rowsFor(sport);
       if (rows.length) (day.starts ??= {})[sport] = [...new Set(rows.map((r) => r.timestamp).filter(Boolean))].sort();
     }
@@ -545,8 +561,11 @@ for (const sport of ["nhl", "nfl"]) await feeds.updateAllowed(`${STATE}/allowed`
 
 // 3. Picks: Leg Day, Edge and POTD at 7 AM; +100 and +250 at 10 AM; chains after each settles.
 if (!noPicks) {
-  if (hour >= 7 && !day.runs.morning) { await buildMorning(day); day.runs.morning = now.toISOString(); }
-  if (hour >= 10 && !day.runs.tickets) { await buildTickets(day); day.runs.tickets = now.toISOString(); }
+  // A day already built under the old one-shot run keeps the sports it built; the rest are tried until their lines post.
+  if (day.runs.morning && !day.runs.morningBy) day.runs.morningBy = Object.fromEntries(Object.entries(day.slate).filter(([, v]) => v === "games").map(([k]) => [k, day.runs.morning]).filter(([k]) => day.items.some((i) => i.sport === k)));
+  if (day.runs.tickets && !day.runs.ticketsBy) day.runs.ticketsBy = Object.fromEntries(PICK_SPORTS.map((k) => [k, day.runs.tickets]));
+  if (hour >= 7 && PICK_SPORTS.some((k) => !day.runs.morningBy?.[k])) { await buildMorning(day); day.runs.morning ??= now.toISOString(); }
+  if (hour >= 10 && PICK_SPORTS.some((k) => !day.runs.ticketsBy?.[k])) { await buildTickets(day); day.runs.tickets ??= now.toISOString(); }
 }
 
 // 4. Closing prices and grades, for yesterday's late games too.
