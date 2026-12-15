@@ -19,6 +19,9 @@ const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_
 const DATA = process.env.COLLECTOR_DATA ?? "parlay/data.json";
 // Alt-line picks live in their own small file. The app lays it over data.json when the Alt tab is on, so each set keeps its own record.
 const DATA_ALT = process.env.COLLECTOR_DATA_ALT ?? DATA.replace(/\.json$/, "-alt.json");
+// Main and Alt records count from this day (Jasen's choice, Dec 15). Everything graded before it lives in data-before.json, its own record.
+const FRESH_FROM = "2026-12-15";
+const DATA_BEFORE = process.env.COLLECTOR_DATA_BEFORE ?? DATA.replace(/\.json$/, "-before.json");
 const SETS = ["main", "alt"];
 const setOf = (i) => (i.set === "alt" ? "alt" : "main");
 const inSet = (c, set) => (set === "alt" ? c.alt === true : c.alt !== true);
@@ -488,6 +491,8 @@ const altSkeleton = () => ({
 });
 
 function writeDesk(day, extra = null, set = "main") {
+  // Days before the fresh start stay in data-before.json and never come back into Main or Alt.
+  if (day.date < FRESH_FROM) return;
   const FILE = set === "alt" ? DATA_ALT : DATA;
   const data = set === "alt" ? readJson(FILE, null) ?? altSkeleton() : readJson(FILE, null);
   if (!data) throw new Error(`no ${FILE}`);
@@ -640,6 +645,44 @@ if (!day.runs.split && !noPicks) {
     delete day.statusAlt;
   }
   day.runs.split = now.toISOString();
+}
+
+// One-time fresh start (Dec 15): Main's record so far moves to data-before.json, and Main counts again from FRESH_FROM.
+// Rows, chart, Edge, +250 and CLV dated before it go to the before file; today's Main picks are counted again into the new totals.
+if (!existsSync(`${STATE}/fresh-start.json`)) {
+  const data = readJson(DATA, null);
+  if (data) {
+    const rowDate = (r) => String(r.date || String(r.cid ?? "").slice(0, 10) || "");
+    const old = (r) => rowDate(r) < FRESH_FROM;
+    const rv = (data.results_v2 ??= { rows: [] });
+    const rows = rv.rows ?? [];
+    const plays = data.clv?.plays ?? [];
+    const before = {
+      line_set: "before", before_through: etDate(Date.parse(`${FRESH_FROM}T17:00:00Z`) - 24 * 3600e3), moved_at: now.toISOString(),
+      results_v2: { ...rv, rows: rows.filter(old) },
+      record: data.record ?? { chart: [], overall: {} },
+      edge_record: data.edge_record ?? { overall: blankU(), by_sport: {}, by_prop: {} },
+      safe250_record: data.safe250_record ?? { overall: blank(), by_sport: {}, by_rule: {} },
+      ...(data.safe100_record ? { safe100_record: data.safe100_record } : {}),
+      clv: { ...(data.clv ?? {}), plays: plays.filter((p) => String(p.date ?? "") < FRESH_FROM) },
+    };
+    // Nothing is pending in a closed record: those picks are graded or were Dec 15's, which Main counts now.
+    const unpend = (o) => { if (o && typeof o === "object") { if ("pending" in o) o.pending = 0; for (const v of Object.values(o)) if (v && typeof v === "object" && !Array.isArray(v)) unpend(v); } };
+    before.record = structuredClone(before.record); before.edge_record = structuredClone(before.edge_record); before.safe250_record = structuredClone(before.safe250_record);
+    before.results_v2 = { ...before.results_v2, summary: structuredClone(before.results_v2.summary ?? {}) };
+    for (const o of [before.record.overall, before.edge_record, before.safe250_record, before.results_v2.summary]) unpend(o);
+    writeJson(DATA_BEFORE, before);
+    data.results_v2 = { rows: rows.filter((r) => !old(r)), summary: { O: { tickets: blankU(), legs: blankU() }, E: { tickets: blankU(), legs: blankU() } } };
+    data.record = { ...(data.record ?? {}), chart: [], overall: {}, props: [] };
+    data.edge_record = { overall: blankU(), by_sport: {}, by_prop: {} };
+    data.safe250_record = { overall: blank(), by_sport: {}, by_rule: {} };
+    if (data.clv) data.clv.plays = plays.filter((p) => String(p.date ?? "") >= FRESH_FROM);
+    writeJson(DATA, data, 1);
+    let n = 0;
+    for (const i of day.items) if (setOf(i) === "main" && i.counted) { delete i.counted; n++; }
+    log(`Fresh start: ${before.results_v2.rows.length} rows moved to ${DATA_BEFORE}, ${data.results_v2.rows.length} kept, ${n} of today's Main picks counted again`);
+  }
+  writeJson(`${STATE}/fresh-start.json`, { from: FRESH_FROM, at: now.toISOString() }, 1);
 }
 
 // 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
