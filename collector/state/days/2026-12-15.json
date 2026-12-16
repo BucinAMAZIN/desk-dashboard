@@ -288,7 +288,15 @@
       "Second night of a back-to-back"
      ],
      "watchV": 3,
-     "trend": "Shots On Goal up: 2.2 a game in his last 10, was 1.1 in the 20 before. Why: both more ice time (16:40 to 23:17) and more per minute (1.3 to 1.9 shots on goal per 20 min); power-play points 0 to 0.2 a game; shifts 24.3 to 28.4 a game."
+     "trend": "Shots On Goal up: 2.2 a game in his last 10, was 1.1 in the 20 before. Why: both more ice time (16:40 to 23:17) and more per minute (1.3 to 1.9 shots on goal per 20 min); power-play points 0 to 0.2 a game; shifts 24.3 to 28.4 a game.",
+     "close": {
+      "hrOdds": 100,
+      "fair": 0.5001,
+      "books": 17,
+      "at": "2026-12-16T00:51:02.150Z"
+     },
+     "clv": 0.1003,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -2450,7 +2458,15 @@
      ],
      "watchInjAt": "2026-12-15T11:00:44.107Z",
      "watchBase": [],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -225,
+      "fair": 0.5961,
+      "books": 11,
+      "at": "2026-12-16T00:51:02.150Z"
+     },
+     "clv": -0.1059,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -2848,6 +2864,23 @@
     "rows": 272,
     "entries": 241,
     "bytes": 111180
+   },
+   "ncaab": {
+    "rows": 132,
+    "entries": 71,
+    "bytes": 85027
+   }
+  },
+  "1951": {
+   "nba": {
+    "rows": 334,
+    "entries": 195,
+    "bytes": 194115
+   },
+   "nhl": {
+    "rows": 272,
+    "entries": 241,
+    "bytes": 111181
    },
    "ncaab": {
     "rows": 132,
