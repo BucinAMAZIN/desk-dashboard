@@ -1,5 +1,5 @@
 {
- "generated": 1797388223.396,
+ "generated": 1797390026.071,
  "today": {
   "title": "Dec 15 picks (Hard Rock)",
   "tickets": [],
@@ -297,9 +297,9 @@
        "hr": "-175",
        "game": "Blue Jackets vs. Hurricanes",
        "start_et": "Tue 12/15 07:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "4 pts",
        "alt": false,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.1 vs 0.5 line) · Season 27/32 · TOI L10 18.1 · Matchup: CBJ 18/32 vs this stat (8.2 allowed per game, 1 = best for the side taken) · Fair -151 from 17 books (no-vig consensus, exchanges count double), edge -5.4%",
        "ctx": {
@@ -7332,7 +7332,20 @@
     "detail": "W (3 rec at the time, finished 4)"
    }
   ],
-  "chart": [],
+  "chart": [
+   [
+    "12/15",
+    -1
+   ],
+   [
+    "12/15",
+    0
+   ],
+   [
+    "12/15",
+    -1
+   ]
+  ],
   "counted_elsewhere": []
  },
  "cappers": [
@@ -16263,6 +16276,40 @@
     "close_at": "2026-12-16T01:30:33.328Z",
     "close_state": "pregame",
     "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|potd|nba|1|20261215-DEN-POR:Jamal Murray:ASSISTS_PLUS_REBOUNDS:under:9.5#0",
+    "pick": "Jamal Murray Under 9.5 Reb + Ast",
+    "section": "POTD",
+    "section_key": "potd",
+    "sport": "NBA",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-120",
+    "close_odds": "-140",
+    "posted_line": 9.5,
+    "close_line": 9.5,
+    "clv_pct": -1.52,
+    "close_at": "2026-12-16T03:00:26.071Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nba|1|20261215-SAS-CLE:Stephon Castle:THREE_POINTS_MADE:over:1.5+20261215-DEN-POR:Christian Braun:STEALS:under:1.5#1",
+    "pick": "Christian Braun Under 1.5 Steals",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-230",
+    "close_odds": "-230",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -7.08,
+    "close_at": "2026-12-16T03:00:26.071Z",
+    "close_state": "pregame",
+    "product": "collector"
    }
   ],
   "error": null
@@ -18979,9 +19026,9 @@
       "hr": "-175",
       "game": "Blue Jackets vs. Hurricanes",
       "start_et": "Tue 12/15 07:00 PM ET",
-      "status": "Pending",
-      "res": "",
-      "stat": "",
+      "status": "Win",
+      "res": "W",
+      "stat": "4 pts",
       "alt": false,
       "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.1 vs 0.5 line) · Season 27/32 · TOI L10 18.1 · Matchup: CBJ 18/32 vs this stat (8.2 allowed per game, 1 = best for the side taken) · Fair -151 from 17 books (no-vig consensus, exchanges count double), edge -5.4%",
       "ctx": {
@@ -19477,9 +19524,9 @@
     "hr": "+300",
     "game": "Devils vs. Rangers",
     "start_et": "Tue 12/15 07:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "0 ast",
     "alt": false,
     "why": "Hit: 4/10 at line, 3/5 (L10 avg 0.4 vs 0.5 line) · Season 5/18 · TOI L10 13.7 · Matchup: NYR 13/32 vs this stat (5.5 allowed per game, 1 = best for the side taken) · Fair +246 from 6 books (no-vig consensus, exchanges count double), edge 15.7%",
     "ctx": {
@@ -19619,9 +19666,9 @@
     "hr": "+195",
     "game": "Bruins vs. Panthers",
     "start_et": "Tue 12/15 07:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
     "why": "Hit: 2/10 at line, 1/5 (L10 avg 0.3 vs 0.5 line) · Season 13/34 · TOI L10 16.9 · Matchup: BOS 22/32 vs this stat (5 allowed per game, 1 = best for the side taken) · Fair +166 from 18 books (no-vig consensus, exchanges count double), edge 10.9%",
     "ctx": {
@@ -19686,9 +19733,9 @@
     "hr": "+155",
     "game": "Sabres vs. Flames",
     "start_et": "Tue 12/15 07:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "0 pts",
     "alt": false,
     "why": "Hit: 3/10 at line, 2/5 (L10 avg 0.3 vs 0.5 line) · Season 12/34 · TOI L10 19.2 · Matchup: BUF 15/32 vs this stat (8.7 allowed per game, 1 = best for the side taken) · Fair +140 from 15 books (no-vig consensus, exchanges count double), edge 6.4%",
     "ctx": {
@@ -19915,21 +19962,21 @@
  },
  "edge_record": {
   "overall": {
-   "w": 0,
-   "l": 0,
+   "w": 1,
+   "l": 2,
    "p": 0,
-   "pct": 0,
-   "units": 0,
-   "pending": 10
+   "pct": 33,
+   "units": -0.05,
+   "pending": 7
   },
   "by_sport": {
    "NHL": {
-    "w": 0,
-    "l": 0,
+    "w": 1,
+    "l": 2,
     "p": 0,
-    "pct": 0,
-    "units": 0,
-    "pending": 10
+    "pct": 33,
+    "units": -0.05,
+    "pending": 7
    }
   },
   "by_prop": {
@@ -19942,20 +19989,20 @@
     "pending": 6
    },
    "NHL Assists": {
-    "w": 0,
-    "l": 0,
+    "w": 1,
+    "l": 1,
     "p": 0,
-    "pct": 0,
-    "units": 0,
-    "pending": 3
+    "pct": 50,
+    "units": 0.95,
+    "pending": 1
    },
    "NHL POINTS": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pct": 0,
-    "units": 0,
-    "pending": 1
+    "units": -1,
+    "pending": 0
    }
   }
  },
@@ -27896,10 +27943,10 @@
     "prop": "NHL Assists",
     "pick": "Anthony Mantha Over 0.5 Assists",
     "odds": "+300",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "0 ast",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Devils vs. Rangers",
     "leg": false,
     "img": null,
@@ -27938,10 +27985,10 @@
     "prop": "NHL Assists",
     "pick": "Brady Tkachuk Over 0.5 Assists",
     "odds": "+195",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
-    "uu": 0,
+    "uu": 1.95,
     "game": "Bruins vs. Panthers",
     "leg": false,
     "img": null,
@@ -27959,10 +28006,10 @@
     "prop": "NHL POINTS",
     "pick": "Zayne Parekh Over 0.5 Points",
     "odds": "+155",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "0 pts",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Sabres vs. Flames",
     "leg": false,
     "img": null,
@@ -28050,8 +28097,8 @@
     "legs": [
      {
       "pick": "Jackson Blake Over 0.5 Points",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "4 pts"
      },
      {
       "pick": "Jonathan Marchessault Under 0.5 Assists",
@@ -28174,8 +28221,8 @@
     "prop": "NHL +250 leg",
     "pick": "Jackson Blake Over 0.5 Points",
     "odds": "-175",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "4 pts",
     "alt": false,
     "fam": "POINTS",
     "img": null,
@@ -28204,12 +28251,12 @@
    },
    "E": {
     "tickets": {
-     "w": 0,
-     "l": 0,
+     "w": 1,
+     "l": 2,
      "p": 0,
-     "pct": 0,
-     "units": 0,
-     "pending": 10
+     "pct": 33,
+     "units": -0.05,
+     "pending": 7
     },
     "legs": {
      "w": 0,
@@ -28272,12 +28319,12 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 9:30 PM ET",
+  "checked_et": "2026-12-15 10:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-15 9:30 PM ET",
+  "built": "2026-12-15 10:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"

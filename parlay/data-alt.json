@@ -13,10 +13,10 @@
     "prop": "NHL SOG",
     "pick": "James Hagens Over 2.5 Shots On Goal",
     "odds": "+230",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "1 SOG",
     "alt": true,
-    "uu": 0,
+    "uu": -1,
     "game": "Bruins vs. Panthers",
     "leg": false,
     "img": null,
@@ -85,8 +85,8 @@
     "legs": [
      {
       "pick": "Zach Whitecloud Over 0.5 Shots On Goal",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "1 SOG"
      },
      {
       "pick": "Mathew Barzal Over 1.5 Shots On Goal",
@@ -124,11 +124,11 @@
    "E": {
     "tickets": {
      "w": 0,
-     "l": 0,
+     "l": 1,
      "p": 0,
      "pct": 0,
-     "units": 0,
-     "pending": 1
+     "units": -1,
+     "pending": 0
     },
     "legs": {
      "w": 0,
@@ -142,36 +142,41 @@
   }
  },
  "record": {
-  "chart": [],
+  "chart": [
+   [
+    "12/15",
+    -1
+   ]
+  ],
   "overall": {}
  },
  "edge_record": {
   "overall": {
    "w": 0,
-   "l": 0,
+   "l": 1,
    "p": 0,
    "pct": 0,
-   "units": 0,
-   "pending": 1
+   "units": -1,
+   "pending": 0
   },
   "by_sport": {
    "NHL": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pct": 0,
-    "units": 0,
-    "pending": 1
+    "units": -1,
+    "pending": 0
    }
   },
   "by_prop": {
    "NHL SOG": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pct": 0,
-    "units": 0,
-    "pending": 1
+    "units": -1,
+    "pending": 0
    }
   }
  },
@@ -254,6 +259,23 @@
     "close_at": "2026-12-16T00:51:02.150Z",
     "close_state": "pregame",
     "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nba|1a|20261215-DEN-POR:Christian Braun:ASSISTS:over:1.5+20261215-SAS-CLE:Stephon Castle:POINTS:over:14.5#0",
+    "pick": "Christian Braun Over 1.5 Assists",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-240",
+    "close_odds": "-240",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -4.37,
+    "close_at": "2026-12-16T03:00:26.071Z",
+    "close_state": "pregame",
+    "product": "collector"
    }
   ]
  },
@@ -273,9 +295,9 @@
     "hr": "+230",
     "game": "Bruins vs. Panthers",
     "start_et": "Tue 12/15 07:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "1 SOG",
     "alt": true,
     "why": "Hit: 5/10 at line, 2/5 (L10 avg 2.1 vs 2.5 line) · Season 9/24 · TOI L10 13.4 · Matchup: FLA 23/32 vs this stat (26 allowed per game, 1 = best for the side taken) · Fair +214 from 4 books (no-vig consensus, exchanges count double), edge 5.2%",
     "ctx": {
@@ -543,9 +565,9 @@
        "hr": "-275",
        "game": "Sabres vs. Flames",
        "start_et": "Tue 12/15 07:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "1 SOG",
        "alt": true,
        "why": "Hit: 9/10 at line, 5/5 (L10 avg 1.4 vs 0.5 line) · Season 25/34 · TOI L10 21.8 · Matchup: BUF 15/32 vs this stat (28 allowed per game, 1 = best for the side taken)",
        "ctx": {
@@ -691,9 +713,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797388223.396,
+ "generated": 1797390026.071,
  "player_status": {
-  "built": "2026-12-15 9:30 PM ET",
+  "built": "2026-12-15 10:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -791,7 +813,7 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 9:30 PM ET",
+  "checked_et": "2026-12-15 10:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
