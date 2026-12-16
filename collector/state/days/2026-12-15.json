@@ -15,7 +15,7 @@
      "kind": "player",
      "gameId": "20261215-DEN-POR",
      "feedGame": "20261215-DEN-POR",
-     "espnGame": null,
+     "espnGame": "401910116",
      "start": "2026-12-16T04:00:00.000+00:00",
      "market": "ASSISTS_PLUS_REBOUNDS",
      "side": "under",
@@ -96,11 +96,23 @@
       "at": "2026-12-16T03:00:26.071Z"
      },
      "clv": -0.0152,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 3,
+      "stat": "3 RA",
+      "at": "2026-12-16T07:00:28.412Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": -120,
+    "at": "2026-12-16T07:00:28.412Z"
    }
   },
   {
@@ -1787,7 +1799,7 @@
      "kind": "player",
      "gameId": "20261215-DEN-POR",
      "feedGame": "20261215-DEN-POR",
-     "espnGame": null,
+     "espnGame": "401910116",
      "start": "2026-12-16T04:00:00.000+00:00",
      "market": "STEALS",
      "side": "under",
@@ -1868,11 +1880,23 @@
       "at": "2026-12-16T03:00:26.071Z"
      },
      "clv": -0.0708,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 2,
+      "stat": "2 stl",
+      "at": "2026-12-16T07:00:28.412Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 125,
+    "at": "2026-12-16T07:00:28.412Z"
    }
   },
   {
@@ -1889,7 +1913,7 @@
      "kind": "player",
      "gameId": "20261215-DEN-POR",
      "feedGame": "20261215-DEN-POR",
-     "espnGame": null,
+     "espnGame": "401910116",
      "start": "2026-12-16T04:00:00.000+00:00",
      "market": "ASSISTS",
      "side": "over",
@@ -1970,7 +1994,13 @@
       "at": "2026-12-16T03:00:26.071Z"
      },
      "clv": -0.0437,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 ast",
+      "at": "2026-12-16T07:00:28.412Z"
+     }
     },
     {
      "sport": "nba",
@@ -2091,7 +2121,13 @@
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 103,
+    "at": "2026-12-16T07:00:28.412Z"
    }
   },
   {

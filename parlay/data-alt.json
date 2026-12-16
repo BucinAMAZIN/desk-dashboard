@@ -36,19 +36,19 @@
     "prop": "NBA parlay",
     "pick": "2-leg",
     "odds": "+103",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "Loss",
     "sub": "Christian Braun Over 1.5 Assists + Stephon Castle Over 14.5 Points",
     "leg": false,
     "img": null,
     "alt": true,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": -1,
     "legs": [
      {
       "pick": "Christian Braun Over 1.5 Assists",
-      "result": null,
-      "stat": ""
+      "result": "L",
+      "stat": "1 ast"
      },
      {
       "pick": "Stephon Castle Over 14.5 Points",
@@ -106,11 +106,11 @@
    "O": {
     "tickets": {
      "w": 0,
-     "l": 1,
+     "l": 2,
      "p": 0,
      "pct": 0,
-     "units": -1,
-     "pending": 1
+     "units": -2,
+     "pending": 0
     },
     "legs": {
      "w": 0,
@@ -150,18 +150,22 @@
    [
     "12/15",
     -2
+   ],
+   [
+    "12/15",
+    -3
    ]
   ],
   "overall": {
    "parlay": {
     "w": 0,
-    "l": 1,
+    "l": 2,
     "p": 0,
     "pct": 0
    },
    "legs": {
-    "w": 1,
-    "l": 1,
+    "w": 2,
+    "l": 2,
     "p": 0,
     "pct": 50
    }
@@ -419,8 +423,8 @@
      "pick": "2-leg",
      "odds": "+103",
      "game": "",
-     "status": "Pending",
-     "desc": "2-leg +103 — Pending",
+     "status": "Loss",
+     "desc": "2-leg +103 — Loss",
      "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
      "legs": [
       {
@@ -430,9 +434,9 @@
        "hr": "-240",
        "game": "Trail Blazers vs. Nuggets",
        "start_et": "Tue 12/15 11:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Loss",
+       "res": "L",
+       "stat": "1 ast",
        "alt": true,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 3 vs 1.5 line) · Season 18/22 · Minutes L5 29/30/34/34/31 · Matchup: POR 28/30 vs this stat (3 allowed per player with 20+ min, 1 = best for the side taken) · Fair -193 from 4 books (no-vig consensus, exchanges count double), edge -6.7%",
        "ctx": {
@@ -467,6 +471,8 @@
        "dk": {
         "na": true
        },
+       "gkey": "NBA:401910116",
+       "espn_event": "401910116",
        "watch": [
         "Teammates out: Spencer Jones"
        ],
@@ -732,9 +738,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797402624.738,
+ "generated": 1797404428.412,
  "player_status": {
-  "built": "2026-12-16 1:30 AM ET",
+  "built": "2026-12-16 2:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -753,17 +759,6 @@
    },
    {
     "sp": "NBA",
-    "team": "Oklahoma City Thunder",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-13 2:30 PM ET",
-    "note": "Back",
-    "name": "Isaiah Hartenstein",
-    "key": "isaiah hartenstein"
-   },
-   {
-    "sp": "NBA",
     "team": "Boston Celtics",
     "label": "GTD",
     "raw": "DTD",
@@ -775,36 +770,14 @@
    },
    {
     "sp": "NBA",
-    "team": "Detroit Pistons",
-    "label": "Out",
-    "raw": "Out",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 5:40 PM ET",
-    "note": "Ankle",
-    "name": "Jalen Duren",
-    "key": "jalen duren"
-   },
-   {
-    "sp": "NBA",
-    "team": "Sacramento Kings",
+    "team": "Oklahoma City Thunder",
     "label": "GTD",
     "raw": "DTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-13 4:35 PM ET",
-    "note": "Ankle",
-    "name": "Keegan Murray",
-    "key": "keegan murray"
-   },
-   {
-    "sp": "NBA",
-    "team": "Los Angeles Lakers",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 11:50 PM ET",
-    "note": "Calf",
-    "name": "Luka Doncic",
-    "key": "luka doncic"
+    "posted": "2026-12-13 2:30 PM ET",
+    "note": "Back",
+    "name": "Isaiah Hartenstein",
+    "key": "isaiah hartenstein"
    },
    {
     "sp": "NBA",
@@ -819,6 +792,17 @@
    },
    {
     "sp": "NBA",
+    "team": "San Antonio Spurs",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 6:10 PM ET",
+    "note": "Ankle",
+    "name": "Dylan Harper",
+    "key": "dylan harper"
+   },
+   {
+    "sp": "NBA",
     "team": "Indiana Pacers",
     "label": "GTD",
     "raw": "DTD",
@@ -827,6 +811,39 @@
     "note": "Calf",
     "name": "Tyrese Haliburton",
     "key": "tyrese haliburton"
+   },
+   {
+    "sp": "NBA",
+    "team": "Sacramento Kings",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-13 4:35 PM ET",
+    "note": "Ankle",
+    "name": "Keegan Murray",
+    "key": "keegan murray"
+   },
+   {
+    "sp": "NBA",
+    "team": "Detroit Pistons",
+    "label": "Out",
+    "raw": "Out",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 5:40 PM ET",
+    "note": "Ankle",
+    "name": "Jalen Duren",
+    "key": "jalen duren"
+   },
+   {
+    "sp": "NBA",
+    "team": "Los Angeles Lakers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 11:50 PM ET",
+    "note": "Calf",
+    "name": "Luka Doncic",
+    "key": "luka doncic"
    },
    {
     "sp": "NBA",
@@ -862,6 +879,17 @@
     "key": "terrence shannon"
    },
    {
+    "sp": "NBA",
+    "team": "Toronto Raptors",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 1:25 PM ET",
+    "note": "Hamstring",
+    "name": "RJ Barrett",
+    "key": "rj barrett"
+   },
+   {
     "sp": "NHL",
     "team": "San Jose Sharks",
     "label": "Out",
@@ -876,7 +904,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 1:30 AM ET",
+  "checked_et": "2026-12-16 2:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
