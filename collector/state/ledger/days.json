@@ -164,5 +164,80 @@
     "note": "no snapshot saved that day"
    }
   }
+ },
+ "2026-12-15": {
+  "attempts": 1,
+  "done": false,
+  "last": "2026-12-16T14:00:28.877Z",
+  "counts": {
+   "nba": {
+    "lines": 1307,
+    "W": 324,
+    "L": 744,
+    "P": 0,
+    "V": 184,
+    "pending": 55,
+    "games": {
+     "games": 2,
+     "lines": 449,
+     "pending": 0
+    },
+    "unmatched": {
+     "DOUBLE_DOUBLE": 43,
+     "ASSISTS_1Q": 156,
+     "REBOUNDS_1Q": 160,
+     "POINTS_1Q": 144,
+     "TRIPLE_DOUBLE": 4
+    }
+   },
+   "nhl": {
+    "lines": 1868,
+    "W": 774,
+    "L": 985,
+    "P": 0,
+    "V": 109,
+    "pending": 0,
+    "games": {
+     "games": 11,
+     "lines": 185,
+     "pending": 0
+    },
+    "unmatched": {
+     "POWERPLAY_POINTS": 435,
+     "SAVES": 74,
+     "BLOCKED_SHOTS": 233
+    }
+   },
+   "nfl": {
+    "lines": 0,
+    "W": 0,
+    "L": 0,
+    "P": 0,
+    "V": 0,
+    "pending": 0,
+    "games": {
+     "games": 0,
+     "lines": 0,
+     "pending": 0
+    },
+    "unmatched": {
+     "RECEIVING_YARDS_1Q": 292,
+     "RUSHING_YARDS_1Q": 134,
+     "PASSING_YARDS_1Q": 56,
+     "KICKING_POINTS": 56,
+     "PASSING_ATTEMPTS": 56,
+     "FIELD_GOALS_MADE": 56,
+     "RUSHING_PLUS_RECEIVING_YARDS_1Q": 79,
+     "PASSING_COMPLETIONS": 56,
+     "EXTRA_POINTS_MADE": 56,
+     "PASSING_PLUS_RUSHING_YARDS": 15,
+     "ANYTIME_TOUCHDOWN_1Q": 24
+    }
+   },
+   "mlb": {
+    "lines": 0,
+    "note": "no snapshot saved that day"
+   }
+  }
  }
 }
