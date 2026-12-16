@@ -1253,9 +1253,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797433234.692,
+ "generated": 1797435026.745,
  "player_status": {
-  "built": "2026-12-16 10:00 AM ET",
+  "built": "2026-12-16 10:30 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1289,17 +1289,6 @@
     "label": "GTD",
     "raw": "GTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 6:20 PM ET",
-    "note": "Groin",
-    "name": "Kyle Kuzma",
-    "key": "kyle kuzma"
-   },
-   {
-    "sp": "NBA",
-    "team": "Milwaukee Bucks",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
     "posted": "2026-12-15 6:25 PM ET",
     "note": "Back",
     "name": "Nate Ament",
@@ -1326,6 +1315,17 @@
     "note": "Foot",
     "name": "Alex Sarr",
     "key": "alex sarr"
+   },
+   {
+    "sp": "NBA",
+    "team": "Milwaukee Bucks",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-15 6:20 PM ET",
+    "note": "Groin",
+    "name": "Kyle Kuzma",
+    "key": "kyle kuzma"
    },
    {
     "sp": "NBA",
@@ -1452,7 +1452,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 10:00 AM ET",
+  "checked_et": "2026-12-16 10:30 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
