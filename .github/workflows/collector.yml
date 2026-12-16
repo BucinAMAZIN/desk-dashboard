@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "parlaybot-collector"
           git config user.email "parlaybot-collector@users.noreply.github.com"
-          git add parlay/data.json parlay/data-alt.json parlay/data-before.json parlay/ledger.json parlay/ledger-players parlay/ledger-games collector/state
+          git add parlay/data.json parlay/data-alt.json parlay/data-before.json parlay/ledger.json parlay/ledger-players parlay/ledger-games parlay/teams.json collector/state
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "Collector run $(TZ=America/New_York date '+%Y-%m-%d %H:%M ET')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done

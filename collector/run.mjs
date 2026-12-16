@@ -7,7 +7,8 @@ import { playerCandidates, teamCandidates } from "./lib/edge.mjs";
 import { loadSport } from "./lib/linemate.mjs";
 import { matchGame } from "./lib/espn.mjs";
 import { makeFeeds } from "./lib/feeds.mjs";
-import { save as saveArchive } from "./lib/archive.mjs";
+import { save as saveArchive, pack } from "./lib/archive.mjs";
+import { buildTeams } from "./lib/teams.mjs";
 import { loadAllowed, oppRank } from "./lib/enrich.mjs";
 import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
@@ -808,6 +809,34 @@ if (!noPicks && day.runs.morning) await buildChains(day);
     } catch (e) { st.last = now.toISOString(); log(`  ledger ${date}: ${e.message}`); }
     for (const k of Object.keys(ld)) if (k < etDate(now.getTime() - 30 * 24 * 3600e3)) delete ld[k];
     writeJson(lf, ld, 1);
+  }
+}
+
+// 4c. The Teams tab's file: tonight's team lines and what each side walks in with. Rebuilt with each full snapshot,
+// and at most hourly otherwise, so Linemate isn't asked for more than it already is.
+{
+  const tf = "parlay/teams.json";
+  const cur = readJson(tf, null);
+  const age = cur?.updated ? now.getTime() - Date.parse(cur.updated) : Infinity;
+  const due = snappedNow || cur?.date !== today || (hour >= 7 && age >= 55 * 60e3) || process.env.COLLECTOR_TEAMS === "1";
+  if (due && process.env.COLLECTOR_NO_TEAMS !== "1" && !dry) {
+    try {
+      const snaps = {};
+      for (const sport of ["nba", "nhl", "nfl", "mlb"]) {
+        if (sport === "mlb" && !rowsCache.has(sport)) continue;
+        const rows = await rowsFor(sport);
+        if (rows.length) snaps[sport] = pack(sport, rows, now.toISOString());
+      }
+      const rf = `${STATE}/teams/rec-${today}.json`;
+      const recDay = readJson(rf, {});
+      const records = async (sport, players) => {
+        if (recDay[sport]) return recDay[sport];
+        const r = await feeds.teamRecords(sport, today, players);
+        if (r && Object.keys(r).length) { recDay[sport] = r; writeJson(rf, recDay); }
+        return r;
+      };
+      await buildTeams({ parlayDir: "parlay", stateDir: STATE, today, now, snaps, injFor, records, log });
+    } catch (e) { log(`  teams: ${e.message}`); }
   }
 }
 
