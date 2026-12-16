@@ -1,5 +1,5 @@
 {
- "generated": 1797397237.483,
+ "generated": 1797399034.71,
  "today": {
   "title": "Dec 16 picks (Hard Rock)",
   "tickets": [],
@@ -227,9 +227,9 @@
      "hr": "-125",
      "game": "Stars vs. Capitals",
      "start_et": "Tue 12/15 09:30 PM ET",
-     "status": "Pending",
-     "res": "",
-     "stat": "",
+     "status": "Loss",
+     "res": "L",
+     "stat": "1 SOG",
      "alt": false,
      "why": "Hit: 10/10 at line, 5/5 (L10 avg 2.7 vs 1.5 line) · Season 23/30 · TOI L10 15.3 · Matchup: DAL 31/32 vs this stat (24.1 allowed per game, 1 = best for the side taken) · Fair -101 from 18 books (no-vig consensus, exchanges count double), edge -9.3%",
      "ctx": {
@@ -2099,6 +2099,12 @@
     "l": 0,
     "p": 0,
     "pct": 100
+   },
+   "potd": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "pct": 0
    }
   },
   "props": [],
@@ -7383,6 +7389,26 @@
    [
     "12/15",
     -3
+   ],
+   [
+    "12/15",
+    -4
+   ],
+   [
+    "12/15",
+    -3
+   ],
+   [
+    "12/15",
+    -4
+   ],
+   [
+    "12/15",
+    -5
+   ],
+   [
+    "12/15",
+    -6
    ]
   ],
   "counted_elsewhere": []
@@ -18994,9 +19020,9 @@
       "hr": "-210",
       "game": "Stars vs. Capitals",
       "start_et": "Tue 12/15 09:30 PM ET",
-      "status": "Pending",
-      "res": "",
-      "stat": "",
+      "status": "Loss",
+      "res": "L",
+      "stat": "0 pts",
       "alt": false,
       "why": "Hit: 9/10 at line, 5/5 (L10 avg 1.5 vs 0.5 line) · Season 21/29 · TOI L10 19.1 · Matchup: WAS 7/32 vs this stat (9.4 allowed per game, 1 = best for the side taken) · Fair -160 from 17 books (no-vig consensus, exchanges count double), edge -9.2%",
       "ctx": {
@@ -19277,9 +19303,9 @@
     "hr": "+120",
     "game": "Stars vs. Capitals",
     "start_et": "Tue 12/15 09:30 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "2 SOG",
     "alt": false,
     "why": "Hit: 3/10 at line, 1/5 (L10 avg 3.7 vs 2.5 line) · Season 12/29 · TOI L10 19.1 · Matchup: WAS 6/32 vs this stat (25.4 allowed per game, 1 = best for the side taken) · Fair +108 from 20 books (no-vig consensus, exchanges count double), edge 5.8%",
     "ctx": {
@@ -19427,9 +19453,9 @@
     "hr": "-120",
     "game": "Stars vs. Capitals",
     "start_et": "Tue 12/15 09:30 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "2 SOG",
     "alt": false,
     "why": "Hit: 4/10 at line, 3/5 (L10 avg 2 vs 1.5 line) · Season 16/30 · TOI L10 17.2 · Matchup: DAL 2/32 vs this stat (24.1 allowed per game, 1 = best for the side taken) · Fair -131 from 15 books (no-vig consensus, exchanges count double), edge 4.1%",
     "ctx": {
@@ -19495,9 +19521,9 @@
     "hr": "+145",
     "game": "Stars vs. Capitals",
     "start_et": "Tue 12/15 09:30 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "4 SOG",
     "alt": false,
     "why": "Hit: 1/10 at line, 1/5 (L10 avg 2.8 vs 1.5 line) · Season 7/30 · TOI L10 20.1 · Matchup: DAL 2/32 vs this stat (24.1 allowed per game, 1 = best for the side taken) · Fair +137 from 17 books (no-vig consensus, exchanges count double), edge 3.3%",
     "ctx": {
@@ -20025,31 +20051,31 @@
  },
  "edge_record": {
   "overall": {
-   "w": 2,
-   "l": 5,
+   "w": 3,
+   "l": 7,
    "p": 0,
-   "pct": 29,
-   "units": -1.85,
-   "pending": 3
+   "pct": 30,
+   "units": -2.65,
+   "pending": 0
   },
   "by_sport": {
    "NHL": {
-    "w": 2,
-    "l": 5,
+    "w": 3,
+    "l": 7,
     "p": 0,
-    "pct": 29,
-    "units": -1.85,
-    "pending": 3
+    "pct": 30,
+    "units": -2.65,
+    "pending": 0
    }
   },
   "by_prop": {
    "NHL SOG": {
-    "w": 1,
-    "l": 2,
+    "w": 2,
+    "l": 4,
     "p": 0,
     "pct": 33,
-    "units": -0.8,
-    "pending": 3
+    "units": -1.6,
+    "pending": 0
    },
    "NHL Assists": {
     "w": 1,
@@ -27595,9 +27621,9 @@
     "hr": "-120",
     "game": "Stars vs. Capitals",
     "start_et": "Tue 12/15 09:30 PM ET",
-    "status": "pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "2 SOG",
     "alt": false,
     "why": "Hit: 4/10 at line, 3/5 (L10 avg 2 vs 1.5 line) · Season 16/30 · TOI L10 17.2 · Matchup: DAL 2/32 vs this stat (24.1 allowed per game, 1 = best for the side taken) · Fair -131 from 15 books (no-vig consensus, exchanges count double), edge 4.1%",
     "ctx": {
@@ -27846,11 +27872,11 @@
     "prop": "Aliaksei Protas Under 1.5 Shots On Goal",
     "pick": "#1 Aliaksei Protas Under 1.5 Shots On Goal",
     "odds": "-120",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "2 SOG",
     "alt": false,
     "rank": 1,
-    "uu": 0,
+    "uu": -1,
     "game": "Stars vs. Capitals",
     "leg": false,
     "img": null,
@@ -27914,10 +27940,10 @@
     "prop": "NHL SOG",
     "pick": "Wyatt Johnston Under 2.5 Shots On Goal",
     "odds": "+120",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "2 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": 1.2,
     "game": "Stars vs. Capitals",
     "leg": false,
     "img": null,
@@ -27960,10 +27986,10 @@
     "prop": "NHL SOG",
     "pick": "Aliaksei Protas Under 1.5 Shots On Goal",
     "odds": "-120",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "2 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Stars vs. Capitals",
     "leg": false,
     "img": null,
@@ -27983,10 +28009,10 @@
     "prop": "NHL SOG",
     "pick": "Cole Hutson Under 1.5 Shots On Goal",
     "odds": "+145",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "4 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Stars vs. Capitals",
     "leg": false,
     "img": null,
@@ -28090,10 +28116,10 @@
     "prop": "NHL SOG",
     "pick": "Boone Jenner Over 1.5 Shots On Goal",
     "odds": "-125",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "1 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Stars vs. Capitals",
     "leg": false,
     "img": null,
@@ -28255,8 +28281,8 @@
     "prop": "NHL +250 leg",
     "pick": "Wyatt Johnston Over 0.5 Points",
     "odds": "-210",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "0 pts",
     "alt": false,
     "fam": "POINTS",
     "img": null,
@@ -28297,11 +28323,11 @@
    "O": {
     "tickets": {
      "w": 1,
-     "l": 1,
+     "l": 3,
      "p": 0,
-     "pct": 50,
-     "units": 0.1,
-     "pending": 4
+     "pct": 25,
+     "units": -1.9,
+     "pending": 2
     },
     "legs": {
      "w": 0,
@@ -28314,12 +28340,12 @@
    },
    "E": {
     "tickets": {
-     "w": 2,
-     "l": 5,
+     "w": 3,
+     "l": 7,
      "p": 0,
-     "pct": 29,
-     "units": -1.85,
-     "pending": 3
+     "pct": 30,
+     "units": -2.65,
+     "pending": 0
     },
     "legs": {
      "w": 0,
@@ -28382,12 +28408,12 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 12:00 AM ET",
+  "checked_et": "2026-12-16 12:30 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-16 12:00 AM ET",
+  "built": "2026-12-16 12:30 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
