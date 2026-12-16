@@ -3,6 +3,7 @@
 // Tracking only: nothing here is a pick. Each day's sides are also saved, so trends can later be split by rest, injuries and form.
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { canon, nameKey } from "./shared.js";
+import { updatePlays } from "./playline.mjs";
 
 const readJson = (f, d) => { try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d; } catch { return d; } };
 const writeJson = (f, v) => { mkdirSync(f.slice(0, f.lastIndexOf("/")), { recursive: true }); writeFileSync(f, JSON.stringify(v) + "\n"); };
@@ -163,7 +164,7 @@ function splitsOf(days, stateDir, sport) {
  * injFor(sport) gives the morning injury list; records(sport, players) gives { team: [W, L, OTL, rank, of] } before today.
  */
 /** Bumped when the file's shape or rules change, so the next run rebuilds it at once. */
-export const TEAMS_V = 2;
+export const TEAMS_V = 3;
 
 export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFor, records, log }) {
   const out = { v: TEAMS_V, updated: now.toISOString(), date: today, note: "Tracking only. No team line here is a pick.", sports: {} };
@@ -245,6 +246,10 @@ export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFo
     if (m && m[1] < today) unlinkSync(`${stateDir}/teams/${f}`);
   }
   writeJson(`${stateDir}/teams/days/${today}.json`, saveDay);
+  try {
+    const book = updatePlays({ parlayDir, today, now, sports: out.sports, log });
+    out.plays = { rule: book.rule, record: book.record };
+  } catch (e) { log?.(`  play line: ${e.message}`); }
   writeJson(`${parlayDir}/teams.json`, out);
   return out;
 }
