@@ -1,4 +1,4 @@
-# One-off check of the free sources MLB and WNBA grading would read. Prints only; writes nothing.
+# One-off check of the WNBA game log feed. Prints only; writes nothing.
 name: Check grading sources
 on:
   workflow_dispatch:
