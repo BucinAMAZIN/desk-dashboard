@@ -100,6 +100,48 @@
      "legacy": false,
      "product": "plus100"
     }
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-16|edge|nba|1a|20261216-GSW-IND:GSW:SPREAD:GSW:-8.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NBA Spread",
+    "pick": "GSW -8.5",
+    "odds": "+300",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Pacers vs. Warriors",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Spread"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-16|edge|nba|2a|20261216-LAL-MIN:Rudy Gobert:REBOUNDS:over:11.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NBA Rebounds",
+    "pick": "Rudy Gobert Over 11.5 Rebounds",
+    "odds": "+125",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Timberwolves vs. Lakers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Rebounds"
    }
   ],
   "summary": {
@@ -128,7 +170,7 @@
      "p": 0,
      "pct": 0,
      "units": -1,
-     "pending": 0
+     "pending": 2
     },
     "legs": {
      "w": 0,
@@ -178,7 +220,7 @@
    "p": 0,
    "pct": 0,
    "units": -1,
-   "pending": 0
+   "pending": 2
   },
   "by_sport": {
    "NHL": {
@@ -188,6 +230,14 @@
     "pct": 0,
     "units": -1,
     "pending": 0
+   },
+   "NBA": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": 0,
+    "units": 0,
+    "pending": 2
    }
   },
   "by_prop": {
@@ -198,6 +248,22 @@
     "pct": 0,
     "units": -1,
     "pending": 0
+   },
+   "NBA Spread": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": 0,
+    "units": 0,
+    "pending": 1
+   },
+   "NBA Rebounds": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": 0,
+    "units": 0,
+    "pending": 1
    }
   }
  },
@@ -310,82 +376,120 @@
   "date": "2026-12-16",
   "picks": [
    {
-    "sport": "NHL",
-    "pick": "James Hagens Over 2.5 Shots On Goal",
-    "odds": "+230",
-    "hr": "+230",
-    "game": "Bruins vs. Panthers",
-    "start_et": "Tue 12/15 07:00 PM ET",
-    "status": "Loss",
-    "res": "L",
-    "stat": "1 SOG",
+    "sport": "NBA",
+    "pick": "GSW -8.5",
+    "odds": "+300",
+    "hr": "+300",
+    "game": "Pacers vs. Warriors",
+    "start_et": "Wed 12/16 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
     "alt": true,
-    "why": "Hit: 5/10 at line, 2/5 (L10 avg 2.1 vs 2.5 line) · Season 9/24 · TOI L10 13.4 · Matchup: FLA 23/32 vs this stat (26 allowed per game, 1 = best for the side taken) · Fair +214 from 4 books (no-vig consensus, exchanges count double), edge 5.2%",
+    "why": "Fair +272 from 11 books (no-vig consensus, exchanges count double), edge 7.6%",
     "ctx": {
-     "game": "Bruins vs. Panthers",
-     "team": "BOS",
-     "opp": "FLA",
-     "away": "FLA",
-     "home": "BOS",
-     "start_et": "Tue 12/15 07:00 PM ET",
+     "game": "Pacers vs. Warriors",
+     "team": "GSW",
+     "opp": "IND",
+     "away": "GSW",
+     "home": "IND",
+     "start_et": "Wed 12/16 07:00 PM ET"
+    },
+    "hr_sid": "2339864937752560003",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2339864937752560003",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "edge": 0.0759,
+    "fair": "+272",
+    "grade": "B",
+    "edge_single": true
+   },
+   {
+    "sport": "NBA",
+    "pick": "Rudy Gobert Over 11.5 Rebounds",
+    "odds": "+125",
+    "hr": "+125",
+    "game": "Timberwolves vs. Lakers",
+    "start_et": "Wed 12/16 09:30 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 3/10 at line, 3/5 (L10 avg 9.3 vs 11.5 line) · Season 9/25 · Minutes L5 36/35/36/32/29 · Matchup: LAL 25/30 vs this stat (5.1 allowed per player with 20+ min, 1 = best for the side taken) · Fair +115 from 5 books (no-vig consensus, exchanges count double), edge 4.8%",
+    "ctx": {
+     "game": "Timberwolves vs. Lakers",
+     "team": "MIN",
+     "opp": "LAL",
+     "away": "LAL",
+     "home": "MIN",
+     "start_et": "Wed 12/16 09:30 PM ET",
      "opp_rank": {
-      "rank": 23,
-      "of": 32,
-      "pg": 26,
-      "gp": 31,
-      "src": "NHL box scores",
+      "rank": 25,
+      "of": 30,
+      "pg": 5.1,
+      "gp": 25,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
       "scale": "1 = best matchup for the side taken"
      },
      "l10": {
-      "hits": 5,
+      "hits": 3,
       "n": 10,
-      "l5_hits": 2,
+      "l5_hits": 3,
       "l5_n": 5,
       "season_hits": 9,
-      "season_n": 24,
-      "avg": 2.1
+      "season_n": 25,
+      "avg": 9.3
      }
     },
-    "hr_sid": "1906107613278503332",
-    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1906107613278503332",
+    "hr_sid": "6087040369896325522",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6087040369896325522",
     "link_status": "linked",
     "dk": {
      "na": true
     },
     "watch": [
-     "Teammates out: David Pastrnak, Elias Lindholm, Nikita Zadorov (+1 day-to-day)"
+     "Teammates out: Anthony Edwards, Donte DiVincenzo (+3 day-to-day)"
     ],
-    "trend": "Shots On Goal steady: 2.1 a game in his last 10, against 1.9 in the 14 before. Ice time 13:10 then 13:22.",
+    "trend": "Rebounds down: 9.3 a game in his last 10, was 10.9 in the 15 before. Why: minutes 29.3 to 32, 13.4 to 10.5 rebounds per 36 min.",
     "watch_inj": [
      {
-      "name": "David Pastrnak",
-      "status": "IR",
-      "part": "Undisclosed"
+      "name": "Anthony Edwards",
+      "status": "Out",
+      "part": "Knee"
      },
      {
-      "name": "Elias Lindholm",
-      "status": "IR",
-      "part": "Upper Body"
+      "name": "Donte DiVincenzo",
+      "status": "Out",
+      "part": "Achilles",
+      "notes": "Surgery"
      },
      {
-      "name": "Nikita Zadorov",
-      "status": "IR",
-      "part": "Forearm",
-      "notes": "Fracture"
+      "name": "Jaylen Clark",
+      "status": "GTD",
+      "part": "Hamstring",
+      "notes": "Strain"
      },
      {
-      "name": "Hampus Lindholm",
-      "status": "DTD",
-      "part": "Undisclosed"
+      "name": "Joan Beringer",
+      "status": "GTD",
+      "part": "Knee",
+      "notes": "Sprain"
+     },
+     {
+      "name": "Terrence Shannon Jr.",
+      "status": "GTD",
+      "part": "Wrist",
+      "notes": "Bruise"
      }
     ],
-    "watch_inj_at": "2026-12-15T11:00:44.107Z",
-    "edge": 0.0516,
-    "fair": "+214",
-    "grade": "B",
-    "edge_single": true,
-    "sog_l10": 2.1,
-    "sog_agree": false
+    "watch_inj_at": "2026-12-16T11:00:46.901Z",
+    "edge": 0.0475,
+    "fair": "+115",
+    "grade": "C",
+    "edge_single": true
    }
   ]
  },
@@ -419,310 +523,11 @@
   "sports": {
    "NBA": {
     "potd": null,
-    "parlay": {
-     "pick": "2-leg",
-     "odds": "+103",
-     "game": "",
-     "status": "Loss",
-     "desc": "2-leg +103 — Loss",
-     "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
-     "legs": [
-      {
-       "sport": "NBA",
-       "pick": "Christian Braun Over 1.5 Assists",
-       "odds": "-240",
-       "hr": "-240",
-       "game": "Trail Blazers vs. Nuggets",
-       "start_et": "Tue 12/15 11:00 PM ET",
-       "status": "Loss",
-       "res": "L",
-       "stat": "1 ast",
-       "alt": true,
-       "why": "Hit: 10/10 at line, 5/5 (L10 avg 3 vs 1.5 line) · Season 18/22 · Minutes L5 29/30/34/34/31 · Matchup: POR 28/30 vs this stat (3 allowed per player with 20+ min, 1 = best for the side taken) · Fair -193 from 4 books (no-vig consensus, exchanges count double), edge -6.7%",
-       "ctx": {
-        "game": "Trail Blazers vs. Nuggets",
-        "team": "DEN",
-        "opp": "POR",
-        "away": "DEN",
-        "home": "POR",
-        "start_et": "Tue 12/15 11:00 PM ET",
-        "opp_rank": {
-         "rank": 28,
-         "of": 30,
-         "pg": 3,
-         "gp": 25,
-         "src": "ESPN game logs, per player with 20+ minutes",
-         "per": "player",
-         "scale": "1 = best matchup for the side taken"
-        },
-        "l10": {
-         "hits": 10,
-         "n": 10,
-         "l5_hits": 5,
-         "l5_n": 5,
-         "season_hits": 18,
-         "season_n": 22,
-         "avg": 3
-        }
-       },
-       "hr_sid": "5991856929052426630",
-       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5991856929052426630",
-       "link_status": "linked",
-       "dk": {
-        "na": true
-       },
-       "gkey": "NBA:401910116",
-       "espn_event": "401910116",
-       "watch": [
-        "Teammates out: Spencer Jones"
-       ],
-       "trend": "Assists up: 3 a game in his last 10, was 2.3 in the 12 before. Why: not minutes, which held about the same (33.7 to 32.3); he's doing more with it (2.5 to 3.3 assists per 36 min).",
-       "watch_inj": [
-        {
-         "name": "Spencer Jones",
-         "status": "Out",
-         "part": "Thumb",
-         "notes": "Sprain"
-        }
-       ],
-       "watch_inj_at": "2026-12-15T11:00:39.450Z"
-      },
-      {
-       "sport": "NBA",
-       "pick": "Stephon Castle Over 14.5 Points",
-       "odds": "-230",
-       "hr": "-230",
-       "game": "Cavaliers vs. Spurs",
-       "start_et": "Tue 12/15 08:00 PM ET",
-       "status": "Win",
-       "res": "W",
-       "stat": "23 pts",
-       "alt": true,
-       "why": "Hit: 9/10 at line, 4/5 (L10 avg 20.3 vs 14.5 line) · Season 19/26 · Minutes L5 40/36/32/34/36 · Matchup: CLE 9/30 vs this stat (15.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair -193 from 2 books (no-vig consensus, exchanges count double), edge -5.5%",
-       "ctx": {
-        "game": "Cavaliers vs. Spurs",
-        "team": "SAS",
-        "opp": "CLE",
-        "away": "SAS",
-        "home": "CLE",
-        "start_et": "Tue 12/15 08:00 PM ET",
-        "opp_rank": {
-         "rank": 9,
-         "of": 30,
-         "pg": 15.5,
-         "gp": 25,
-         "src": "ESPN game logs, per player with 20+ minutes",
-         "per": "player",
-         "scale": "1 = best matchup for the side taken"
-        },
-        "l10": {
-         "hits": 9,
-         "n": 10,
-         "l5_hits": 4,
-         "l5_n": 5,
-         "season_hits": 19,
-         "season_n": 26,
-         "avg": 20.3
-        }
-       },
-       "hr_sid": "1542637183991677362",
-       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1542637183991677362",
-       "link_status": "linked",
-       "dk": {
-        "na": true
-       },
-       "gkey": "NBA:401910115",
-       "espn_event": "401910115",
-       "watch": [
-        "Teammates out: De'Aaron Fox, Jayden Quaintance, Keldon Johnson, Luke Kornet (+1 day-to-day)"
-       ],
-       "trend": "Points up: 20.3 a game in his last 10, was 15.7 in the 16 before. Why: both more minutes (29.5 to 34.5) and more per minute (19.1 to 21.2 points per 36 min).",
-       "watch_inj": [
-        {
-         "name": "De'Aaron Fox",
-         "status": "Out",
-         "part": "Hamstring",
-         "notes": "Strain"
-        },
-        {
-         "name": "Jayden Quaintance",
-         "status": "Out",
-         "part": "Knee",
-         "notes": "Surgery"
-        },
-        {
-         "name": "Keldon Johnson",
-         "status": "Out",
-         "part": "Hamstring",
-         "notes": "Strain"
-        },
-        {
-         "name": "Luke Kornet",
-         "status": "Out",
-         "part": "Personal"
-        },
-        {
-         "name": "Dylan Harper",
-         "status": "GTD",
-         "part": "Ankle",
-         "notes": "Soreness"
-        }
-       ],
-       "watch_inj_at": "2026-12-15T11:00:39.450Z"
-      }
-     ]
-    }
+    "parlay": null
    },
    "NHL": {
     "potd": null,
-    "parlay": {
-     "pick": "2-leg",
-     "odds": "+105",
-     "game": "",
-     "status": "Loss",
-     "desc": "2-leg +105 — Loss",
-     "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
-     "legs": [
-      {
-       "sport": "NHL",
-       "pick": "Zach Whitecloud Over 0.5 Shots On Goal",
-       "odds": "-275",
-       "hr": "-275",
-       "game": "Sabres vs. Flames",
-       "start_et": "Tue 12/15 07:00 PM ET",
-       "status": "Win",
-       "res": "W",
-       "stat": "1 SOG",
-       "alt": true,
-       "why": "Hit: 9/10 at line, 5/5 (L10 avg 1.4 vs 0.5 line) · Season 25/34 · TOI L10 21.8 · Matchup: BUF 15/32 vs this stat (28 allowed per game, 1 = best for the side taken)",
-       "ctx": {
-        "game": "Sabres vs. Flames",
-        "team": "CGY",
-        "opp": "BUF",
-        "away": "CGY",
-        "home": "BUF",
-        "start_et": "Tue 12/15 07:00 PM ET",
-        "opp_rank": {
-         "rank": 15,
-         "of": 32,
-         "pg": 28,
-         "gp": 31,
-         "src": "NHL box scores",
-         "scale": "1 = best matchup for the side taken"
-        },
-        "l10": {
-         "hits": 9,
-         "n": 10,
-         "l5_hits": 5,
-         "l5_n": 5,
-         "season_hits": 25,
-         "season_n": 34,
-         "avg": 1.4
-        }
-       },
-       "hr_sid": "3781066066753618342",
-       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3781066066753618342",
-       "link_status": "linked",
-       "dk": {
-        "na": true
-       },
-       "watch": [
-        "Teammates out: Brennan Othmann, Jonathan Huberdeau, Kevin Bahl"
-       ],
-       "trend": "Shots On Goal up: 1.4 a game in his last 10, was 0.9 in the 20 before. Why: not ice time, which held about the same (21:10 to 21:51); he's doing more with it (0.9 to 1.3 shots on goal per 20 min).",
-       "watch_inj": [
-        {
-         "name": "Brennan Othmann",
-         "status": "IR",
-         "part": "Upper Body"
-        },
-        {
-         "name": "Jonathan Huberdeau",
-         "status": "IR",
-         "part": "Hip",
-         "notes": "Surgery"
-        },
-        {
-         "name": "Kevin Bahl",
-         "status": "IR",
-         "part": "Lower Body"
-        }
-       ],
-       "watch_inj_at": "2026-12-15T11:00:44.107Z"
-      },
-      {
-       "sport": "NHL",
-       "pick": "Mathew Barzal Over 1.5 Shots On Goal",
-       "odds": "-200",
-       "hr": "-200",
-       "game": "Mammoth vs. Islanders",
-       "start_et": "Tue 12/15 09:00 PM ET",
-       "status": "Loss",
-       "res": "L",
-       "stat": "0 SOG",
-       "alt": true,
-       "why": "Hit: 9/10 at line, 4/5 (L10 avg 2.6 vs 1.5 line) · Season 12/14 · TOI L10 18.5 · Matchup: UTA 19/32 vs this stat (26.3 allowed per game, 1 = best for the side taken) · Fair -150 from 9 books (no-vig consensus, exchanges count double), edge -10.0%",
-       "ctx": {
-        "game": "Mammoth vs. Islanders",
-        "team": "NYI",
-        "opp": "UTA",
-        "away": "NYI",
-        "home": "UTA",
-        "start_et": "Tue 12/15 09:00 PM ET",
-        "opp_rank": {
-         "rank": 19,
-         "of": 32,
-         "pg": 26.3,
-         "gp": 32,
-         "src": "NHL box scores",
-         "scale": "1 = best matchup for the side taken"
-        },
-        "l10": {
-         "hits": 9,
-         "n": 10,
-         "l5_hits": 4,
-         "l5_n": 5,
-         "season_hits": 12,
-         "season_n": 14,
-         "avg": 2.6
-        }
-       },
-       "hr_sid": "7072060604363702665",
-       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7072060604363702665",
-       "link_status": "linked",
-       "dk": {
-        "na": true
-       },
-       "watch": [
-        "Teammates out: Ryan Pulock, Alexander Romanov, Anthony Duclair, Kyle Palmieri"
-       ],
-       "watch_inj": [
-        {
-         "name": "Ryan Pulock",
-         "status": "Out",
-         "part": "Shoulder"
-        },
-        {
-         "name": "Alexander Romanov",
-         "status": "IR",
-         "part": "Knee",
-         "notes": "Surgery"
-        },
-        {
-         "name": "Anthony Duclair",
-         "status": "IR",
-         "part": "Lower Body"
-        },
-        {
-         "name": "Kyle Palmieri",
-         "status": "IR",
-         "part": "Lower Body"
-        }
-       ],
-       "watch_inj_at": "2026-12-15T11:00:44.107Z"
-      }
-     ]
-    }
+    "parlay": null
    }
   },
   "date": "2026-12-16",
@@ -733,14 +538,14 @@
    "NHL": "none_qualified"
   },
   "collector": {
-   "built": "2026-12-15T17:33:26.563Z",
-   "tickets": "2026-12-15T17:33:26.563Z",
+   "built": "2026-12-16T12:00:31.144Z",
+   "tickets": null,
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797420625.137,
+ "generated": 1797422431.144,
  "player_status": {
-  "built": "2026-12-16 6:30 AM ET",
+  "built": "2026-12-16 7:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -937,7 +742,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 6:30 AM ET",
+  "checked_et": "2026-12-16 7:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
