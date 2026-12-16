@@ -142,6 +142,198 @@
     "img": null,
     "sub": "",
     "fam": "Rebounds"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-16|plus100|nba|1a|20261216-NYK-NOP:Saddiq Bey:REBOUNDS:over:2.5+20261216-WAS-BOS:Kyshawn George:ASSISTS:over:2.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NBA parlay",
+    "pick": "2-leg",
+    "odds": "+101",
+    "res": "",
+    "stat": "—",
+    "sub": "Saddiq Bey Over 2.5 Rebounds + Kyshawn George Over 2.5 Assists",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": 0,
+    "legs": [
+     {
+      "pick": "Saddiq Bey Over 2.5 Rebounds",
+      "result": null,
+      "stat": ""
+     },
+     {
+      "pick": "Kyshawn George Over 2.5 Assists",
+      "result": null,
+      "stat": ""
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "prop": "+250",
+    "pick": "+250 3-leg #1",
+    "odds": "+201",
+    "res": "",
+    "stat": "—",
+    "alt": true,
+    "leg": false,
+    "img": null,
+    "sub": "Grayson Allen Over 9.5 Points + Brandin Podziemski Over 1.5 Threes + Terrence Shannon Over 9.5 Points",
+    "fam": "Parlay",
+    "uu": 0
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#0",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Grayson Allen Over 9.5 Points",
+    "odds": "-275",
+    "res": "",
+    "stat": "—",
+    "alt": true,
+    "fam": "POINTS",
+    "img": null,
+    "sub": "",
+    "gm": "Hornets vs. Clippers"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#1",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Brandin Podziemski Over 1.5 Threes",
+    "odds": "-190",
+    "res": "",
+    "stat": "—",
+    "alt": true,
+    "fam": "3PM",
+    "img": null,
+    "sub": "",
+    "gm": "Pacers vs. Warriors"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#2",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Terrence Shannon Over 9.5 Points",
+    "odds": "-225",
+    "res": "",
+    "stat": "—",
+    "alt": true,
+    "fam": "POINTS",
+    "img": null,
+    "sub": "",
+    "gm": "Timberwolves vs. Lakers"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-16|plus100|nhl|1a|20261216-SJS-VGK:Will Smith:SHOTS_ON_GOAL:over:1.5+20261216-NYI-COL:Mathew Barzal:SHOTS_ON_GOAL:over:1.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NHL parlay",
+    "pick": "2-leg",
+    "odds": "+106",
+    "res": "",
+    "stat": "—",
+    "sub": "Will Smith Over 1.5 Shots On Goal + Mathew Barzal Over 1.5 Shots On Goal",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": 0,
+    "legs": [
+     {
+      "pick": "Will Smith Over 1.5 Shots On Goal",
+      "result": null,
+      "stat": ""
+     },
+     {
+      "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+      "result": null,
+      "stat": ""
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
    }
   ],
   "summary": {
@@ -152,7 +344,7 @@
      "p": 0,
      "pct": 0,
      "units": -2,
-     "pending": 0
+     "pending": 3
     },
     "legs": {
      "w": 0,
@@ -496,15 +688,238 @@
  "safe250": {
   "date": "2026-12-16",
   "label": "+250",
-  "sports": {},
-  "availability": {
+  "sports": {
    "NBA": {
-    "available": false,
-    "reason": "No +250 ticket passed every check today (0 legs passed on their own)."
-   },
+    "sport": "NBA",
+    "n": 3,
+    "id": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "odds": "+201",
+    "posted": "10:00 AM ET",
+    "rule": "collector-plus250-v1",
+    "odds_window": [
+     3,
+     4.25
+    ],
+    "max_legs": 4,
+    "locked": true,
+    "status": "Pending",
+    "legs": [
+     {
+      "sport": "NBA",
+      "pick": "Grayson Allen Over 9.5 Points",
+      "odds": "-275",
+      "hr": "-275",
+      "game": "Hornets vs. Clippers",
+      "start_et": "Wed 12/16 07:00 PM ET",
+      "status": "Pending",
+      "res": "",
+      "stat": "",
+      "alt": true,
+      "why": "Hit: 10/10 at line, 5/5 (L10 avg 14.4 vs 9.5 line) · Season 17/20 · Minutes L5 29/27/34/35/27 · Matchup: LAC 3/30 vs this stat (16 allowed per player with 20+ min, 1 = best for the side taken) · Fair -211 from 2 books (no-vig consensus, exchanges count double), edge -7.4%",
+      "ctx": {
+       "game": "Hornets vs. Clippers",
+       "team": "CHA",
+       "opp": "LAC",
+       "away": "LAC",
+       "home": "CHA",
+       "start_et": "Wed 12/16 07:00 PM ET",
+       "opp_rank": {
+        "rank": 3,
+        "of": 30,
+        "pg": 16,
+        "gp": 24,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 10,
+        "n": 10,
+        "l5_hits": 5,
+        "l5_n": 5,
+        "season_hits": 17,
+        "season_n": 20,
+        "avg": 14.4
+       }
+      },
+      "hr_sid": "5681512551400210834",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5681512551400210834",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "watch": [
+       "Teammates out: Kon Knueppel"
+      ],
+      "trend": "Points steady: 14.4 a game in his last 10, against 14.1 in the 10 before. Minutes 26 then 29.7.",
+      "watch_inj": [
+       {
+        "name": "Kon Knueppel",
+        "status": "Out",
+        "part": "Hamstring",
+        "notes": "Strain"
+       }
+      ],
+      "watch_inj_at": "2026-12-16T11:00:46.901Z"
+     },
+     {
+      "sport": "NBA",
+      "pick": "Brandin Podziemski Over 1.5 Threes",
+      "odds": "-190",
+      "hr": "-190",
+      "game": "Pacers vs. Warriors",
+      "start_et": "Wed 12/16 07:00 PM ET",
+      "status": "Pending",
+      "res": "",
+      "stat": "",
+      "alt": true,
+      "why": "Hit: 8/10 at line, 4/5 (L10 avg 2.9 vs 1.5 line) · Season 19/23 · Minutes L5 30/37/33/37/36 · Matchup: IND 9/30 vs this stat (1.9 allowed per player with 20+ min, 1 = best for the side taken) · Fair -168 from 6 books (no-vig consensus, exchanges count double), edge -4.4%",
+      "ctx": {
+       "game": "Pacers vs. Warriors",
+       "team": "GSW",
+       "opp": "IND",
+       "away": "GSW",
+       "home": "IND",
+       "start_et": "Wed 12/16 07:00 PM ET",
+       "opp_rank": {
+        "rank": 9,
+        "of": 30,
+        "pg": 1.9,
+        "gp": 25,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 8,
+        "n": 10,
+        "l5_hits": 4,
+        "l5_n": 5,
+        "season_hits": 19,
+        "season_n": 23,
+        "avg": 2.9
+       }
+      },
+      "hr_sid": "3637665910201909643",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/3637665910201909643",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "watch": [
+       "Teammates out: Jimmy Butler III, Kristaps Porziņģis, Moses Moody (+1 day-to-day)"
+      ],
+      "trend": "Threes steady: 2.9 a game in his last 10, against 2.6 in the 13 before. Minutes 32 then 34.4.",
+      "watch_inj": [
+       {
+        "name": "Jimmy Butler III",
+        "status": "Out",
+        "part": "Knee",
+        "notes": "Surgery"
+       },
+       {
+        "name": "Kristaps Porziņģis",
+        "status": "Out",
+        "part": "Undisclosed"
+       },
+       {
+        "name": "Moses Moody",
+        "status": "Out",
+        "part": "Knee",
+        "notes": "Surgery"
+       },
+       {
+        "name": "Draymond Green",
+        "status": "GTD",
+        "part": "Shoulder"
+       }
+      ],
+      "watch_inj_at": "2026-12-16T11:00:46.901Z"
+     },
+     {
+      "sport": "NBA",
+      "pick": "Terrence Shannon Over 9.5 Points",
+      "odds": "-225",
+      "hr": "-225",
+      "game": "Timberwolves vs. Lakers",
+      "start_et": "Wed 12/16 09:30 PM ET",
+      "status": "Pending",
+      "res": "",
+      "stat": "",
+      "alt": true,
+      "why": "Hit: 9/10 at line, 5/5 (L10 avg 14.5 vs 9.5 line) · Season 18/22 · Minutes L5 24/36/30/29/30 · Matchup: LAL 16/30 vs this stat (15.3 allowed per player with 20+ min, 1 = best for the side taken) · Sleeper lists GTD (Wrist)",
+      "ctx": {
+       "game": "Timberwolves vs. Lakers",
+       "team": "MIN",
+       "opp": "LAL",
+       "away": "LAL",
+       "home": "MIN",
+       "start_et": "Wed 12/16 09:30 PM ET",
+       "opp_rank": {
+        "rank": 16,
+        "of": 30,
+        "pg": 15.3,
+        "gp": 25,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 9,
+        "n": 10,
+        "l5_hits": 5,
+        "l5_n": 5,
+        "season_hits": 18,
+        "season_n": 22,
+        "avg": 14.5
+       }
+      },
+      "hr_sid": "917929020922921371",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/917929020922921371",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "watch": [
+       "Teammates out: Anthony Edwards, Donte DiVincenzo (+2 day-to-day)"
+      ],
+      "trend": "Points up: 14.5 a game in his last 10, was 12.9 in the 12 before. Why: mostly more minutes (22.8 to 27); his rate per minute held about the same.",
+      "watch_inj": [
+       {
+        "name": "Anthony Edwards",
+        "status": "Out",
+        "part": "Knee"
+       },
+       {
+        "name": "Donte DiVincenzo",
+        "status": "Out",
+        "part": "Achilles",
+        "notes": "Surgery"
+       },
+       {
+        "name": "Jaylen Clark",
+        "status": "GTD",
+        "part": "Hamstring",
+        "notes": "Strain"
+       },
+       {
+        "name": "Joan Beringer",
+        "status": "GTD",
+        "part": "Knee",
+        "notes": "Sprain"
+       }
+      ],
+      "watch_inj_at": "2026-12-16T11:00:46.901Z"
+     }
+    ]
+   }
+  },
+  "availability": {
    "NHL": {
     "available": false,
-    "reason": "No +250 ticket passed every check today (2 legs passed on their own)."
+    "reason": "No +250 ticket passed every check today (0 legs passed on their own)."
    }
   },
   "notes": {},
@@ -523,11 +938,306 @@
   "sports": {
    "NBA": {
     "potd": null,
-    "parlay": null
+    "parlay": {
+     "pick": "2-leg",
+     "odds": "+101",
+     "game": "",
+     "status": "Pending",
+     "desc": "2-leg +101 — Pending",
+     "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
+     "legs": [
+      {
+       "sport": "NBA",
+       "pick": "Saddiq Bey Over 2.5 Rebounds",
+       "odds": "-170",
+       "hr": "-170",
+       "game": "Pelicans vs. Knicks",
+       "start_et": "Wed 12/16 08:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 10/10 at line, 5/5 (L10 avg 4.2 vs 2.5 line) · Season 24/27 · Minutes L5 23/16/32/27/32 · Matchup: NYK 15/30 vs this stat (5.4 allowed per player with 20+ min, 1 = best for the side taken) · Fair -114 from 1 books (no-vig consensus, exchanges count double), edge -15.4%",
+       "ctx": {
+        "game": "Pelicans vs. Knicks",
+        "team": "NOP",
+        "opp": "NYK",
+        "away": "NYK",
+        "home": "NOP",
+        "start_et": "Wed 12/16 08:00 PM ET",
+        "opp_rank": {
+         "rank": 15,
+         "of": 30,
+         "pg": 5.4,
+         "gp": 26,
+         "src": "ESPN game logs, per player with 20+ minutes",
+         "per": "player",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 10,
+         "n": 10,
+         "l5_hits": 5,
+         "l5_n": 5,
+         "season_hits": 24,
+         "season_n": 27,
+         "avg": 4.2
+        }
+       },
+       "hr_sid": "6451315845705630094",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/6451315845705630094",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Minutes down: 23.7 a game in his last 3, was 30.9",
+        "Teammates out: Bennedict Mathurin, Karlo Matković"
+       ],
+       "trend": "Rebounds steady: 4.2 a game in his last 10, against 4.5 in the 17 before. Minutes 30 then 28.7; shots taken 12.6 to 10.4 a game.",
+       "watch_inj": [
+        {
+         "name": "Bennedict Mathurin",
+         "status": "Out",
+         "part": "Foot",
+         "notes": "Plantar Fasciitis"
+        },
+        {
+         "name": "Karlo Matković",
+         "status": "Out",
+         "part": "Achilles",
+         "notes": "Soreness"
+        }
+       ],
+       "watch_inj_at": "2026-12-16T11:00:46.901Z"
+      },
+      {
+       "sport": "NBA",
+       "pick": "Kyshawn George Over 2.5 Assists",
+       "odds": "-375",
+       "hr": "-375",
+       "game": "Celtics vs. Wizards",
+       "start_et": "Wed 12/16 07:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 10/10 at line, 5/5 (L10 avg 4.5 vs 2.5 line) · Season 23/26 · Minutes L5 31/33/36/38/30 · Matchup: BOS 26/30 vs this stat (3.3 allowed per player with 20+ min, 1 = best for the side taken)",
+       "ctx": {
+        "game": "Celtics vs. Wizards",
+        "team": "WAS",
+        "opp": "BOS",
+        "away": "WAS",
+        "home": "BOS",
+        "start_et": "Wed 12/16 07:00 PM ET",
+        "opp_rank": {
+         "rank": 26,
+         "of": 30,
+         "pg": 3.3,
+         "gp": 27,
+         "src": "ESPN game logs, per player with 20+ minutes",
+         "per": "player",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 10,
+         "n": 10,
+         "l5_hits": 5,
+         "l5_n": 5,
+         "season_hits": 23,
+         "season_n": 26,
+         "avg": 4.5
+        }
+       },
+       "hr_sid": "37226185668821395",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/37226185668821395",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Teammates out: Jamir Watkins, Justin Champagnie, Tristan Vukcevic (+1 day-to-day)"
+       ],
+       "trend": "Assists steady: 4.5 a game in his last 10, against 4.4 in the 16 before. Minutes 33.7 then 34.",
+       "watch_inj": [
+        {
+         "name": "Jamir Watkins",
+         "status": "Out",
+         "part": "Knee"
+        },
+        {
+         "name": "Justin Champagnie",
+         "status": "Out",
+         "part": "Foot"
+        },
+        {
+         "name": "Tristan Vukcevic",
+         "status": "Out",
+         "part": "Hip",
+         "notes": "Pinched Nerve"
+        },
+        {
+         "name": "Alex Sarr",
+         "status": "GTD",
+         "part": "Foot"
+        }
+       ],
+       "watch_inj_at": "2026-12-16T11:00:46.901Z"
+      }
+     ]
+    }
    },
    "NHL": {
     "potd": null,
-    "parlay": null
+    "parlay": {
+     "pick": "2-leg",
+     "odds": "+106",
+     "game": "",
+     "status": "Pending",
+     "desc": "2-leg +106 — Pending",
+     "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
+     "legs": [
+      {
+       "sport": "NHL",
+       "pick": "Will Smith Over 1.5 Shots On Goal",
+       "odds": "-230",
+       "hr": "-230",
+       "game": "Golden Knights vs. Sharks",
+       "start_et": "Wed 12/16 10:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 8/10 at line, 5/5 (L10 avg 2.6 vs 1.5 line) · Season 26/37 · TOI L10 16 · Matchup: VGK 23/32 vs this stat (26.1 allowed per game, 1 = best for the side taken) · Fair -149 from 6 books (no-vig consensus, exchanges count double), edge -14.2%",
+       "ctx": {
+        "game": "Golden Knights vs. Sharks",
+        "team": "SJS",
+        "opp": "VGK",
+        "away": "SJS",
+        "home": "VGK",
+        "start_et": "Wed 12/16 10:00 PM ET",
+        "opp_rank": {
+         "rank": 23,
+         "of": 32,
+         "pg": 26.1,
+         "gp": 31,
+         "src": "NHL box scores",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 8,
+         "n": 10,
+         "l5_hits": 5,
+         "l5_n": 5,
+         "season_hits": 26,
+         "season_n": 37,
+         "avg": 2.6
+        }
+       },
+       "hr_sid": "2317390966251717010",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2317390966251717010",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Teammates out: Igor Chernyshov, Logan Couture, Quentin Musty"
+       ],
+       "trend": "Shots On Goal up: 2.6 a game in his last 10, was 2.3 in the 20 before. Why: ice time 19:34 to 16:00, 2.3 to 3.2 shots on goal per 20 min.",
+       "watch_inj": [
+        {
+         "name": "Igor Chernyshov",
+         "status": "IR",
+         "part": "Upper Body"
+        },
+        {
+         "name": "Logan Couture",
+         "status": "IR",
+         "part": "Groin"
+        },
+        {
+         "name": "Quentin Musty",
+         "status": "IR",
+         "part": "Upper Body"
+        }
+       ],
+       "watch_inj_at": "2026-12-16T11:01:13.772Z"
+      },
+      {
+       "sport": "NHL",
+       "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+       "odds": "-230",
+       "hr": "-230",
+       "game": "Avalanche vs. Islanders",
+       "start_et": "Wed 12/16 09:00 PM ET",
+       "status": "Pending",
+       "res": "",
+       "stat": "",
+       "alt": true,
+       "why": "Hit: 8/10 at line, 4/5 (L10 avg 2.4 vs 1.5 line) · Season 12/15 · TOI L10 18.5 · Matchup: COL 19/32 vs this stat (26.4 allowed per game, 1 = best for the side taken) · Fair -159 from 8 books (no-vig consensus, exchanges count double), edge -11.9%",
+       "ctx": {
+        "game": "Avalanche vs. Islanders",
+        "team": "NYI",
+        "opp": "COL",
+        "away": "NYI",
+        "home": "COL",
+        "start_et": "Wed 12/16 09:00 PM ET",
+        "opp_rank": {
+         "rank": 19,
+         "of": 32,
+         "pg": 26.4,
+         "gp": 31,
+         "src": "NHL box scores",
+         "scale": "1 = best matchup for the side taken"
+        },
+        "l10": {
+         "hits": 8,
+         "n": 10,
+         "l5_hits": 4,
+         "l5_n": 5,
+         "season_hits": 12,
+         "season_n": 15,
+         "avg": 2.4
+        }
+       },
+       "hr_sid": "1198903691925651875",
+       "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1198903691925651875",
+       "link_status": "linked",
+       "dk": {
+        "na": true
+       },
+       "watch": [
+        "Second night of a back-to-back",
+        "Teammates out: Ryan Pulock, Alexander Romanov, Anthony Duclair, Kyle Palmieri"
+       ],
+       "trend": "Shots On Goal steady: 2.4 a game in his last 10, against 2.6 in the 5 before. Ice time 16:24 then 18:29; power-play points 0.2 to 0.1 a game.",
+       "watch_inj": [
+        {
+         "name": "Ryan Pulock",
+         "status": "Out",
+         "part": "Shoulder"
+        },
+        {
+         "name": "Alexander Romanov",
+         "status": "IR",
+         "part": "Knee",
+         "notes": "Surgery"
+        },
+        {
+         "name": "Anthony Duclair",
+         "status": "IR",
+         "part": "Lower Body"
+        },
+        {
+         "name": "Kyle Palmieri",
+         "status": "IR",
+         "part": "Lower Body"
+        }
+       ],
+       "watch_inj_at": "2026-12-16T11:01:13.772Z"
+      }
+     ]
+    }
    }
   },
   "date": "2026-12-16",
@@ -539,13 +1249,13 @@
   },
   "collector": {
    "built": "2026-12-16T12:00:31.144Z",
-   "tickets": null,
+   "tickets": "2026-12-16T15:00:34.692Z",
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797431425.466,
+ "generated": 1797433234.692,
  "player_status": {
-  "built": "2026-12-16 9:30 AM ET",
+  "built": "2026-12-16 10:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -608,17 +1318,6 @@
    },
    {
     "sp": "NBA",
-    "team": "Detroit Pistons",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:25 PM ET",
-    "note": "Ankle",
-    "name": "Jalen Duren",
-    "key": "jalen duren"
-   },
-   {
-    "sp": "NBA",
     "team": "Washington Wizards",
     "label": "GTD",
     "raw": "GTD",
@@ -627,6 +1326,17 @@
     "note": "Foot",
     "name": "Alex Sarr",
     "key": "alex sarr"
+   },
+   {
+    "sp": "NBA",
+    "team": "Sacramento Kings",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-15 6:15 PM ET",
+    "note": "Ankle",
+    "name": "Keegan Murray",
+    "key": "keegan murray"
    },
    {
     "sp": "NBA",
@@ -674,14 +1384,14 @@
    },
    {
     "sp": "NBA",
-    "team": "Sacramento Kings",
+    "team": "Detroit Pistons",
     "label": "GTD",
     "raw": "GTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 6:15 PM ET",
+    "posted": "2026-12-15 6:25 PM ET",
     "note": "Ankle",
-    "name": "Keegan Murray",
-    "key": "keegan murray"
+    "name": "Jalen Duren",
+    "key": "jalen duren"
    },
    {
     "sp": "NBA",
@@ -742,7 +1452,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 9:30 AM ET",
+  "checked_et": "2026-12-16 10:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
