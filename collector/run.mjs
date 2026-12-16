@@ -8,7 +8,7 @@ import { loadSport } from "./lib/linemate.mjs";
 import { matchGame } from "./lib/espn.mjs";
 import { makeFeeds } from "./lib/feeds.mjs";
 import { save as saveArchive, pack } from "./lib/archive.mjs";
-import { buildTeams } from "./lib/teams.mjs";
+import { buildTeams, TEAMS_V } from "./lib/teams.mjs";
 import { loadAllowed, oppRank } from "./lib/enrich.mjs";
 import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
@@ -818,7 +818,7 @@ if (!noPicks && day.runs.morning) await buildChains(day);
   const tf = "parlay/teams.json";
   const cur = readJson(tf, null);
   const age = cur?.updated ? now.getTime() - Date.parse(cur.updated) : Infinity;
-  const due = snappedNow || cur?.date !== today || (hour >= 7 && age >= 55 * 60e3) || process.env.COLLECTOR_TEAMS === "1";
+  const due = snappedNow || cur?.date !== today || cur?.v !== TEAMS_V || (hour >= 7 && age >= 55 * 60e3) || process.env.COLLECTOR_TEAMS === "1";
   if (due && process.env.COLLECTOR_NO_TEAMS !== "1" && !dry) {
     try {
       const snaps = {};

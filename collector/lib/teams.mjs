@@ -162,8 +162,11 @@ function splitsOf(days, stateDir, sport) {
  * Writes parlay/teams.json. snaps: { [sport]: packed snapshot } (today's latest Linemate board).
  * injFor(sport) gives the morning injury list; records(sport, players) gives { team: [W, L, OTL, rank, of] } before today.
  */
+/** Bumped when the file's shape or rules change, so the next run rebuilds it at once. */
+export const TEAMS_V = 2;
+
 export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFor, records, log }) {
-  const out = { updated: now.toISOString(), date: today, note: "Tracking only. No team line here is a pick.", sports: {} };
+  const out = { v: TEAMS_V, updated: now.toISOString(), date: today, note: "Tracking only. No team line here is a pick.", sports: {} };
   const slates = readJson(`${stateDir}/teams/slates.json`, {});
   const saveDay = readJson(`${stateDir}/teams/days/${today}.json`, {});
   for (const [sport, snap] of Object.entries(snaps)) {
