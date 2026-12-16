@@ -145,7 +145,15 @@
      "spread": 0.0062,
      "alt": true,
      "oppRank": null,
-     "grade": "B"
+     "grade": "B",
+     "close": {
+      "hrOdds": 425,
+      "fair": 0.1774,
+      "books": 10,
+      "at": "2026-12-16T23:00:38.053Z"
+     },
+     "clv": -0.2905,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1314,7 +1322,15 @@
      "watch": [
       "Teammates out: Ben Sheppard, Johnny Furphy, Quenton Jackson (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -210,
+      "fair": 0.6244,
+      "books": 5,
+      "at": "2026-12-16T23:00:38.053Z"
+     },
+     "clv": -0.0782,
+     "clvLogged": true
     },
     {
      "sport": "nba",
@@ -1603,7 +1619,15 @@
      "watch": [
       "Teammates out: Jamir Watkins, Justin Champagnie, Tristan Vukcevic (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -350,
+      "fair": null,
+      "books": 0,
+      "at": "2026-12-16T23:00:38.053Z"
+     },
+     "clv": null,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1697,7 +1721,15 @@
      "watch": [
       "Teammates out: Kon Knueppel"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -260,
+      "fair": 0.6917,
+      "books": 1,
+      "at": "2026-12-16T23:00:38.053Z"
+     },
+     "clv": -0.0568,
+     "clvLogged": true
     },
     {
      "sport": "nba",
@@ -1793,7 +1825,15 @@
      "watch": [
       "Teammates out: Jimmy Butler III, Kristaps Porziņģis, Moses Moody (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -300,
+      "fair": 0.7016,
+      "books": 2,
+      "at": "2026-12-16T23:00:38.053Z"
+     },
+     "clv": 0.0708,
+     "clvLogged": true
     },
     {
      "sport": "nba",
@@ -2290,7 +2330,8 @@
    "nfl": "2026-12-16T15:00:34.692Z"
   },
   "tickets": "2026-12-16T15:00:34.692Z",
-  "snap13": "2026-12-16T18:00:46.048Z"
+  "snap13": "2026-12-16T18:00:46.048Z",
+  "snap18": "2026-12-16T23:00:38.053Z"
  },
  "status": {
   "potd": {
@@ -2376,6 +2417,58 @@
     "rows": 53,
     "entries": 44,
     "bytes": 12090
+   }
+  },
+  "1800": {
+   "nfl": {
+    "rows": 3522,
+    "entries": 1529,
+    "bytes": 1733526
+   },
+   "nba": {
+    "rows": 4664,
+    "entries": 2856,
+    "bytes": 2492770
+   },
+   "nhl": {
+    "rows": 362,
+    "entries": 329,
+    "bytes": 161705
+   },
+   "ncaaf": {
+    "rows": 1312,
+    "entries": 653,
+    "bytes": 397585
+   },
+   "ncaab": {
+    "rows": 995,
+    "entries": 534,
+    "bytes": 560964
+   },
+   "epl": {
+    "rows": 583,
+    "entries": 516,
+    "bytes": 154170
+   },
+   "laliga": {
+    "rows": 550,
+    "entries": 508,
+    "bytes": 117227
+   },
+   "seriea": {
+    "rows": 606,
+    "entries": 526,
+    "bytes": 161879
+   },
+   "bundesliga": {
+    "rows": 655,
+    "entries": 551,
+    "bytes": 160464
+   },
+   "mls": {
+    "rows": 53,
+    "entries": 44,
+    "bytes": 12089
    }
   },
   "0700": {

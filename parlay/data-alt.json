@@ -555,6 +555,74 @@
     "close_at": "2026-12-16T03:00:26.071Z",
     "close_state": "pregame",
     "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|edge|nba|1a|20261216-GSW-IND:GSW:SPREAD:GSW:-8.5#0",
+    "pick": "GSW -8.5",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "+300",
+    "close_odds": "+425",
+    "posted_line": -8.5,
+    "close_line": -8.5,
+    "clv_pct": -29.05,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nba|1a|20261216-NYK-NOP:Saddiq Bey:REBOUNDS:over:2.5+20261216-WAS-BOS:Kyshawn George:ASSISTS:over:2.5#1",
+    "pick": "Kyshawn George Over 2.5 Assists",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-375",
+    "close_odds": "-350",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": null,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#0",
+    "pick": "Grayson Allen Over 9.5 Points",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-275",
+    "close_odds": "-260",
+    "posted_line": 9.5,
+    "close_line": 9.5,
+    "clv_pct": -5.68,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#1",
+    "pick": "Brandin Podziemski Over 1.5 Threes",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-190",
+    "close_odds": "-300",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": 7.08,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
    }
   ]
  },
@@ -1253,9 +1321,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797460226.95,
+ "generated": 1797462038.053,
  "player_status": {
-  "built": "2026-12-16 5:30 PM ET",
+  "built": "2026-12-16 6:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1452,7 +1520,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 5:30 PM ET",
+  "checked_et": "2026-12-16 6:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
