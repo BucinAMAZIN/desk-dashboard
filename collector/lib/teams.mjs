@@ -149,7 +149,7 @@ function splitsOf(days, stateDir, sport) {
       const s = saved[day.g.games[gi][0]]?.[team];
       if (!s) continue;
       if (s.b2b) add("Second night of a back-to-back, against the spread", res);
-      else if (typeof s.rest === "number" && s.rest >= 2) add("Two or more days of rest, against the spread", res);
+      else if ((typeof s.rest === "number" && s.rest >= 2) || s.restMin >= 2) add("Two or more days of rest, against the spread", res);
       if ((s.outN ?? 0) >= 2) add("Two or more players out, against the spread", res);
       if ((s.hotN ?? 0) >= 2) add("Two or more hot players, against the spread", res);
       if ((s.coldN ?? 0) >= 2) add("Two or more cold players, against the spread", res);
@@ -213,11 +213,17 @@ export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFo
       for (const team of [g.away, g.home]) {
         const last = lastPlayed(team);
         const rest = last ? daysBetween(last, today) - 1 : null;
+        // No game in the days on file: the rest is at least the span on file.
+        const first = Object.keys(played).filter((d) => d < today).sort()[0];
+        const restMin = !last && first ? daysBetween(first, today) : null;
         const out = injured[team] ?? [];
         const f = form[team] ?? { hot: [], cold: [] };
-        sides[team] = { rec: rec?.[team] ?? null, rest: rest != null && rest <= 10 ? rest : null, b2b: rest === 0 ? 1 : 0, last: lastGame(team), out, hot: f.hot, cold: f.cold };
-        (dayRec[g.id] ??= {})[team] = { rest: sides[team].rest, b2b: sides[team].b2b, outN: out.filter((p) => OUT.has(p[1])).length, hotN: f.hot.length, coldN: f.cold.length };
+        sides[team] = { rec: rec?.[team] ?? null, rest: rest != null && rest <= 10 ? rest : null, ...(restMin ? { restMin } : {}), b2b: rest === 0 ? 1 : 0, last: lastGame(team), out, hot: f.hot, cold: f.cold };
+        (dayRec[g.id] ??= {})[team] = { rest: sides[team].rest, restMin, b2b: sides[team].b2b, outN: out.filter((p) => OUT.has(p[1])).length, hotN: f.hot.length, coldN: f.cold.length };
       }
+      // A spread posted for one side only: the other side's line is its mirror, price unknown.
+      const sp = g.lines.sp;
+      if (sp) for (const [a, b] of [[g.away, g.home], [g.home, g.away]]) if (sp[a] && !sp[b]) sp[b] = [-sp[a][0], null];
       return { id: g.id, away: g.away, home: g.home, start: g.start, lines: g.lines, sides };
     });
     const lastDay = days.filter((d) => d.date < today).at(-1);
