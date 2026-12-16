@@ -421,11 +421,23 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": 0.0827,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 4,
+      "stat": "4 SOG",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 125,
+    "at": "2026-12-16T04:00:27.629Z"
    }
   },
   {
@@ -643,11 +655,23 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": 0.0718,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 3,
+      "stat": "3 SOG",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 125,
+    "at": "2026-12-16T04:00:27.629Z"
    }
   },
   {
@@ -1078,11 +1102,23 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": 0.1251,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 ast",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 240,
+    "at": "2026-12-16T04:00:27.629Z"
    }
   },
   {
@@ -1562,7 +1598,7 @@
      "kind": "player",
      "gameId": "20261215-SAS-CLE",
      "feedGame": "20261215-SAS-CLE",
-     "espnGame": null,
+     "espnGame": "401910115",
      "start": "2026-12-16T01:00:00.000+00:00",
      "market": "THREE_POINTS_MADE",
      "side": "over",
@@ -1666,7 +1702,13 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": -0.0443,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 3,
+      "stat": "3 3PM",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     },
     {
      "sport": "nba",
@@ -1863,7 +1905,7 @@
      "kind": "player",
      "gameId": "20261215-SAS-CLE",
      "feedGame": "20261215-SAS-CLE",
-     "espnGame": null,
+     "espnGame": "401910115",
      "start": "2026-12-16T01:00:00.000+00:00",
      "market": "POINTS",
      "side": "over",
@@ -1967,7 +2009,13 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": -0.037,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 23,
+      "stat": "23 pts",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     }
    ],
    "counted": {
@@ -2133,11 +2181,23 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": -0.0982,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 0,
+      "stat": "0 ast",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 110,
+    "at": "2026-12-16T04:00:27.629Z"
    }
   },
   {
@@ -2220,7 +2280,13 @@
       "at": "2026-12-16T00:00:36.656Z"
      },
      "clv": -0.0591,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 pts",
+      "at": "2026-12-16T04:00:27.629Z"
+     }
     },
     {
      "sport": "nhl",
@@ -2400,7 +2466,13 @@
    ],
    "rule": "collector-plus250-v1",
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 235,
+    "at": "2026-12-16T04:00:27.629Z"
    }
   },
   {
@@ -2637,7 +2709,7 @@
   },
   "plus100": {
    "nba": "posted",
-   "nhl": "posted"
+   "nhl": "chain_done"
   },
   "plus250": {
    "nba": "No +250 ticket passed every check today (0 legs passed on their own).",

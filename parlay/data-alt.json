@@ -52,8 +52,8 @@
      },
      {
       "pick": "Stephon Castle Over 14.5 Points",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "23 pts"
      }
     ],
     "display_label": "+100",
@@ -471,9 +471,9 @@
        "hr": "-230",
        "game": "Cavaliers vs. Spurs",
        "start_et": "Tue 12/15 08:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "23 pts",
        "alt": true,
        "why": "Hit: 9/10 at line, 4/5 (L10 avg 20.3 vs 14.5 line) · Season 19/26 · Minutes L5 40/36/32/34/36 · Matchup: CLE 9/30 vs this stat (15.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair -193 from 2 books (no-vig consensus, exchanges count double), edge -5.5%",
        "ctx": {
@@ -508,6 +508,8 @@
        "dk": {
         "na": true
        },
+       "gkey": "NBA:401910115",
+       "espn_event": "401910115",
        "watch": [
         "Teammates out: De'Aaron Fox, Jayden Quaintance, Keldon Johnson, Luke Kornet (+1 day-to-day)"
        ],
@@ -713,9 +715,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797391822.923,
+ "generated": 1797393627.629,
  "player_status": {
-  "built": "2026-12-15 10:30 PM ET",
+  "built": "2026-12-15 11:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -813,7 +815,7 @@
  },
  "late_injury": {
   "date": "2026-12-15",
-  "checked_et": "2026-12-15 10:30 PM ET",
+  "checked_et": "2026-12-15 11:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
