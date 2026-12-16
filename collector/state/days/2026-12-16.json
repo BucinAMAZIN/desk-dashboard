@@ -919,7 +919,15 @@
      "watch": [
       "Teammates out: Dan Vladar, Nikita Grebenkin (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": 240,
+      "fair": 0.3081,
+      "books": 13,
+      "at": "2026-12-16T23:30:26.189Z"
+     },
+     "clv": 0.0784,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -2620,6 +2628,18 @@
     "rows": 34,
     "entries": 13,
     "bytes": 25748
+   }
+  },
+  "1830": {
+   "nba": {
+    "rows": 1831,
+    "entries": 1119,
+    "bytes": 971792
+   },
+   "ncaab": {
+    "rows": 398,
+    "entries": 200,
+    "bytes": 224023
    }
   }
  }
