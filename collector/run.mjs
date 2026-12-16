@@ -1,7 +1,7 @@
 // ParlayBOT collector: one timed run that saves Linemate's whole board, builds the old categories,
 // grades them from the NHL feed, nflverse open data and ESPN player game logs, and writes everything into parlay/data.json in the shapes the app already reads.
 // Usage: node collector/run.mjs [--dry] [--no-picks]
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { MARKETS, SPORTS, dec, american, fmtOdds, hrLink, findPlayer, settle, settleTeam, canon, nameKey } from "./lib/shared.js";
 import { playerCandidates, teamCandidates } from "./lib/edge.mjs";
 import { loadSport } from "./lib/linemate.mjs";
@@ -14,6 +14,8 @@ import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from ".
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
 import { gradeDay } from "./lib/ledger.mjs";
 import { trendOf } from "./lib/trend.mjs";
+import { keepFromAll, keeps } from "./lib/season.mjs";
+import { seasonBackfill, thinForPages } from "./lib/seasonfiles.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -609,6 +611,21 @@ function writeDesk(day, extra = null, set = "main") {
 }
 
 // ---------- main ----------
+// Seasons (Jasen's call, Dec 15, 2026): every saved record carries its season, and only this season and last season are kept.
+if (!dry) {
+  try { seasonBackfill({ parlayDir: "parlay", stateDir: STATE, now, log }); } catch (e) { log(`  seasons: ${e.message}`); }
+  try {
+    // Saved pick days and dated injury lists older than every sport's last season go too.
+    const from = keepFromAll(today);
+    for (const f of existsSync(`${STATE}/days`) ? readdirSync(`${STATE}/days`) : []) if (/^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < from) unlinkSync(`${STATE}/days/${f}`);
+    const inj = `${STATE}/ledger/injuries`;
+    for (const f of existsSync(inj) ? readdirSync(inj) : []) {
+      const m = /^(\d{4}-\d{2}-\d{2})_injuries-([a-z]+)\.json\.gz$/.exec(f);
+      if (m && !keeps(m[2], m[1], today)) unlinkSync(`${inj}/${f}`);
+    }
+  } catch (e) { log(`  seasons prune: ${e.message}`); }
+}
+
 const day = readDay(today);
 const yesterday = etDate(now.getTime() - 24 * 3600e3);
 const prev = readDay(yesterday);
@@ -846,6 +863,8 @@ for (const set of SETS) {
   writeDesk(prev, null, set);
   writeDesk(day, noPicks ? null : await injuryBlock(day, set).catch((e) => (log(`  injury block: ${e.message}`), null)), set);
 }
+// GitHub Pages serves at most 1 GB: thin the oldest dated player files if the site gets near it.
+if (!dry) { try { thinForPages({ log }); } catch (e) { log(`  pages size: ${e.message}`); } }
 writeJson(dayFile(yesterday), prev, 1);
 if (day.runs.morning || day.items.length || Object.keys(day.runs).length) writeJson(dayFile(today), day, 1);
 log(`Done ${now.toISOString()}: ${day.items.length} items today, ${day.items.filter((i) => i.result).length} graded.`);

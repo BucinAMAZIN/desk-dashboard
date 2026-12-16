@@ -5,9 +5,10 @@
 // (home or away, favorite or underdog, over or under). Use the best one with 5+ graded games. It's a play only if that
 // trend hits 60% or more and beats what the price needs to break even. The game's play is the one with the highest hit rate.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { keeps, seasonOf } from "./season.mjs";
 
 export const PLAY_RULE = 1;
-const MIN_GAMES = 5, MIN_RATE = 0.6, KEEP_DAYS = 60;
+const MIN_GAMES = 5, MIN_RATE = 0.6;
 const readJson = (f, d) => { try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d; } catch { return d; } };
 const writeJson = (f, v) => { mkdirSync(f.slice(0, f.lastIndexOf("/")), { recursive: true }); writeFileSync(f, JSON.stringify(v) + "\n"); };
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -107,9 +108,10 @@ export function updatePlays({ parlayDir, today, now, sports, log }) {
       const started = Date.parse(g.start) <= nowMs;
       if (started) { if (day[g.id]) g.play.saved = day[g.id]; else g.play.started = 1; continue; }
       const h = g.play.head;
+      const season = seasonOf(sport, today);
       day[g.id] = h
-        ? { away: g.away, home: g.home, start: g.start, at: now.toISOString(), m: h.m, team: h.team, side: h.side, line: h.line, odds: h.odds, label: h.label, tr: h.tr, rate: h.rate, be: h.be, res: null }
-        : { away: g.away, home: g.home, start: g.start, at: now.toISOString(), none: 1 };
+        ? { season, away: g.away, home: g.home, start: g.start, at: now.toISOString(), m: h.m, team: h.team, side: h.side, line: h.line, odds: h.odds, label: h.label, tr: h.tr, rate: h.rate, be: h.be, res: null }
+        : { season, away: g.away, home: g.home, start: g.start, at: now.toISOString(), none: 1 };
       g.play.saved = day[g.id];
     }
   }
@@ -129,15 +131,23 @@ export function updatePlays({ parlayDir, today, now, sports, log }) {
       }
     }
   }
-  for (const d of Object.keys(book.days).sort().slice(0, -KEEP_DAYS)) delete book.days[d];
-  // Record by sport and by market, all days.
-  const rec = {};
-  const add = (k, r) => { const x = (rec[k] ??= [0, 0, 0]); x[r === "W" ? 0 : r === "L" ? 1 : 2]++; };
+  // This season and last season only, per sport; every saved play carries its season.
+  for (const [date, bySport] of Object.entries(book.days)) {
+    for (const [sport, plays] of Object.entries(bySport)) {
+      if (!keeps(sport, date, today)) { delete bySport[sport]; continue; }
+      for (const p of Object.values(plays)) p.season ??= seasonOf(sport, date);
+    }
+    if (!Object.keys(bySport).length) delete book.days[date];
+  }
+  // Record by sport and by market: this season, and last season apart.
+  const rec = {}, recLast = {};
+  const add = (to, k, r) => { const x = (to[k] ??= [0, 0, 0]); x[r === "W" ? 0 : r === "L" ? 1 : 2]++; };
   for (const bySport of Object.values(book.days)) for (const [sport, plays] of Object.entries(bySport)) for (const p of Object.values(plays)) {
     if (!p.res) continue;
-    add("all", p.res); add(sport, p.res); add(`${sport}:${p.m}`, p.res);
+    const to = p.season === seasonOf(sport, today) ? rec : recLast;
+    add(to, "all", p.res); add(to, sport, p.res); add(to, `${sport}:${p.m}`, p.res);
   }
-  book.v = 1; book.rule = PLAY_RULE; book.updated = now.toISOString(); book.record = rec;
+  book.v = 1; book.rule = PLAY_RULE; book.updated = now.toISOString(); book.record = rec; book.recordLast = recLast;
   writeJson(file, book);
   const n = Object.values(book.days[today] ?? {}).reduce((s, x) => s + Object.values(x).filter((p) => !p.none).length, 0);
   log?.(`  play line: ${n} plays saved today, record ${JSON.stringify(rec.all ?? [0, 0, 0])}`);

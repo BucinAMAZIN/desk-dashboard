@@ -14,6 +14,7 @@ on:
         default: ""
 permissions:
   contents: write
+  pages: read
 concurrency:
   group: parlaybot-collector
   cancel-in-progress: false
@@ -28,6 +29,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The live files (data, ledger, player files, state) live on the `site` branch as one replaced commit.
+      - name: Bring in the newest live files
+        run: |
+          git config user.name "parlaybot-collector"
+          git config user.email "parlaybot-collector@users.noreply.github.com"
+          collector/site.sh restore
       - name: Run the collector
         env:
           COLLECTOR_ARCHIVE: archive-out
@@ -51,11 +58,23 @@ jobs:
               gh release upload "$tag" "archive-out/${d}_$(basename "$f")" --clobber
             done
           fi
-      - name: Commit the app's file and the collector's state
+      # This season and last season only: saved snapshots and graded files from older seasons are deleted.
+      - name: Delete saved files from old seasons
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node collector/prune-releases.mjs
+      # One commit, replaced each run: the site GitHub Pages serves once its branch is set to `site`.
+      - name: Publish the site branch
+        run: collector/site.sh publish
+      # Until GitHub Pages serves the `site` branch, main keeps getting the live files too, so the app never goes stale.
+      - name: Commit the app's file and the collector's state to main (only while Pages serves main)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "parlaybot-collector"
-          git config user.email "parlaybot-collector@users.noreply.github.com"
-          git add parlay/data.json parlay/data-alt.json parlay/data-before.json parlay/ledger.json parlay/ledger-players parlay/ledger-games parlay/teams.json parlay/team-plays.json collector/state
+          src=$(collector/site.sh source)
+          echo "GitHub Pages serves: $src"
+          if [ "$src" = "site" ]; then echo "Pages serves the site branch; main keeps no live files"; exit 0; fi
+          git add parlay/data.json parlay/data-alt.json parlay/data-before.json parlay/ledger.json parlay/ledger-players parlay/ledger-games parlay/players parlay/teams.json parlay/team-plays.json collector/state
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "Collector run $(TZ=America/New_York date '+%Y-%m-%d %H:%M ET')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done

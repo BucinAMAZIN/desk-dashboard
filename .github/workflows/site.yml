@@ -1,0 +1,36 @@
+# When main changes (app pages, collector code), rebuild the `site` branch GitHub Pages serves, with the newest live files.
+name: Publish site
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "parlay/data.json"
+      - "parlay/data-alt.json"
+      - "parlay/data-before.json"
+      - "parlay/ledger.json"
+      - "parlay/ledger-players/**"
+      - "parlay/ledger-games/**"
+      - "parlay/players/**"
+      - "parlay/teams.json"
+      - "parlay/team-plays.json"
+      - "collector/state/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: parlaybot-collector
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rebuild the site branch
+        run: |
+          git config user.name "parlaybot-collector"
+          git config user.email "parlaybot-collector@users.noreply.github.com"
+          collector/site.sh restore
+          collector/site.sh publish

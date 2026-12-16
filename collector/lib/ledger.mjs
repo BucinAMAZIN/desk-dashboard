@@ -1,7 +1,7 @@
 // Every Hard Rock player prop Linemate showed for a day, overs and unders, main and alternate lines,
 // graded the next morning from the same free sources the picks use. Read from the day's saved snapshots
 // on the release; the graded file goes back to the release, and running totals stay in collector/state.
-import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { canon, dec, MARKETS, settle } from "./shared.js";
 import { playerCandidates } from "./edge.mjs";
@@ -9,6 +9,8 @@ import { loadAllowedAsOf, oppRank } from "./enrich.mjs";
 import { injuryOf } from "./injuries.mjs";
 import { photosFor } from "./photos.mjs";
 import { collectGameLines, gradeGameLines } from "./gamelines.mjs";
+import { keptSeasons, seasonOf } from "./season.mjs";
+import { addDayToSeason, etToday, pruneDayDir, pruneDaysMap, prunePlayerSeasons, stripOlderHist } from "./seasonfiles.mjs";
 
 export const LEDGER_SPORTS = ["nba", "nhl", "nfl", "mlb"];
 const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
@@ -179,9 +181,11 @@ function writeGameLedger(sport, date, gl, now) {
   mkdirSync(base, { recursive: true });
   const f = `${base}/${date}.json`;
   const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { date, sports: {} };
-  t.sports[sport] = { games: gl.games, lines: gl.lines };
+  t.sports[sport] = { season: seasonOf(sport, date), games: gl.games, lines: gl.lines };
   t.updated = now.toISOString();
   writeFileSync(f, JSON.stringify(t));
+  // This season and last season only.
+  pruneDayDir(base, etToday(now));
 }
 
 /** Running hit rates by sport, market, side and price band (implied chance at Hard Rock), kept small in state. */
@@ -189,14 +193,28 @@ function addTotals(stateDir, sport, date, out) {
   const f = `${stateDir}/ledger/totals.json`;
   const t = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { days: {}, rows: {} };
   if (t.days[`${date}|${sport}`]) return;
+  // Rows are kept per season: "2026-27|nba|POINTS|over|50-60%". Rows saved before seasons were added are moved to theirs.
+  for (const k of Object.keys(t.rows)) {
+    const [sp] = k.split("|");
+    if (/^\d{4}/.test(sp)) continue;
+    const nk = `${seasonOf(sp, "2026-12-15")}|${k}`;
+    t.rows[nk] = t.rows[k];
+    delete t.rows[k];
+  }
+  const season = seasonOf(sport, date);
   for (const x of out) {
     if (!x.res) continue;
-    const k = `${sport}|${x.market}|${x.side}|${bucket(x.odds)}`;
+    const k = `${season}|${sport}|${x.market}|${x.side}|${bucket(x.odds)}`;
     const r = (t.rows[k] ??= { n: 0, W: 0, L: 0, P: 0, V: 0, units: 0 });
     r.n++; r[x.res]++;
     r.units = Math.round((r.units + (x.res === "W" ? dec(x.odds) - 1 : x.res === "L" ? -1 : 0)) * 100) / 100;
   }
   t.days[`${date}|${sport}`] = out.length;
+  // This season and last season only.
+  const today = etToday(new Date());
+  const keepSet = (sp) => keptSeasons(sp, today);
+  for (const k of Object.keys(t.rows)) { const [s, sp] = k.split("|"); if (!keepSet(sp).includes(s)) delete t.rows[k]; }
+  for (const k of Object.keys(t.days)) { const [d, sp] = k.split("|"); if (!keepSet(sp).includes(seasonOf(sp, d))) delete t.days[k]; }
   mkdirSync(`${stateDir}/ledger`, { recursive: true });
   writeFileSync(f, JSON.stringify(t, null, 0));
 }
@@ -229,9 +247,10 @@ function addDaily(sport, date, out, pending, now, ctx) {
   const pf = addPlayers(sport, date, out, now, f, ctx ?? {});
   // gl: Hard Rock game lines graded that day, [market, side, alt, W, L, P, V, units at the last pregame price, needSum], and how many wait on a score.
   const gl = ctx?.gl ? { lines: ctx.gl.lines.length, pending: ctx.gl.pending, rows: ctx.gl.summary } : null;
-  day[sport] = { lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}), ...(gl ? { gl } : {}) };
-  const keep = Object.keys(t.days).sort().slice(-180);
-  t.days = Object.fromEntries(keep.map((d) => [d, t.days[d]]));
+  day[sport] = { season: seasonOf(sport, date), lines: out.length, pending, props: [...props.values()], bands: [...bands.values()], ...(pf ? { pf: 1 } : {}), ...(gl ? { gl } : {}) };
+  // This season and last season only, per sport (Jasen's call, Dec 15, 2026).
+  pruneDaysMap(t.days, etToday(now));
+  t.days = Object.fromEntries(Object.keys(t.days).sort().map((d) => [d, t.days[d]]));
   t.updated = now.toISOString();
   writeFileSync(f, JSON.stringify(t));
 }
@@ -305,13 +324,18 @@ function addPlayers(sport, date, out, now, ledgerPath, ctx) {
   // Everyone Sleeper listed for these teams that morning.
   const teams = new Set(names.map(([, team]) => team));
   const inj = Object.fromEntries(Object.entries(ctx.injuries ?? {}).filter(([team]) => teams.has(team)));
-  t.sports[sport] = { names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, head, box, inj };
+  t.sports[sport] = { season: seasonOf(sport, date), names, rows: [...rows.values()], lines: lines.map(([k, ...rest]) => [at.get(k), ...rest]), time, info, rx, hist, photo, head, box, inj };
   t.updated = now.toISOString();
   mkdirSync(dir, { recursive: true });
   writeFileSync(f, JSON.stringify(t));
-  // Same 180 days as ledger.json.
-  const files = readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
-  for (const n of files.slice(0, Math.max(0, files.length - 180))) unlinkSync(`${dir}/${n}`);
+  // One file per player per season, for the player card and search; then only the newest dated file keeps the recent-games logs.
+  const parlayDir = dir.replace(/\/ledger-players$/, "");
+  const today = etToday(now);
+  addDayToSeason(parlayDir, sport, date, t.sports[sport], now);
+  stripOlderHist(dir, sport);
+  // This season and last season only, like ledger.json.
+  pruneDayDir(dir, today);
+  prunePlayerSeasons(parlayDir, today);
   return true;
 }
 

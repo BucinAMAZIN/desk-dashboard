@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { canon, nameKey } from "./shared.js";
 import { updatePlays } from "./playline.mjs";
+import { keeps, keptSeasons, seasonOf } from "./season.mjs";
 
 const readJson = (f, d) => { try { return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d; } catch { return d; } };
 const writeJson = (f, v) => { mkdirSync(f.slice(0, f.lastIndexOf("/")), { recursive: true }); writeFileSync(f, JSON.stringify(v) + "\n"); };
@@ -99,7 +100,7 @@ function gradedDays(parlayDir, sport) {
   const dir = `${parlayDir}/ledger-games`;
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
-    .map((f) => ({ date: f.slice(0, 10), g: readJson(`${dir}/${f}`, null)?.sports?.[sport] }))
+    .map((f) => ({ date: f.slice(0, 10), sport, g: readJson(`${dir}/${f}`, null)?.sports?.[sport] }))
     .filter((x) => x.g?.games?.length);
 }
 
@@ -134,7 +135,7 @@ function trendsOf(days) {
     }
   }
   const order = ["Game total over", "Team total over", "Home team against the spread", "Away team against the spread", "Favorite against the spread", "Underdog against the spread", "Moneyline favorite", "Moneyline underdog"];
-  return { from: days[0]?.date ?? null, to: days.at(-1)?.date ?? null, days: days.length, games, rows: order.map((k) => rows.get(k)).filter(Boolean) };
+  return { season: days[0] ? seasonOf(days[0].sport, days[0].date) : null, from: days[0]?.date ?? null, to: days.at(-1)?.date ?? null, days: days.length, games, rows: order.map((k) => rows.get(k)).filter(Boolean) };
 }
 
 /** Splits that join a day's saved sides (rest, who's out, form) with that day's graded spreads. Grows from Dec 16 on. */
@@ -164,7 +165,7 @@ function splitsOf(days, stateDir, sport) {
  * injFor(sport) gives the morning injury list; records(sport, players) gives { team: [W, L, OTL, rank, of] } before today.
  */
 /** Bumped when the file's shape or rules change, so the next run rebuilds it at once. */
-export const TEAMS_V = 3;
+export const TEAMS_V = 4;
 
 export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFor, records, log }) {
   const out = { v: TEAMS_V, updated: now.toISOString(), date: today, note: "Tracking only. No team line here is a pick.", sports: {} };
@@ -236,7 +237,15 @@ export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFo
       const spOf = (t) => { const x = r.sp(t); return x ? [x[4], x[9]] : null; };
       return { away: r.away, home: r.home, start: r.start, score: r.score, sp: { [r.away]: spOf(r.away), [r.home]: spOf(r.home) }, tot: r.tot ? [r.tot[4], r.tot[9] === "W" ? "O" : r.tot[9] === "L" ? "U" : r.tot[9] === "P" ? "P" : null] : null, pace: r.extra.pace ?? null, wx: r.extra.wx ?? null };
     }) } : null;
-    out.sports[sport] = { at: snap?.at ?? null, injAt: inj?.at ?? null, games: outGames, last: lastNight, trends: { ...trendsOf(days), splits: splitsOf(days, stateDir, sport) } };
+    // Trends (and the play line built on them) use this season only; last season sits beside them for comparison.
+    const [cur, prev] = keptSeasons(sport, today);
+    const thisSeason = days.filter((d) => seasonOf(sport, d.date) === cur);
+    const lastSeason = days.filter((d) => seasonOf(sport, d.date) === prev);
+    out.sports[sport] = {
+      season: cur, at: snap?.at ?? null, injAt: inj?.at ?? null, games: outGames, last: lastNight,
+      trends: { ...trendsOf(thisSeason), season: cur, splits: splitsOf(thisSeason, stateDir, sport) },
+      trendsLast: { ...trendsOf(lastSeason), season: prev, splits: splitsOf(lastSeason, stateDir, sport) },
+    };
     log?.(`  teams ${sport}: ${outGames.length} games tonight, ${days.length} graded days`);
   }
   writeJson(`${stateDir}/teams/slates.json`, slates);
@@ -246,9 +255,18 @@ export async function buildTeams({ parlayDir, stateDir, today, now, snaps, injFo
     if (m && m[1] < today) unlinkSync(`${stateDir}/teams/${f}`);
   }
   writeJson(`${stateDir}/teams/days/${today}.json`, saveDay);
+  // Saved sides: this season and last season only, per sport.
+  for (const f of existsSync(`${stateDir}/teams/days`) ? readdirSync(`${stateDir}/teams/days`) : []) {
+    const m = /^(\d{4}-\d{2}-\d{2})\.json$/.exec(f);
+    if (!m) continue;
+    const t = readJson(`${stateDir}/teams/days/${f}`, {});
+    const keep = Object.fromEntries(Object.entries(t).filter(([sp]) => keeps(sp, m[1], today)));
+    if (!Object.keys(keep).length) unlinkSync(`${stateDir}/teams/days/${f}`);
+    else if (Object.keys(keep).length < Object.keys(t).length) writeJson(`${stateDir}/teams/days/${f}`, keep);
+  }
   try {
     const book = updatePlays({ parlayDir, today, now, sports: out.sports, log });
-    out.plays = { rule: book.rule, record: book.record };
+    out.plays = { rule: book.rule, record: book.record, recordLast: book.recordLast };
   } catch (e) { log?.(`  play line: ${e.message}`); }
   writeJson(`${parlayDir}/teams.json`, out);
   return out;
