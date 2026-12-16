@@ -1,7 +1,7 @@
 {
- "generated": 1797395425.329,
+ "generated": 1797397237.483,
  "today": {
-  "title": "Dec 15 picks (Hard Rock)",
+  "title": "Dec 16 picks (Hard Rock)",
   "tickets": [],
   "runners_up": [],
   "ncaaf": [],
@@ -386,7 +386,7 @@
     }
    }
   },
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "potd_status": "posted",
   "potd_status_text": "",
   "potd_status_by_sport": {
@@ -7379,6 +7379,10 @@
    [
     "12/15",
     -4
+   ],
+   [
+    "12/15",
+    -3
    ]
   ],
   "counted_elsewhere": []
@@ -18916,7 +18920,7 @@
   ]
  },
  "safe250": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "label": "+250",
   "effective_from": "2026-11-07",
   "retired_safe_on": "2026-11-06",
@@ -18924,7 +18928,7 @@
    "NHL": {
     "sport": "NHL",
     "n": 3,
-    "id": "2026-12-15|alt250|NHL|1",
+    "id": "2026-12-16|alt250|NHL|1",
     "ticket_key": "alt250",
     "label": "+250",
     "odds": "+235",
@@ -19117,7 +19121,7 @@
   }
  },
  "edge": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "picks": [
    {
     "sport": "NHL",
@@ -19126,9 +19130,9 @@
     "hr": "+120",
     "game": "Mammoth vs. Islanders",
     "start_et": "Tue 12/15 09:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "0 SOG",
     "alt": false,
     "why": "Hit: 3/10 at line, 1/5 (L10 avg 2.2 vs 1.5 line) · Season 22/35 · TOI L10 23.3 · Matchup: NYI 24/32 vs this stat (28.9 allowed per game, 1 = best for the side taken) · Fair +102 from 16 books (no-vig consensus, exchanges count double), edge 9.0%",
     "ctx": {
@@ -20021,31 +20025,31 @@
  },
  "edge_record": {
   "overall": {
-   "w": 1,
+   "w": 2,
    "l": 5,
    "p": 0,
-   "pct": 17,
-   "units": -3.05,
-   "pending": 4
+   "pct": 29,
+   "units": -1.85,
+   "pending": 3
   },
   "by_sport": {
    "NHL": {
-    "w": 1,
+    "w": 2,
     "l": 5,
     "p": 0,
-    "pct": 17,
-    "units": -3.05,
-    "pending": 4
+    "pct": 29,
+    "units": -1.85,
+    "pending": 3
    }
   },
   "by_prop": {
    "NHL SOG": {
-    "w": 0,
+    "w": 1,
     "l": 2,
     "p": 0,
-    "pct": 0,
-    "units": -2,
-    "pending": 4
+    "pct": 33,
+    "units": -0.8,
+    "pending": 3
    },
    "NHL Assists": {
     "w": 1,
@@ -27575,7 +27579,7 @@
   "sports": {}
  },
  "legday": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "posted": {
    "NHL": {
     "at": "12:33 PM ET",
@@ -27864,10 +27868,10 @@
     "prop": "NHL SOG",
     "pick": "Dmitri Simashev Under 1.5 Shots On Goal",
     "odds": "+120",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "0 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": 1.2,
     "game": "Mammoth vs. Islanders",
     "leg": false,
     "img": null,
@@ -28310,12 +28314,12 @@
    },
    "E": {
     "tickets": {
-     "w": 1,
+     "w": 2,
      "l": 5,
      "p": 0,
-     "pct": 17,
-     "units": -3.05,
-     "pending": 4
+     "pct": 29,
+     "units": -1.85,
+     "pending": 3
     },
     "legs": {
      "w": 0,
@@ -28377,13 +28381,13 @@
   }
  },
  "late_injury": {
-  "date": "2026-12-15",
-  "checked_et": "2026-12-15 11:30 PM ET",
+  "date": "2026-12-16",
+  "checked_et": "2026-12-16 12:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-15 11:30 PM ET",
+  "built": "2026-12-16 12:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -28391,91 +28395,135 @@
   "players": [
    {
     "sp": "NBA",
-    "team": "San Antonio Spurs",
+    "team": "Boston Celtics",
     "label": "GTD",
-    "raw": "GTD",
+    "raw": "DTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-14 6:10 PM ET",
-    "note": "Ankle",
-    "name": "Dylan Harper",
-    "key": "dylan harper"
+    "posted": "2026-12-14 2:05 PM ET",
+    "note": "Personal",
+    "name": "Payton Pritchard",
+    "key": "payton pritchard"
    },
    {
     "sp": "NBA",
-    "team": "Portland Trail Blazers",
+    "team": "Oklahoma City Thunder",
     "label": "GTD",
-    "raw": "GTD",
+    "raw": "DTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 12:00 AM ET",
+    "posted": "2026-12-13 2:30 PM ET",
+    "note": "Back",
+    "name": "Isaiah Hartenstein",
+    "key": "isaiah hartenstein"
+   },
+   {
+    "sp": "NBA",
+    "team": "Boston Celtics",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 1:55 PM ET",
+    "note": "Rest",
+    "name": "Jayson Tatum",
+    "key": "jayson tatum"
+   },
+   {
+    "sp": "NBA",
+    "team": "Detroit Pistons",
+    "label": "Out",
+    "raw": "Out",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 5:40 PM ET",
+    "note": "Ankle",
+    "name": "Jalen Duren",
+    "key": "jalen duren"
+   },
+   {
+    "sp": "NBA",
+    "team": "Sacramento Kings",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-13 4:35 PM ET",
+    "note": "Ankle",
+    "name": "Keegan Murray",
+    "key": "keegan murray"
+   },
+   {
+    "sp": "NBA",
+    "team": "Los Angeles Lakers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 11:50 PM ET",
+    "note": "Calf",
+    "name": "Luka Doncic",
+    "key": "luka doncic"
+   },
+   {
+    "sp": "NBA",
+    "team": "Dallas Mavericks",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 6:15 PM ET",
+    "note": "Thumb",
+    "name": "Kyrie Irving",
+    "key": "kyrie irving"
+   },
+   {
+    "sp": "NBA",
+    "team": "Indiana Pacers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-13 3:46 PM ET",
+    "note": "Calf",
+    "name": "Tyrese Haliburton",
+    "key": "tyrese haliburton"
+   },
+   {
+    "sp": "NBA",
+    "team": "Brooklyn Nets",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 2:10 PM ET",
+    "note": "Knee",
+    "name": "Trey Murphy",
+    "key": "trey murphy"
+   },
+   {
+    "sp": "NBA",
+    "team": "Boston Celtics",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 2:05 PM ET",
+    "note": "Rest",
+    "name": "Mitchell Robinson",
+    "key": "mitchell robinson"
+   },
+   {
+    "sp": "NBA",
+    "team": "Minnesota Timberwolves",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 2:05 PM ET",
+    "note": "Wrist",
+    "name": "Terrence Shannon",
+    "key": "terrence shannon"
+   },
+   {
+    "sp": "NHL",
+    "team": "San Jose Sharks",
+    "label": "Out",
+    "raw": "Out",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 2:35 PM ET",
     "note": "Illness",
-    "name": "Toumani Camara",
-    "key": "toumani camara"
-   },
-   {
-    "sp": "NHL",
-    "team": "Winnipeg Jets",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-12 3:15 PM ET",
-    "note": "Lower Body",
-    "name": "Alex Iafallo",
-    "key": "alex iafallo"
-   },
-   {
-    "sp": "NHL",
-    "team": "Los Angeles Kings",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-12 8:15 PM ET",
-    "note": "Lower Body",
-    "name": "Quinton Byfield",
-    "key": "quinton byfield"
-   },
-   {
-    "sp": "NHL",
-    "team": "New Jersey Devils",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-11 12:45 PM ET",
-    "note": "Undisclosed",
-    "name": "Evan Rodrigues",
-    "key": "evan rodrigues"
-   },
-   {
-    "sp": "NHL",
-    "team": "Tampa Bay Lightning",
-    "label": "Out (IR)",
-    "raw": "IR",
-    "src": "Sleeper player list",
-    "posted": "2026-12-10 7:40 PM ET",
-    "note": "Lower Body",
-    "name": "Sam O'Reilly",
-    "key": "sam o'reilly"
-   },
-   {
-    "sp": "NHL",
-    "team": "Calgary Flames",
-    "label": "Out (IR)",
-    "raw": "IR",
-    "src": "Sleeper player list",
-    "posted": "2026-12-09 6:35 PM ET",
-    "note": "Hip",
-    "name": "Jonathan Huberdeau",
-    "key": "jonathan huberdeau"
-   },
-   {
-    "sp": "NHL",
-    "team": "New Jersey Devils",
-    "label": "Out (IR)",
-    "raw": "IR",
-    "src": "Sleeper player list",
-    "posted": "2026-12-04 12:10 PM ET",
-    "note": "Face",
-    "name": "Jesper Bratt",
-    "key": "jesper bratt"
+    "name": "Tyler Toffoli",
+    "key": "tyler toffoli"
    }
   ]
  },

@@ -312,11 +312,23 @@
       "at": "2026-12-16T00:51:02.150Z"
      },
      "clv": 0.1003,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 0,
+      "stat": "0 SOG",
+      "at": "2026-12-16T05:00:37.483Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 120,
+    "at": "2026-12-16T05:00:37.483Z"
    }
   },
   {
@@ -2676,11 +2688,23 @@
       "at": "2026-12-16T00:51:02.150Z"
      },
      "clv": -0.1059,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 SOG",
+      "at": "2026-12-16T05:00:37.483Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 105,
+    "at": "2026-12-16T05:00:37.483Z"
    }
   }
  ],
