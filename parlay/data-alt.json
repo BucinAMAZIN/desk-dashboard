@@ -738,9 +738,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797404428.412,
+ "generated": 1797406224.506,
  "player_status": {
-  "built": "2026-12-16 2:00 AM ET",
+  "built": "2026-12-16 2:30 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -770,6 +770,17 @@
    },
    {
     "sp": "NBA",
+    "team": "Milwaukee Bucks",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 3:50 PM ET",
+    "note": "Groin",
+    "name": "Kyle Kuzma",
+    "key": "kyle kuzma"
+   },
+   {
+    "sp": "NBA",
     "team": "Oklahoma City Thunder",
     "label": "GTD",
     "raw": "DTD",
@@ -778,6 +789,17 @@
     "note": "Back",
     "name": "Isaiah Hartenstein",
     "key": "isaiah hartenstein"
+   },
+   {
+    "sp": "NBA",
+    "team": "Houston Rockets",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 2:15 PM ET",
+    "note": "Knee",
+    "name": "Fred VanVleet",
+    "key": "fred vanvleet"
    },
    {
     "sp": "NBA",
@@ -836,17 +858,6 @@
    },
    {
     "sp": "NBA",
-    "team": "Los Angeles Lakers",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 11:50 PM ET",
-    "note": "Calf",
-    "name": "Luka Doncic",
-    "key": "luka doncic"
-   },
-   {
-    "sp": "NBA",
     "team": "Brooklyn Nets",
     "label": "GTD",
     "raw": "DTD",
@@ -858,6 +869,17 @@
    },
    {
     "sp": "NBA",
+    "team": "Los Angeles Lakers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 11:50 PM ET",
+    "note": "Calf",
+    "name": "Luka Doncic",
+    "key": "luka doncic"
+   },
+   {
+    "sp": "NBA",
     "team": "Boston Celtics",
     "label": "GTD",
     "raw": "DTD",
@@ -866,6 +888,17 @@
     "note": "Rest",
     "name": "Mitchell Robinson",
     "key": "mitchell robinson"
+   },
+   {
+    "sp": "NBA",
+    "team": "Houston Rockets",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 8:10 PM ET",
+    "note": "Illness",
+    "name": "Alperen Sengun",
+    "key": "alperen sengun"
    },
    {
     "sp": "NBA",
@@ -904,7 +937,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 2:00 AM ET",
+  "checked_et": "2026-12-16 2:30 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
