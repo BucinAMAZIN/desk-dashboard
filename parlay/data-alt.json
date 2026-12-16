@@ -1253,9 +1253,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797454828.077,
+ "generated": 1797456624.302,
  "player_status": {
-  "built": "2026-12-16 4:00 PM ET",
+  "built": "2026-12-16 4:30 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1406,17 +1406,6 @@
    },
    {
     "sp": "NBA",
-    "team": "Minnesota Timberwolves",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 7:35 PM ET",
-    "note": "Wrist",
-    "name": "Terrence Shannon",
-    "key": "terrence shannon"
-   },
-   {
-    "sp": "NBA",
     "team": "Houston Rockets",
     "label": "GTD",
     "raw": "GTD",
@@ -1425,6 +1414,17 @@
     "note": "Illness",
     "name": "Alperen Sengun",
     "key": "alperen sengun"
+   },
+   {
+    "sp": "NBA",
+    "team": "Minnesota Timberwolves",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-15 7:35 PM ET",
+    "note": "Wrist",
+    "name": "Terrence Shannon",
+    "key": "terrence shannon"
    },
    {
     "sp": "NHL",
@@ -1452,7 +1452,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 4:00 PM ET",
+  "checked_et": "2026-12-16 4:30 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
