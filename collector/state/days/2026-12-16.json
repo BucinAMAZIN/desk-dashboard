@@ -271,7 +271,15 @@
      "watch": [
       "Teammates out: Anthony Edwards, Donte DiVincenzo (+3 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": 115,
+      "fair": 0.4498,
+      "books": 5,
+      "at": "2026-12-17T01:30:22.723Z"
+     },
+     "clv": 0.0121,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -2742,6 +2750,18 @@
     "rows": 57,
     "entries": 27,
     "bytes": 40599
+   }
+  },
+  "2030": {
+   "nhl": {
+    "rows": 182,
+    "entries": 163,
+    "bytes": 79915
+   },
+   "ncaab": {
+    "rows": 143,
+    "entries": 81,
+    "bytes": 65035
    }
   }
  }
