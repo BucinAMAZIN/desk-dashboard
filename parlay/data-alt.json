@@ -324,8 +324,8 @@
      },
      {
       "pick": "Mathew Barzal Over 1.5 Shots On Goal",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "2 SOG"
      }
     ],
     "display_label": "+100",
@@ -732,12 +732,12 @@
  },
  "alt_lines": [],
  "legday": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "posted": {},
   "board": []
  },
  "edge": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "picks": [
    {
     "sport": "NBA",
@@ -860,13 +860,13 @@
   ]
  },
  "safe250": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "label": "+250",
   "sports": {
    "NBA": {
     "sport": "NBA",
     "n": 3,
-    "id": "2026-12-16|alt250|NBA|1",
+    "id": "2026-12-17|alt250|NBA|1",
     "ticket_key": "alt250",
     "label": "+250",
     "odds": "+201",
@@ -1109,7 +1109,7 @@
   }
  },
  "today": {
-  "title": "Dec 16 picks (Hard Rock)",
+  "title": "Dec 17 picks (Hard Rock)",
   "tickets": [],
   "runners_up": [],
   "ncaaf": [],
@@ -1352,9 +1352,9 @@
        "hr": "-230",
        "game": "Avalanche vs. Islanders",
        "start_et": "Wed 12/16 09:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "2 SOG",
        "alt": true,
        "why": "Hit: 8/10 at line, 4/5 (L10 avg 2.4 vs 1.5 line) · Season 12/15 · TOI L10 18.5 · Matchup: COL 19/32 vs this stat (26.4 allowed per game, 1 = best for the side taken) · Fair -159 from 8 books (no-vig consensus, exchanges count double), edge -11.9%",
        "ctx": {
@@ -1422,7 +1422,7 @@
     }
    }
   },
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "potd_status": "none_qualified",
   "potd_status_text": "No qualifying ticket today",
   "potd_status_by_sport": {
@@ -1435,206 +1435,85 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797481824.332,
+ "generated": 1797483627.437,
  "player_status": {
-  "built": "2026-12-16 11:30 PM ET",
+  "built": "2026-12-17 12:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
   },
   "players": [
    {
-    "sp": "NBA",
-    "team": "Oklahoma City Thunder",
+    "sp": "NHL",
+    "team": "Calgary Flames",
     "label": "GTD",
-    "raw": "GTD",
+    "raw": "DTD",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 6:50 PM ET",
-    "note": "Back",
-    "name": "Isaiah Hartenstein",
-    "key": "isaiah hartenstein"
+    "posted": "2026-12-15 10:20 PM ET",
+    "note": "Upper Body",
+    "name": "Jonathan Huberdeau",
+    "key": "jonathan huberdeau"
    },
    {
-    "sp": "NBA",
-    "team": "Boston Celtics",
-    "label": "GTD",
-    "raw": "GTD",
+    "sp": "NHL",
+    "team": "Seattle Kraken",
+    "label": "Out (IR)",
+    "raw": "IR",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 7:40 PM ET",
-    "note": "Personal",
-    "name": "Payton Pritchard",
-    "key": "payton pritchard"
+    "posted": "2026-10-25 1:10 PM ET",
+    "note": "Lower Body",
+    "name": "Jared McCann",
+    "key": "jared mccann"
    },
    {
-    "sp": "NBA",
-    "team": "San Antonio Spurs",
-    "label": "Out",
-    "raw": "Out",
+    "sp": "NFL",
+    "team": "San Francisco 49ers",
+    "label": "Questionable",
+    "raw": "Questionable",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 7:35 PM ET",
-    "note": "Ankle",
-    "name": "Dylan Harper",
-    "key": "dylan harper"
+    "posted": "2026-12-15 7:15 PM ET",
+    "note": "Achilles",
+    "name": "Mike Evans",
+    "key": "mike evans"
    },
    {
-    "sp": "NBA",
-    "team": "Detroit Pistons",
-    "label": "GTD",
-    "raw": "GTD",
+    "sp": "NFL",
+    "team": "San Francisco 49ers",
+    "label": "Questionable",
+    "raw": "Questionable",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 6:25 PM ET",
-    "note": "Ankle",
-    "name": "Jalen Duren",
-    "key": "jalen duren"
-   },
-   {
-    "sp": "NBA",
-    "team": "Indiana Pacers",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:15 PM ET",
-    "note": "Calf",
-    "name": "Tyrese Haliburton",
-    "key": "tyrese haliburton"
-   },
-   {
-    "sp": "NBA",
-    "team": "Washington Wizards",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:30 PM ET",
-    "note": "Foot",
-    "name": "Alex Sarr",
-    "key": "alex sarr"
-   },
-   {
-    "sp": "NBA",
-    "team": "Milwaukee Bucks",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:20 PM ET",
-    "note": "Groin",
-    "name": "Kyle Kuzma",
-    "key": "kyle kuzma"
-   },
-   {
-    "sp": "NBA",
-    "team": "Sacramento Kings",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:15 PM ET",
-    "note": "Ankle",
-    "name": "Keegan Murray",
-    "key": "keegan murray"
-   },
-   {
-    "sp": "NBA",
-    "team": "Los Angeles Lakers",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:15 PM ET",
-    "note": "Calf",
-    "name": "Luka Doncic",
-    "key": "luka doncic"
-   },
-   {
-    "sp": "NBA",
-    "team": "Dallas Mavericks",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:30 PM ET",
-    "note": "Thumb",
-    "name": "Kyrie Irving",
-    "key": "kyrie irving"
-   },
-   {
-    "sp": "NBA",
-    "team": "Golden State Warriors",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:25 PM ET",
+    "posted": "2026-12-15 7:15 PM ET",
     "note": "Shoulder",
-    "name": "Draymond Green",
-    "key": "draymond green"
+    "name": "Deebo Samuel",
+    "key": "deebo samuel"
    },
    {
-    "sp": "NBA",
-    "team": "Brooklyn Nets",
-    "label": "GTD",
-    "raw": "GTD",
+    "sp": "NFL",
+    "team": "Los Angeles Chargers",
+    "label": "Questionable",
+    "raw": "Questionable",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 7:40 PM ET",
-    "note": "Knee",
-    "name": "Day'Ron Sharpe",
-    "key": "day'ron sharpe"
+    "posted": "2026-12-15 8:25 PM ET",
+    "note": "Shoulder",
+    "name": "David Njoku",
+    "key": "david njoku"
    },
    {
-    "sp": "NBA",
-    "team": "Milwaukee Bucks",
-    "label": "GTD",
-    "raw": "GTD",
+    "sp": "NFL",
+    "team": "Los Angeles Chargers",
+    "label": "Questionable",
+    "raw": "Questionable",
     "src": "Sleeper player list",
-    "posted": "2026-12-15 6:25 PM ET",
+    "posted": "2026-12-15 8:50 PM ET",
     "note": "Back",
-    "name": "Nate Ament",
-    "key": "nate ament"
-   },
-   {
-    "sp": "NBA",
-    "team": "Houston Rockets",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 6:45 PM ET",
-    "note": "Illness",
-    "name": "Alperen Sengun",
-    "key": "alperen sengun"
-   },
-   {
-    "sp": "NBA",
-    "team": "Minnesota Timberwolves",
-    "label": "GTD",
-    "raw": "GTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 7:35 PM ET",
-    "note": "Wrist",
-    "name": "Terrence Shannon",
-    "key": "terrence shannon"
-   },
-   {
-    "sp": "NHL",
-    "team": "Philadelphia Flyers",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-14 2:20 PM ET",
-    "note": "Illness",
-    "name": "Porter Martone",
-    "key": "porter martone"
-   },
-   {
-    "sp": "NHL",
-    "team": "Vegas Golden Knights",
-    "label": "GTD",
-    "raw": "DTD",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 3:25 PM ET",
-    "note": "Undisclosed",
-    "name": "Victor Olofsson",
-    "key": "victor olofsson"
+    "name": "Tre' Harris",
+    "key": "tre' harris"
    }
   ]
  },
  "late_injury": {
-  "date": "2026-12-16",
-  "checked_et": "2026-12-16 11:30 PM ET",
+  "date": "2026-12-17",
+  "checked_et": "2026-12-17 12:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
