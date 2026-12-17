@@ -623,6 +623,23 @@
     "close_at": "2026-12-16T23:00:38.053Z",
     "close_state": "pregame",
     "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nba|1a|20261216-NYK-NOP:Saddiq Bey:REBOUNDS:over:2.5+20261216-WAS-BOS:Kyshawn George:ASSISTS:over:2.5#0",
+    "pick": "Saddiq Bey Over 2.5 Rebounds",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-170",
+    "close_odds": "-170",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": -7.18,
+    "close_at": "2026-12-17T00:00:31.589Z",
+    "close_state": "pregame",
+    "product": "collector"
    }
   ]
  },
@@ -1321,9 +1338,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797463826.189,
+ "generated": 1797465631.589,
  "player_status": {
-  "built": "2026-12-16 6:30 PM ET",
+  "built": "2026-12-16 7:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1350,6 +1367,17 @@
     "note": "Personal",
     "name": "Payton Pritchard",
     "key": "payton pritchard"
+   },
+   {
+    "sp": "NBA",
+    "team": "San Antonio Spurs",
+    "label": "Out",
+    "raw": "Out",
+    "src": "Sleeper player list",
+    "posted": "2026-12-15 7:35 PM ET",
+    "note": "Ankle",
+    "name": "Dylan Harper",
+    "key": "dylan harper"
    },
    {
     "sp": "NBA",
@@ -1452,17 +1480,6 @@
    },
    {
     "sp": "NBA",
-    "team": "San Antonio Spurs",
-    "label": "Out",
-    "raw": "Out",
-    "src": "Sleeper player list",
-    "posted": "2026-12-15 7:35 PM ET",
-    "note": "Ankle",
-    "name": "Dylan Harper",
-    "key": "dylan harper"
-   },
-   {
-    "sp": "NBA",
     "team": "Milwaukee Bucks",
     "label": "GTD",
     "raw": "GTD",
@@ -1520,7 +1537,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 6:30 PM ET",
+  "checked_et": "2026-12-16 7:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }

@@ -1532,7 +1532,15 @@
       "Minutes down: 23.7 a game in his last 3, was 30.9",
       "Teammates out: Bennedict Mathurin, Karlo Matković"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -170,
+      "fair": 0.5844,
+      "books": 7,
+      "at": "2026-12-17T00:00:31.589Z"
+     },
+     "clv": -0.0718,
+     "clvLogged": true
     },
     {
      "sport": "nba",
@@ -2640,6 +2648,28 @@
     "rows": 398,
     "entries": 200,
     "bytes": 224023
+   }
+  },
+  "1900": {
+   "nba": {
+    "rows": 783,
+    "entries": 460,
+    "bytes": 392258
+   },
+   "nhl": {
+    "rows": 93,
+    "entries": 86,
+    "bytes": 38191
+   },
+   "ncaaf": {
+    "rows": 167,
+    "entries": 85,
+    "bytes": 47311
+   },
+   "ncaab": {
+    "rows": 41,
+    "entries": 18,
+    "bytes": 31311
    }
   }
  }
