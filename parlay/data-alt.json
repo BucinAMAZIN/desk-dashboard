@@ -1445,14 +1445,47 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797489026.243,
+ "generated": 1797490828.539,
  "player_status": {
-  "built": "2026-12-17 1:30 AM ET",
+  "built": "2026-12-17 2:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
   },
   "players": [
+   {
+    "sp": "NBA",
+    "team": "Philadelphia 76ers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 4:30 PM ET",
+    "note": "Hamstring",
+    "name": "Jaylen Brown",
+    "key": "jaylen brown"
+   },
+   {
+    "sp": "NBA",
+    "team": "Dallas Mavericks",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-15 6:30 PM ET",
+    "note": "Thumb",
+    "name": "Kyrie Irving",
+    "key": "kyrie irving"
+   },
+   {
+    "sp": "NBA",
+    "team": "Philadelphia 76ers",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-14 3:20 AM ET",
+    "note": "Hamstring",
+    "name": "Dean Wade",
+    "key": "dean wade"
+   },
    {
     "sp": "NHL",
     "team": "Calgary Flames",
@@ -1523,7 +1556,7 @@
  },
  "late_injury": {
   "date": "2026-12-17",
-  "checked_et": "2026-12-17 1:30 AM ET",
+  "checked_et": "2026-12-17 2:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
