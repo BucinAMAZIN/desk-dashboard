@@ -674,6 +674,23 @@
     "close_at": "2026-12-17T01:30:22.723Z",
     "close_state": "pregame",
     "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nhl|1a|20261216-SJS-VGK:Will Smith:SHOTS_ON_GOAL:over:1.5+20261216-NYI-COL:Mathew Barzal:SHOTS_ON_GOAL:over:1.5#0",
+    "pick": "Will Smith Over 1.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-230",
+    "close_odds": "-230",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -13.21,
+    "close_at": "2026-12-17T02:00:54.585Z",
+    "close_state": "pregame",
+    "product": "collector"
    }
   ]
  },
@@ -1372,9 +1389,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797471022.723,
+ "generated": 1797472854.585,
  "player_status": {
-  "built": "2026-12-16 8:30 PM ET",
+  "built": "2026-12-16 9:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1571,7 +1588,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 8:30 PM ET",
+  "checked_et": "2026-12-16 9:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }

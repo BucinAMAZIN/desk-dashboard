@@ -506,7 +506,15 @@
       "Ice time down: 20.2 min in his last 3, was 23.5",
       "Teammates out: Alex Pietrangelo, Brett Howden (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -105,
+      "fair": 0.474,
+      "books": 17,
+      "at": "2026-12-17T02:00:54.585Z"
+     },
+     "clv": 0.0428,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1065,7 +1073,15 @@
      "watch": [
       "Teammates out: Alex Pietrangelo, Brett Howden (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": 155,
+      "fair": 0.3832,
+      "books": 17,
+      "at": "2026-12-17T02:00:54.585Z"
+     },
+     "clv": 0.0729,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1163,7 +1179,15 @@
      "watch": [
       "Teammates out: Igor Chernyshov, Logan Couture, Quentin Musty"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": 250,
+      "fair": 0.2872,
+      "books": 13,
+      "at": "2026-12-17T02:00:54.585Z"
+     },
+     "clv": 0.0339,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -1260,7 +1284,15 @@
      "watch": [
       "Teammates out: Igor Chernyshov, Logan Couture, Quentin Musty"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -125,
+      "fair": 0.5105,
+      "books": 17,
+      "at": "2026-12-17T02:00:54.585Z"
+     },
+     "clv": -0.0254,
+     "clvLogged": true
     }
    ],
    "counted": {
@@ -2279,7 +2311,15 @@
      "watch": [
       "Teammates out: Igor Chernyshov, Logan Couture, Quentin Musty"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "close": {
+      "hrOdds": -230,
+      "fair": 0.6049,
+      "books": 13,
+      "at": "2026-12-17T02:00:54.585Z"
+     },
+     "clv": -0.1321,
+     "clvLogged": true
     },
     {
      "sport": "nhl",
@@ -2762,6 +2802,13 @@
     "rows": 143,
     "entries": 81,
     "bytes": 65035
+   }
+  },
+  "2100": {
+   "nba": {
+    "rows": 312,
+    "entries": 205,
+    "bytes": 165604
    }
   }
  }
