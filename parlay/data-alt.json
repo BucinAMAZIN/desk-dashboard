@@ -308,19 +308,19 @@
     "prop": "NHL parlay",
     "pick": "2-leg",
     "odds": "+106",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "Loss",
     "sub": "Will Smith Over 1.5 Shots On Goal + Mathew Barzal Over 1.5 Shots On Goal",
     "leg": false,
     "img": null,
     "alt": true,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": -1,
     "legs": [
      {
       "pick": "Will Smith Over 1.5 Shots On Goal",
-      "result": null,
-      "stat": ""
+      "result": "L",
+      "stat": "1 SOG"
      },
      {
       "pick": "Mathew Barzal Over 1.5 Shots On Goal",
@@ -340,11 +340,11 @@
    "O": {
     "tickets": {
      "w": 0,
-     "l": 4,
+     "l": 5,
      "p": 0,
      "pct": 0,
-     "units": -4,
-     "pending": 1
+     "units": -5,
+     "pending": 0
     },
     "legs": {
      "w": 0,
@@ -404,20 +404,24 @@
    [
     "12/16",
     -7
+   ],
+   [
+    "12/16",
+    -8
    ]
   ],
   "overall": {
    "parlay": {
     "w": 0,
-    "l": 3,
+    "l": 4,
     "p": 0,
     "pct": 0
    },
    "legs": {
-    "w": 2,
-    "l": 3,
+    "w": 3,
+    "l": 4,
     "p": 0,
-    "pct": 40
+    "pct": 43
    }
   }
  },
@@ -1281,8 +1285,8 @@
      "pick": "2-leg",
      "odds": "+106",
      "game": "",
-     "status": "Pending",
-     "desc": "2-leg +106 — Pending",
+     "status": "Loss",
+     "desc": "2-leg +106 — Loss",
      "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
      "legs": [
       {
@@ -1292,9 +1296,9 @@
        "hr": "-230",
        "game": "Golden Knights vs. Sharks",
        "start_et": "Wed 12/16 10:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Loss",
+       "res": "L",
+       "stat": "1 SOG",
        "alt": true,
        "why": "Hit: 8/10 at line, 5/5 (L10 avg 2.6 vs 1.5 line) · Season 26/37 · TOI L10 16 · Matchup: VGK 23/32 vs this stat (26.1 allowed per game, 1 = best for the side taken) · Fair -149 from 6 books (no-vig consensus, exchanges count double), edge -14.2%",
        "ctx": {
@@ -1441,9 +1445,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797485422.802,
+ "generated": 1797487225.571,
  "player_status": {
-  "built": "2026-12-17 12:30 AM ET",
+  "built": "2026-12-17 1:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1519,7 +1523,7 @@
  },
  "late_injury": {
   "date": "2026-12-17",
-  "checked_et": "2026-12-17 12:30 AM ET",
+  "checked_et": "2026-12-17 1:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }

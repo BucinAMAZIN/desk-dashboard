@@ -1,5 +1,5 @@
 {
- "generated": 1797485422.802,
+ "generated": 1797487225.571,
  "today": {
   "title": "Dec 17 picks (Hard Rock)",
   "tickets": [],
@@ -248,9 +248,9 @@
      "hr": "-110",
      "game": "Golden Knights vs. Sharks",
      "start_et": "Wed 12/16 10:00 PM ET",
-     "status": "Pending",
-     "res": "",
-     "stat": "",
+     "status": "Win",
+     "res": "W",
+     "stat": "2 pts",
      "alt": false,
      "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.3 vs 0.5 line) · Season 22/37 · TOI L10 17.7 · Matchup: VGK 25/32 vs this stat (7.7 allowed per game, 1 = best for the side taken) · Fair -101 from 11 books (no-vig consensus, exchanges count double), edge -4.0%",
      "ctx": {
@@ -313,8 +313,8 @@
      "pick": "2-leg",
      "odds": "+120",
      "game": "",
-     "status": "Pending",
-     "desc": "2-leg +120 — Pending",
+     "status": "Win",
+     "desc": "2-leg +120 — Win",
      "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
      "legs": [
       {
@@ -324,9 +324,9 @@
        "hr": "-225",
        "game": "Golden Knights vs. Sharks",
        "start_et": "Wed 12/16 10:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "1 pts",
        "alt": false,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.9 vs 0.5 line) · Season 26/35 · TOI L10 20.7 · Matchup: VGK 25/32 vs this stat (7.7 allowed per game, 1 = best for the side taken) · Fair -195 from 7 books (no-vig consensus, exchanges count double), edge -4.6%",
        "ctx": {
@@ -2157,22 +2157,22 @@
  "record": {
   "overall": {
    "parlay": {
-    "w": 2,
+    "w": 3,
     "l": 1,
     "p": 0,
-    "pct": 67
+    "pct": 75
    },
    "legs": {
-    "w": 5,
+    "w": 7,
     "l": 1,
     "p": 0,
-    "pct": 83
+    "pct": 88
    },
    "potd": {
-    "w": 2,
+    "w": 3,
     "l": 1,
     "p": 0,
-    "pct": 67
+    "pct": 75
    }
   },
   "props": [],
@@ -7513,6 +7513,26 @@
    [
     "12/16",
     1
+   ],
+   [
+    "12/16",
+    0
+   ],
+   [
+    "12/16",
+    1
+   ],
+   [
+    "12/16",
+    2
+   ],
+   [
+    "12/16",
+    3
+   ],
+   [
+    "12/16",
+    4
    ]
   ],
   "counted_elsewhere": []
@@ -19270,9 +19290,9 @@
     "hr": "+120",
     "game": "Golden Knights vs. Sharks",
     "start_et": "Wed 12/16 10:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "3 SOG",
     "alt": false,
     "why": "Hit: 5/10 at line, 1/5 (L10 avg 1.4 vs 1.5 line) · Season 18/34 · TOI L10 22.5 · Matchup: SJS 31/32 vs this stat (30.3 allowed per game, 1 = best for the side taken) · Fair +110 from 10 books (no-vig consensus, exchanges count double), edge 4.9%",
     "ctx": {
@@ -19657,9 +19677,9 @@
     "hr": "+180",
     "game": "Golden Knights vs. Sharks",
     "start_et": "Wed 12/16 10:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
     "why": "Hit: 3/10 at line, 1/5 (L10 avg 0.3 vs 0.5 line) · Season 11/34 · TOI L10 15.2 · Matchup: SJS 3/32 vs this stat (6.4 allowed per game, 1 = best for the side taken) · Fair +161 from 12 books (no-vig consensus, exchanges count double), edge 7.1%",
     "ctx": {
@@ -19727,9 +19747,9 @@
     "hr": "+260",
     "game": "Golden Knights vs. Sharks",
     "start_et": "Wed 12/16 10:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
     "why": "Hit: 2/10 at line, 0/5 (L10 avg 0.2 vs 0.5 line) · Season 8/35 · TOI L10 15.2 · Matchup: VGK 25/32 vs this stat (4.8 allowed per game, 1 = best for the side taken) · Fair +245 from 5 books (no-vig consensus, exchanges count double), edge 4.5%",
     "ctx": {
@@ -19979,39 +19999,39 @@
  },
  "edge_record": {
   "overall": {
-   "w": 7,
-   "l": 7,
+   "w": 9,
+   "l": 8,
    "p": 0,
-   "pct": 50,
-   "units": 3.61,
-   "pending": 3
+   "pct": 53,
+   "units": 7.01,
+   "pending": 0
   },
   "by_sport": {
    "NHL": {
-    "w": 7,
-    "l": 7,
+    "w": 9,
+    "l": 8,
     "p": 0,
-    "pct": 50,
-    "units": 3.61,
-    "pending": 3
+    "pct": 53,
+    "units": 7.01,
+    "pending": 0
    }
   },
   "by_prop": {
    "NHL SOG": {
     "w": 5,
-    "l": 4,
-    "p": 0,
-    "pct": 56,
-    "units": 2.16,
-    "pending": 1
-   },
-   "NHL Assists": {
-    "w": 2,
-    "l": 2,
+    "l": 5,
     "p": 0,
     "pct": 50,
-    "units": 2.45,
-    "pending": 2
+    "units": 1.16,
+    "pending": 0
+   },
+   "NHL Assists": {
+    "w": 4,
+    "l": 2,
+    "p": 0,
+    "pct": 67,
+    "units": 6.85,
+    "pending": 0
    },
    "NHL POINTS": {
     "w": 0,
@@ -28320,10 +28340,10 @@
     "prop": "NHL SOG",
     "pick": "Shea Theodore Under 1.5 Shots On Goal",
     "odds": "+120",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "3 SOG",
     "alt": false,
-    "uu": 0,
+    "uu": -1,
     "game": "Golden Knights vs. Sharks",
     "leg": false,
     "img": null,
@@ -28433,10 +28453,10 @@
     "prop": "NHL Assists",
     "pick": "Ivan Barbashev Over 0.5 Assists",
     "odds": "+180",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
-    "uu": 0,
+    "uu": 1.8,
     "game": "Golden Knights vs. Sharks",
     "leg": false,
     "img": null,
@@ -28454,10 +28474,10 @@
     "prop": "NHL Assists",
     "pick": "Mason Marchment Over 0.5 Assists",
     "odds": "+260",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
-    "uu": 0,
+    "uu": 2.6,
     "game": "Golden Knights vs. Sharks",
     "leg": false,
     "img": null,
@@ -28475,10 +28495,10 @@
     "prop": "NHL POINTS",
     "pick": "Ivar Stenberg Over 0.5 Points",
     "odds": "-110",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "2 pts",
     "alt": false,
-    "uu": 0,
+    "uu": 0.9091,
     "game": "Golden Knights vs. Sharks",
     "leg": false,
     "img": null,
@@ -28534,19 +28554,19 @@
     "prop": "NHL parlay",
     "pick": "2-leg",
     "odds": "+120",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "Win",
     "sub": "Macklin Celebrini Over 0.5 Points + Devon Toews Under 0.5 Assists",
     "leg": false,
     "img": null,
     "alt": false,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": 1.2,
     "legs": [
      {
       "pick": "Macklin Celebrini Over 0.5 Points",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "1 pts"
      },
      {
       "pick": "Devon Toews Under 0.5 Assists",
@@ -28565,12 +28585,12 @@
   "summary": {
    "O": {
     "tickets": {
-     "w": 5,
+     "w": 7,
      "l": 4,
      "p": 0,
-     "pct": 56,
-     "units": 1.01,
-     "pending": 2
+     "pct": 64,
+     "units": 3.12,
+     "pending": 0
     },
     "legs": {
      "w": 0,
@@ -28583,12 +28603,12 @@
    },
    "E": {
     "tickets": {
-     "w": 7,
-     "l": 7,
+     "w": 9,
+     "l": 8,
      "p": 0,
-     "pct": 50,
-     "units": 3.61,
-     "pending": 3
+     "pct": 53,
+     "units": 7.01,
+     "pending": 0
     },
     "legs": {
      "w": 0,
@@ -28651,12 +28671,12 @@
  },
  "late_injury": {
   "date": "2026-12-17",
-  "checked_et": "2026-12-17 12:30 AM ET",
+  "checked_et": "2026-12-17 1:00 AM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-17 12:30 AM ET",
+  "built": "2026-12-17 1:00 AM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
