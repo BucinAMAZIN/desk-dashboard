@@ -165,8 +165,8 @@
     "legs": [
      {
       "pick": "Saddiq Bey Over 2.5 Rebounds",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "5 reb"
      },
      {
       "pick": "Kyshawn George Over 2.5 Assists",
@@ -1131,9 +1131,9 @@
        "hr": "-170",
        "game": "Pelicans vs. Knicks",
        "start_et": "Wed 12/16 08:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "5 reb",
        "alt": true,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 4.2 vs 2.5 line) · Season 24/27 · Minutes L5 23/16/32/27/32 · Matchup: NYK 15/30 vs this stat (5.4 allowed per player with 20+ min, 1 = best for the side taken) · Fair -114 from 1 books (no-vig consensus, exchanges count double), edge -15.4%",
        "ctx": {
@@ -1168,6 +1168,8 @@
        "dk": {
         "na": true
        },
+       "gkey": "NBA:401910126",
+       "espn_event": "401910126",
        "watch": [
         "Minutes down: 23.7 a game in his last 3, was 30.9",
         "Teammates out: Bennedict Mathurin, Karlo Matković"
@@ -1433,9 +1435,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797478224.404,
+ "generated": 1797480029.448,
  "player_status": {
-  "built": "2026-12-16 10:30 PM ET",
+  "built": "2026-12-16 11:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1632,7 +1634,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 10:30 PM ET",
+  "checked_et": "2026-12-16 11:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }

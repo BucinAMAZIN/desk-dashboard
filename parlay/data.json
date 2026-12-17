@@ -1,5 +1,5 @@
 {
- "generated": 1797478224.404,
+ "generated": 1797480029.448,
  "today": {
   "title": "Dec 16 picks (Hard Rock)",
   "tickets": [],
@@ -86,8 +86,8 @@
      "pick": "2-leg",
      "odds": "+137",
      "game": "",
-     "status": "Pending",
-     "desc": "2-leg +137 — Pending",
+     "status": "Win",
+     "desc": "2-leg +137 — Win",
      "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
      "legs": [
       {
@@ -173,9 +173,9 @@
        "hr": "-165",
        "game": "Pelicans vs. Knicks",
        "start_et": "Wed 12/16 08:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Win",
+       "res": "W",
+       "stat": "1 reb",
        "alt": false,
        "why": "Hit: 9/10 at line, 5/5 (L10 avg 2.8 vs 3.5 line) · Season 19/26 · Minutes L5 36/37/37/38/38 · Matchup: NOP 24/30 vs this stat (5.6 allowed per player with 20+ min, 1 = best for the side taken) · Fair -141 from 15 books (no-vig consensus, exchanges count double), edge -5.9%",
        "ctx": {
@@ -210,6 +210,8 @@
        "dk": {
         "na": true
        },
+       "gkey": "NBA:401910126",
+       "espn_event": "401910126",
        "watch": [
         "Teammates out: Jordan Clarkson, Miles McBride, Mohamed Diawara"
        ],
@@ -2155,16 +2157,16 @@
  "record": {
   "overall": {
    "parlay": {
-    "w": 1,
+    "w": 2,
     "l": 1,
     "p": 0,
-    "pct": 50
+    "pct": 67
    },
    "legs": {
-    "w": 3,
+    "w": 5,
     "l": 1,
     "p": 0,
-    "pct": 75
+    "pct": 83
    },
    "potd": {
     "w": 2,
@@ -7491,6 +7493,10 @@
    [
     "12/16",
     -4
+   ],
+   [
+    "12/16",
+    -3
    ]
   ],
   "counted_elsewhere": []
@@ -28474,14 +28480,14 @@
     "prop": "NBA parlay",
     "pick": "2-leg",
     "odds": "+137",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "Win",
     "sub": "Andrew Nembhard Over 0.5 Steals + Jalen Brunson Under 3.5 Rebounds",
     "leg": false,
     "img": null,
     "alt": false,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": 1.37,
     "legs": [
      {
       "pick": "Andrew Nembhard Over 0.5 Steals",
@@ -28490,8 +28496,8 @@
      },
      {
       "pick": "Jalen Brunson Under 3.5 Rebounds",
-      "result": null,
-      "stat": ""
+      "result": "W",
+      "stat": "1 reb"
      }
     ],
     "display_label": "+100",
@@ -28543,12 +28549,12 @@
   "summary": {
    "O": {
     "tickets": {
-     "w": 3,
+     "w": 4,
      "l": 4,
      "p": 0,
-     "pct": 43,
-     "units": -1.27,
-     "pending": 4
+     "pct": 50,
+     "units": 0.1,
+     "pending": 3
     },
     "legs": {
      "w": 0,
@@ -28629,12 +28635,12 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 10:30 PM ET",
+  "checked_et": "2026-12-16 11:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-16 10:30 PM ET",
+  "built": "2026-12-16 11:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"

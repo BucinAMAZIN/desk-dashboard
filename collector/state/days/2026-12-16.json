@@ -1459,7 +1459,7 @@
      "kind": "player",
      "gameId": "20261216-NYK-NOP",
      "feedGame": "20261216-NYK-NOP",
-     "espnGame": null,
+     "espnGame": "401910126",
      "start": "2026-12-17T01:00:00.000+00:00",
      "market": "REBOUNDS",
      "side": "under",
@@ -1543,11 +1543,23 @@
      "watch": [
       "Teammates out: Jordan Clarkson, Miles McBride, Mohamed Diawara"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 reb",
+      "at": "2026-12-17T04:00:29.448Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 137,
+    "at": "2026-12-17T04:00:29.448Z"
    }
   },
   {
@@ -1564,7 +1576,7 @@
      "kind": "player",
      "gameId": "20261216-NYK-NOP",
      "feedGame": "20261216-NYK-NOP",
-     "espnGame": null,
+     "espnGame": "401910126",
      "start": "2026-12-17T01:00:00.000+00:00",
      "market": "REBOUNDS",
      "side": "over",
@@ -1654,7 +1666,13 @@
       "at": "2026-12-17T00:00:31.589Z"
      },
      "clv": -0.0718,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 5,
+      "stat": "5 reb",
+      "at": "2026-12-17T04:00:29.448Z"
+     }
     },
     {
      "sport": "nba",
@@ -2523,7 +2541,7 @@
    "nhl": "posted"
   },
   "plus100": {
-   "nba": "posted",
+   "nba": "chain_done",
    "nhl": "posted"
   },
   "plus250": {
