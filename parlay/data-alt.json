@@ -112,10 +112,10 @@
     "prop": "NBA Spread",
     "pick": "GSW -8.5",
     "odds": "+300",
-    "res": "",
-    "stat": "",
+    "res": "L",
+    "stat": "GSW 106-129 IND",
     "alt": true,
-    "uu": 0,
+    "uu": -1,
     "game": "Pacers vs. Warriors",
     "leg": false,
     "img": null,
@@ -154,14 +154,14 @@
     "prop": "NBA parlay",
     "pick": "2-leg",
     "odds": "+101",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "Loss",
     "sub": "Saddiq Bey Over 2.5 Rebounds + Kyshawn George Over 2.5 Assists",
     "leg": false,
     "img": null,
     "alt": true,
     "fam": "Parlay",
-    "uu": 0,
+    "uu": -1,
     "legs": [
      {
       "pick": "Saddiq Bey Over 2.5 Rebounds",
@@ -170,8 +170,8 @@
      },
      {
       "pick": "Kyshawn George Over 2.5 Assists",
-      "result": null,
-      "stat": ""
+      "result": "L",
+      "stat": "1 ast"
      }
     ],
     "display_label": "+100",
@@ -201,14 +201,14 @@
     "prop": "+250",
     "pick": "+250 3-leg #1",
     "odds": "+201",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "Loss",
     "alt": true,
     "leg": false,
     "img": null,
     "sub": "Grayson Allen Over 9.5 Points + Brandin Podziemski Over 1.5 Threes + Terrence Shannon Over 9.5 Points",
     "fam": "Parlay",
-    "uu": 0
+    "uu": -1
    },
    {
     "date": "2026-12-16",
@@ -231,8 +231,8 @@
     "prop": "NBA +250 leg",
     "pick": "Grayson Allen Over 9.5 Points",
     "odds": "-275",
-    "res": "",
-    "stat": "—",
+    "res": "L",
+    "stat": "7 pts",
     "alt": true,
     "fam": "POINTS",
     "img": null,
@@ -260,8 +260,8 @@
     "prop": "NBA +250 leg",
     "pick": "Brandin Podziemski Over 1.5 Threes",
     "odds": "-190",
-    "res": "",
-    "stat": "—",
+    "res": "W",
+    "stat": "2 3PM",
     "alt": true,
     "fam": "3PM",
     "img": null,
@@ -340,11 +340,11 @@
    "O": {
     "tickets": {
      "w": 0,
-     "l": 2,
+     "l": 4,
      "p": 0,
      "pct": 0,
-     "units": -2,
-     "pending": 3
+     "units": -4,
+     "pending": 1
     },
     "legs": {
      "w": 0,
@@ -358,11 +358,11 @@
    "E": {
     "tickets": {
      "w": 0,
-     "l": 1,
+     "l": 2,
      "p": 0,
      "pct": 0,
-     "units": -1,
-     "pending": 2
+     "units": -2,
+     "pending": 1
     },
     "legs": {
      "w": 0,
@@ -388,31 +388,43 @@
    [
     "12/15",
     -3
+   ],
+   [
+    "12/16",
+    -4
+   ],
+   [
+    "12/16",
+    -5
+   ],
+   [
+    "12/16",
+    -6
    ]
   ],
   "overall": {
    "parlay": {
     "w": 0,
-    "l": 2,
+    "l": 3,
     "p": 0,
     "pct": 0
    },
    "legs": {
     "w": 2,
-    "l": 2,
+    "l": 3,
     "p": 0,
-    "pct": 50
+    "pct": 40
    }
   }
  },
  "edge_record": {
   "overall": {
    "w": 0,
-   "l": 1,
+   "l": 2,
    "p": 0,
    "pct": 0,
-   "units": -1,
-   "pending": 2
+   "units": -2,
+   "pending": 1
   },
   "by_sport": {
    "NHL": {
@@ -425,11 +437,11 @@
    },
    "NBA": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pct": 0,
-    "units": 0,
-    "pending": 2
+    "units": -1,
+    "pending": 1
    }
   },
   "by_prop": {
@@ -443,11 +455,11 @@
    },
    "NBA Spread": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
     "pct": 0,
-    "units": 0,
-    "pending": 1
+    "units": -1,
+    "pending": 0
    },
    "NBA Rebounds": {
     "w": 0,
@@ -462,12 +474,36 @@
  "safe250_record": {
   "overall": {
    "w": 0,
-   "l": 0,
+   "l": 1,
    "p": 0,
    "pct": 0
   },
-  "by_sport": {},
-  "by_rule": {}
+  "by_sport": {
+   "NBA": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "pct": 0
+   }
+  },
+  "by_rule": {
+   "collector-plus250-v1": {
+    "overall": {
+     "w": 0,
+     "l": 1,
+     "p": 0,
+     "pct": 0
+    },
+    "by_sport": {
+     "NBA": {
+      "w": 0,
+      "l": 1,
+      "p": 0,
+      "pct": 0
+     }
+    }
+   }
+  }
  },
  "clv": {
   "plays": [
@@ -710,9 +746,9 @@
     "hr": "+300",
     "game": "Pacers vs. Warriors",
     "start_et": "Wed 12/16 07:00 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Loss",
+    "res": "L",
+    "stat": "GSW 106-129 IND",
     "alt": true,
     "why": "Fair +272 from 11 books (no-vig consensus, exchanges count double), edge 7.6%",
     "ctx": {
@@ -729,6 +765,8 @@
     "dk": {
      "na": true
     },
+    "gkey": "NBA:401910120",
+    "espn_event": "401910120",
     "edge": 0.0759,
     "fair": "+272",
     "grade": "B",
@@ -840,7 +878,7 @@
     ],
     "max_legs": 4,
     "locked": true,
-    "status": "Pending",
+    "status": "Loss",
     "legs": [
      {
       "sport": "NBA",
@@ -849,9 +887,9 @@
       "hr": "-275",
       "game": "Hornets vs. Clippers",
       "start_et": "Wed 12/16 07:00 PM ET",
-      "status": "Pending",
-      "res": "",
-      "stat": "",
+      "status": "Loss",
+      "res": "L",
+      "stat": "7 pts",
       "alt": true,
       "why": "Hit: 10/10 at line, 5/5 (L10 avg 14.4 vs 9.5 line) · Season 17/20 · Minutes L5 29/27/34/35/27 · Matchup: LAC 3/30 vs this stat (16 allowed per player with 20+ min, 1 = best for the side taken) · Fair -211 from 2 books (no-vig consensus, exchanges count double), edge -7.4%",
       "ctx": {
@@ -886,6 +924,8 @@
       "dk": {
        "na": true
       },
+      "gkey": "NBA:401910118",
+      "espn_event": "401910118",
       "watch": [
        "Teammates out: Kon Knueppel"
       ],
@@ -907,9 +947,9 @@
       "hr": "-190",
       "game": "Pacers vs. Warriors",
       "start_et": "Wed 12/16 07:00 PM ET",
-      "status": "Pending",
-      "res": "",
-      "stat": "",
+      "status": "Win",
+      "res": "W",
+      "stat": "2 3PM",
       "alt": true,
       "why": "Hit: 8/10 at line, 4/5 (L10 avg 2.9 vs 1.5 line) · Season 19/23 · Minutes L5 30/37/33/37/36 · Matchup: IND 9/30 vs this stat (1.9 allowed per player with 20+ min, 1 = best for the side taken) · Fair -168 from 6 books (no-vig consensus, exchanges count double), edge -4.4%",
       "ctx": {
@@ -944,6 +984,8 @@
       "dk": {
        "na": true
       },
+      "gkey": "NBA:401910120",
+      "espn_event": "401910120",
       "watch": [
        "Teammates out: Jimmy Butler III, Kristaps Porziņģis, Moses Moody (+1 day-to-day)"
       ],
@@ -1078,8 +1120,8 @@
      "pick": "2-leg",
      "odds": "+101",
      "game": "",
-     "status": "Pending",
-     "desc": "2-leg +101 — Pending",
+     "status": "Loss",
+     "desc": "2-leg +101 — Loss",
      "why": "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.",
      "legs": [
       {
@@ -1154,9 +1196,9 @@
        "hr": "-375",
        "game": "Celtics vs. Wizards",
        "start_et": "Wed 12/16 07:00 PM ET",
-       "status": "Pending",
-       "res": "",
-       "stat": "",
+       "status": "Loss",
+       "res": "L",
+       "stat": "1 ast",
        "alt": true,
        "why": "Hit: 10/10 at line, 5/5 (L10 avg 4.5 vs 2.5 line) · Season 23/26 · Minutes L5 31/33/36/38/30 · Matchup: BOS 26/30 vs this stat (3.3 allowed per player with 20+ min, 1 = best for the side taken)",
        "ctx": {
@@ -1191,6 +1233,8 @@
        "dk": {
         "na": true
        },
+       "gkey": "NBA:401910117",
+       "espn_event": "401910117",
        "watch": [
         "Teammates out: Jamir Watkins, Justin Champagnie, Tristan Vukcevic (+1 day-to-day)"
        ],
@@ -1389,9 +1433,9 @@
    "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
   }
  },
- "generated": 1797474623.218,
+ "generated": 1797476425.65,
  "player_status": {
-  "built": "2026-12-16 9:30 PM ET",
+  "built": "2026-12-16 10:00 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"
@@ -1588,7 +1632,7 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 9:30 PM ET",
+  "checked_et": "2026-12-16 10:00 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  }
