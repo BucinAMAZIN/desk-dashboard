@@ -1,5 +1,5 @@
 {
- "generated": 1797476425.65,
+ "generated": 1797478224.404,
  "today": {
   "title": "Dec 16 picks (Hard Rock)",
   "tickets": [],
@@ -14,9 +14,9 @@
      "hr": "-125",
      "game": "Raptors vs. Spurs",
      "start_et": "Wed 12/16 07:30 PM ET",
-     "status": "Pending",
-     "res": "",
-     "stat": "",
+     "status": "Win",
+     "res": "W",
+     "stat": "23 PRA",
      "alt": false,
      "why": "Hit: 10/10 at line, 5/5 (L10 avg 30.7 vs 21.5 line) · Season 15/16 · Minutes L5 29/23/39/37/37 · Matchup: SAS 24/30 vs this stat (23.5 allowed per player with 20+ min, 1 = best for the side taken) · Fair -108 from 2 books (no-vig consensus, exchanges count double), edge -6.7%",
      "ctx": {
@@ -51,6 +51,8 @@
      "dk": {
       "na": true
      },
+     "gkey": "NBA:401910123",
+     "espn_event": "401910123",
      "watch": [
       "Minutes down: 30.3 a game in his last 3, was 35.4",
       "Teammates out: Kawhi Leonard, Trayce Jackson-Davis (+1 day-to-day)"
@@ -2165,10 +2167,10 @@
     "pct": 75
    },
    "potd": {
-    "w": 1,
+    "w": 2,
     "l": 1,
     "p": 0,
-    "pct": 50
+    "pct": 67
    }
   },
   "props": [],
@@ -7481,6 +7483,14 @@
    [
     "12/15",
     -6
+   ],
+   [
+    "12/16",
+    -5
+   ],
+   [
+    "12/16",
+    -4
    ]
   ],
   "counted_elsewhere": []
@@ -19555,9 +19565,9 @@
     "hr": "+250",
     "game": "Flyers vs. Rangers",
     "start_et": "Wed 12/16 07:30 PM ET",
-    "status": "Pending",
-    "res": "",
-    "stat": "",
+    "status": "Win",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
     "why": "Hit: 6/10 at line, 3/5 (L10 avg 0.7 vs 0.5 line) · Season 13/31 · TOI L10 16.3 · Matchup: NYR 16/32 vs this stat (5.4 allowed per game, 1 = best for the side taken) · Fair +219 from 10 books (no-vig consensus, exchanges count double), edge 9.8%",
     "ctx": {
@@ -19947,21 +19957,21 @@
  },
  "edge_record": {
   "overall": {
-   "w": 3,
+   "w": 4,
    "l": 7,
    "p": 0,
-   "pct": 30,
-   "units": -2.65,
-   "pending": 7
+   "pct": 36,
+   "units": -0.15,
+   "pending": 6
   },
   "by_sport": {
    "NHL": {
-    "w": 3,
+    "w": 4,
     "l": 7,
     "p": 0,
-    "pct": 30,
-    "units": -2.65,
-    "pending": 7
+    "pct": 36,
+    "units": -0.15,
+    "pending": 6
    }
   },
   "by_prop": {
@@ -19974,12 +19984,12 @@
     "pending": 4
    },
    "NHL Assists": {
-    "w": 1,
+    "w": 2,
     "l": 2,
     "p": 0,
-    "pct": 33,
-    "units": -0.05,
-    "pending": 3
+    "pct": 50,
+    "units": 2.45,
+    "pending": 2
    },
    "NHL POINTS": {
     "w": 0,
@@ -28245,10 +28255,10 @@
     "prop": "NBA PRA",
     "pick": "RJ Barrett Over 21.5 Pts + Reb + Ast",
     "odds": "-125",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "23 PRA",
     "alt": false,
-    "uu": 0,
+    "uu": 0.8,
     "game": "Raptors vs. Spurs",
     "leg": false,
     "img": null,
@@ -28380,10 +28390,10 @@
     "prop": "NHL Assists",
     "pick": "Denver Barkey Over 0.5 Assists",
     "odds": "+250",
-    "res": "",
-    "stat": "",
+    "res": "W",
+    "stat": "1 ast",
     "alt": false,
-    "uu": 0,
+    "uu": 2.5,
     "game": "Flyers vs. Rangers",
     "leg": false,
     "img": null,
@@ -28533,12 +28543,12 @@
   "summary": {
    "O": {
     "tickets": {
-     "w": 2,
+     "w": 3,
      "l": 4,
      "p": 0,
-     "pct": 33,
-     "units": -2.07,
-     "pending": 5
+     "pct": 43,
+     "units": -1.27,
+     "pending": 4
     },
     "legs": {
      "w": 0,
@@ -28551,12 +28561,12 @@
    },
    "E": {
     "tickets": {
-     "w": 3,
+     "w": 4,
      "l": 7,
      "p": 0,
-     "pct": 30,
-     "units": -2.65,
-     "pending": 7
+     "pct": 36,
+     "units": -0.15,
+     "pending": 6
     },
     "legs": {
      "w": 0,
@@ -28619,12 +28629,12 @@
  },
  "late_injury": {
   "date": "2026-12-16",
-  "checked_et": "2026-12-16 10:00 PM ET",
+  "checked_et": "2026-12-16 10:30 PM ET",
   "stage": "Sleeper + pulled props",
   "flags": []
  },
  "player_status": {
-  "built": "2026-12-16 10:00 PM ET",
+  "built": "2026-12-16 10:30 PM ET",
   "sources": {
    "sleeper": "Sleeper player list (once a day)",
    "hardrock": "Hard Rock props pulled after posting (every run)"

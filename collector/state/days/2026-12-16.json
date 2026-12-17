@@ -15,7 +15,7 @@
      "kind": "player",
      "gameId": "20261216-SAS-TOR",
      "feedGame": "20261216-SAS-TOR",
-     "espnGame": null,
+     "espnGame": "401910123",
      "start": "2026-12-17T00:30:00.000+00:00",
      "market": "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS",
      "side": "over",
@@ -103,11 +103,23 @@
       "Minutes down: 30.3 a game in his last 3, was 35.4",
       "Teammates out: Kawhi Leonard, Trayce Jackson-Davis (+1 day-to-day)"
      ],
-     "watchV": 3
+     "watchV": 3,
+     "result": {
+      "res": "W",
+      "actual": 23,
+      "stat": "23 PRA",
+      "at": "2026-12-17T03:30:24.404Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": -125,
+    "at": "2026-12-17T03:30:24.404Z"
    }
   },
   {
@@ -987,11 +999,23 @@
       "at": "2026-12-16T23:30:26.189Z"
      },
      "clv": 0.0784,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 ast",
+      "at": "2026-12-17T03:30:24.404Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 250,
+    "at": "2026-12-17T03:30:24.404Z"
    }
   },
   {
@@ -2495,7 +2519,7 @@
  },
  "status": {
   "potd": {
-   "nba": "posted",
+   "nba": "chain_done",
    "nhl": "posted"
   },
   "plus100": {
