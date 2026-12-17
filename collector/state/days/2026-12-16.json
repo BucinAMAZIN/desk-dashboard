@@ -198,7 +198,7 @@
      "kind": "player",
      "gameId": "20261216-LAL-MIN",
      "feedGame": "20261216-LAL-MIN",
-     "espnGame": null,
+     "espnGame": "401910129",
      "start": "2026-12-17T02:30:00.000+00:00",
      "market": "REBOUNDS",
      "side": "over",
@@ -303,11 +303,23 @@
       "at": "2026-12-17T01:30:22.723Z"
      },
      "clv": 0.0121,
-     "clvLogged": true
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 5,
+      "stat": "5 reb",
+      "at": "2026-12-17T05:30:22.802Z"
+     }
     }
    ],
    "counted": {
-    "posted": true
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 125,
+    "at": "2026-12-17T05:30:22.802Z"
    }
   },
   {
