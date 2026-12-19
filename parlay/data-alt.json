@@ -1,0 +1,2186 @@
+{
+ "line_set": "alt",
+ "results_v2": {
+  "rows": [
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-15|edge|nhl|1a|20261215-FLO-BOS:James Hagens:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "James Hagens Over 2.5 Shots On Goal",
+    "odds": "+230",
+    "res": "L",
+    "stat": "1 SOG",
+    "alt": true,
+    "uu": -1,
+    "game": "Bruins vs. Panthers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.1,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-15|plus100|nba|1a|20261215-DEN-POR:Christian Braun:ASSISTS:over:1.5+20261215-SAS-CLE:Stephon Castle:POINTS:over:14.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NBA parlay",
+    "pick": "2-leg",
+    "odds": "+103",
+    "res": "L",
+    "stat": "Loss",
+    "sub": "Christian Braun Over 1.5 Assists + Stephon Castle Over 14.5 Points",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": -1,
+    "legs": [
+     {
+      "pick": "Christian Braun Over 1.5 Assists",
+      "result": "L",
+      "stat": "1 ast"
+     },
+     {
+      "pick": "Stephon Castle Over 14.5 Points",
+      "result": "W",
+      "stat": "23 pts"
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-15",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-15|plus100|nhl|1a|20261215-CGY-BUF:Zach Whitecloud:SHOTS_ON_GOAL:over:0.5+20261215-NYI-UTA:Mathew Barzal:SHOTS_ON_GOAL:over:1.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NHL parlay",
+    "pick": "2-leg",
+    "odds": "+105",
+    "res": "L",
+    "stat": "Loss",
+    "sub": "Zach Whitecloud Over 0.5 Shots On Goal + Mathew Barzal Over 1.5 Shots On Goal",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": -1,
+    "legs": [
+     {
+      "pick": "Zach Whitecloud Over 0.5 Shots On Goal",
+      "result": "W",
+      "stat": "1 SOG"
+     },
+     {
+      "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+      "result": "L",
+      "stat": "0 SOG"
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-16|edge|nba|1a|20261216-GSW-IND:GSW:SPREAD:GSW:-8.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NBA Spread",
+    "pick": "GSW -8.5",
+    "odds": "+300",
+    "res": "L",
+    "stat": "GSW 106-129 IND",
+    "alt": true,
+    "uu": -1,
+    "game": "Pacers vs. Warriors",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Spread"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-16|edge|nba|2a|20261216-LAL-MIN:Rudy Gobert:REBOUNDS:over:11.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NBA Rebounds",
+    "pick": "Rudy Gobert Over 11.5 Rebounds",
+    "odds": "+125",
+    "res": "L",
+    "stat": "5 reb",
+    "alt": true,
+    "uu": -1,
+    "game": "Timberwolves vs. Lakers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Rebounds"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-16|plus100|nba|1a|20261216-NYK-NOP:Saddiq Bey:REBOUNDS:over:2.5+20261216-WAS-BOS:Kyshawn George:ASSISTS:over:2.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NBA parlay",
+    "pick": "2-leg",
+    "odds": "+101",
+    "res": "L",
+    "stat": "Loss",
+    "sub": "Saddiq Bey Over 2.5 Rebounds + Kyshawn George Over 2.5 Assists",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": -1,
+    "legs": [
+     {
+      "pick": "Saddiq Bey Over 2.5 Rebounds",
+      "result": "W",
+      "stat": "5 reb"
+     },
+     {
+      "pick": "Kyshawn George Over 2.5 Assists",
+      "result": "L",
+      "stat": "1 ast"
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "prop": "+250",
+    "pick": "+250 3-leg #1",
+    "odds": "+201",
+    "res": "L",
+    "stat": "Loss",
+    "alt": true,
+    "leg": false,
+    "img": null,
+    "sub": "Grayson Allen Over 9.5 Points + Brandin Podziemski Over 1.5 Threes + Terrence Shannon Over 9.5 Points",
+    "fam": "Parlay",
+    "uu": -1
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#0",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Grayson Allen Over 9.5 Points",
+    "odds": "-275",
+    "res": "L",
+    "stat": "7 pts",
+    "alt": true,
+    "fam": "POINTS",
+    "img": null,
+    "sub": "",
+    "gm": "Hornets vs. Clippers"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#1",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Brandin Podziemski Over 1.5 Threes",
+    "odds": "-190",
+    "res": "W",
+    "stat": "2 3PM",
+    "alt": true,
+    "fam": "3PM",
+    "img": null,
+    "sub": "",
+    "gm": "Pacers vs. Warriors"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#2",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-16|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Terrence Shannon Over 9.5 Points",
+    "odds": "-225",
+    "res": "",
+    "stat": "—",
+    "alt": true,
+    "fam": "POINTS",
+    "img": null,
+    "sub": "",
+    "gm": "Timberwolves vs. Lakers"
+   },
+   {
+    "date": "2026-12-16",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-16|plus100|nhl|1a|20261216-SJS-VGK:Will Smith:SHOTS_ON_GOAL:over:1.5+20261216-NYI-COL:Mathew Barzal:SHOTS_ON_GOAL:over:1.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NHL parlay",
+    "pick": "2-leg",
+    "odds": "+106",
+    "res": "L",
+    "stat": "Loss",
+    "sub": "Will Smith Over 1.5 Shots On Goal + Mathew Barzal Over 1.5 Shots On Goal",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": -1,
+    "legs": [
+     {
+      "pick": "Will Smith Over 1.5 Shots On Goal",
+      "result": "L",
+      "stat": "1 SOG"
+     },
+     {
+      "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+      "result": "W",
+      "stat": "2 SOG"
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-17",
+    "sport": "NBA",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-17|edge|nba|1a|20261217-DAL-PHI:Anfernee Simons:THREE_POINTS_MADE:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NBA 3PM",
+    "pick": "Anfernee Simons Over 2.5 Threes",
+    "odds": "+230",
+    "res": "L",
+    "stat": "0 3PM",
+    "alt": true,
+    "uu": -1,
+    "game": "76ers vs. Mavericks",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "3PM"
+   },
+   {
+    "date": "2026-12-17",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "POTD",
+    "cid": "2026-12-17|potd|nba|1a|20261217-POR-IND:Deni Avdija:POINTS:over:24.5",
+    "rule": "collector-potd-v1",
+    "src": "collector",
+    "prop": "NBA POINTS",
+    "pick": "Deni Avdija Over 24.5 Points",
+    "odds": "-130",
+    "res": "L",
+    "stat": "22 pts",
+    "alt": true,
+    "uu": -1,
+    "game": "Pacers vs. Trail Blazers",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "POINTS"
+   },
+   {
+    "date": "2026-12-17",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-17|edge|nhl|1a|20261217-TOR-NJD:Connor Brown:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Connor Brown Over 2.5 Shots On Goal",
+    "odds": "+190",
+    "res": "W",
+    "stat": "3 SOG",
+    "alt": true,
+    "uu": 1.9,
+    "game": "Devils vs. Maple Leafs",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.3,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-17",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-17|edge|nhl|2a|20261217-DET-WSH:Lucas Raymond:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Lucas Raymond Over 2.5 Shots On Goal",
+    "odds": "+165",
+    "res": "L",
+    "stat": "2 SOG",
+    "alt": true,
+    "uu": -1,
+    "game": "Capitals vs. Red Wings",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-17",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-17|edge|nhl|3a|20261217-CAR-UTA:Jackson Blake:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Jackson Blake Over 2.5 Shots On Goal",
+    "odds": "+165",
+    "res": "W",
+    "stat": "3 SOG",
+    "alt": true,
+    "uu": 1.65,
+    "game": "Mammoth vs. Hurricanes",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2.6,
+    "sog_agree": true
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "POTD",
+    "cid": "2026-12-18|potd|nba|1a|20261218-GSW-TOR:Charles Bassey:POINTS:over:9.5",
+    "rule": "collector-potd-v1",
+    "src": "collector",
+    "prop": "NBA POINTS",
+    "pick": "Charles Bassey Over 9.5 Points",
+    "odds": "-135",
+    "res": "L",
+    "stat": "8 pts",
+    "alt": true,
+    "uu": -1,
+    "game": "Raptors vs. Warriors",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "POINTS"
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-18|plus100|nba|1a|20261218-OKL-CHA:Aday Mara:POINTS:over:9.5+20261218-HOU-MEM:Isaiah Stewart:REBOUNDS:over:2.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NBA parlay",
+    "pick": "2-leg",
+    "odds": "+103",
+    "res": "L",
+    "stat": "Loss",
+    "sub": "Aday Mara Over 9.5 Points + Isaiah Stewart Over 2.5 Rebounds",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": -1,
+    "legs": [
+     {
+      "pick": "Aday Mara Over 9.5 Points",
+      "result": "L",
+      "stat": "6 pts"
+     },
+     {
+      "pick": "Isaiah Stewart Over 2.5 Rebounds",
+      "result": "W",
+      "stat": "4 reb"
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-18|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "prop": "+250",
+    "pick": "+250 4-leg #1",
+    "odds": "+203",
+    "res": "L",
+    "stat": "Loss",
+    "alt": true,
+    "leg": false,
+    "img": null,
+    "sub": "Desmond Bane Over 2.5 Threes + Alperen Sengun Over 14.5 Points + Tyler Herro Over 1.5 Threes + Ajay Mitchell Over 0.5 Threes",
+    "fam": "Parlay",
+    "uu": -1
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#0",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-18|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Desmond Bane Over 2.5 Threes",
+    "odds": "-275",
+    "res": "L",
+    "stat": "2 3PM",
+    "alt": true,
+    "fam": "3PM",
+    "img": null,
+    "sub": "",
+    "gm": "Nets vs. Magic"
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#1",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-18|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Alperen Sengun Over 14.5 Points",
+    "odds": "-400",
+    "res": "W",
+    "stat": "25 pts",
+    "alt": true,
+    "fam": "POINTS",
+    "img": null,
+    "sub": "",
+    "gm": "Grizzlies vs. Rockets"
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#2",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-18|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Tyler Herro Over 1.5 Threes",
+    "odds": "-350",
+    "res": "",
+    "stat": "—",
+    "alt": true,
+    "fam": "3PM",
+    "img": null,
+    "sub": "",
+    "gm": "Bucks vs. Suns"
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NBA",
+    "grp": "O",
+    "cat": "+250",
+    "cid": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#3",
+    "rule": "collector-plus250-v1",
+    "src": "collector",
+    "tk": "NBA",
+    "tid": "2026-12-18|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus250"
+    },
+    "leg": true,
+    "prop": "NBA +250 leg",
+    "pick": "Ajay Mitchell Over 0.5 Threes",
+    "odds": "-260",
+    "res": "W",
+    "stat": "1 3PM",
+    "alt": true,
+    "fam": "3PM",
+    "img": null,
+    "sub": "",
+    "gm": "Hornets vs. Thunder"
+   },
+   {
+    "date": "2026-12-18",
+    "sport": "NHL",
+    "grp": "O",
+    "cat": "Parlay +100",
+    "cid": "2026-12-18|plus100|nhl|1a|20261218-CAR-COL:Martin Necas:SHOTS_ON_GOAL:over:1.5+20261218-NSH-NYR:Steven Stamkos:SHOTS_ON_GOAL:over:1.5",
+    "rule": "collector-plus100-v1",
+    "src": "collector",
+    "prop": "NHL parlay",
+    "pick": "2-leg",
+    "odds": "+103",
+    "res": "L",
+    "stat": "Loss",
+    "sub": "Martin Necas Over 1.5 Shots On Goal + Steven Stamkos Over 1.5 Shots On Goal",
+    "leg": false,
+    "img": null,
+    "alt": true,
+    "fam": "Parlay",
+    "uu": -1,
+    "legs": [
+     {
+      "pick": "Martin Necas Over 1.5 Shots On Goal",
+      "result": "W",
+      "stat": "2 SOG"
+     },
+     {
+      "pick": "Steven Stamkos Over 1.5 Shots On Goal",
+      "result": "L",
+      "stat": "1 SOG"
+     }
+    ],
+    "display_label": "+100",
+    "display": {
+     "hidden": false,
+     "legacy": false,
+     "product": "plus100"
+    }
+   },
+   {
+    "date": "2026-12-19",
+    "sport": "NBA",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-19|edge|nba|1a|20261219-ORL-ATL:Kevin Porter:ASSISTS:over:3.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NBA Assists",
+    "pick": "Kevin Porter Over 3.5 Assists",
+    "odds": "+180",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Hawks vs. Magic",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Assists"
+   },
+   {
+    "date": "2026-12-19",
+    "sport": "NHL",
+    "grp": "E",
+    "cat": "Edge",
+    "cid": "2026-12-19|edge|nhl|1a|20261219-CGY-FLO:Seth Jones:SHOTS_ON_GOAL:over:2.5",
+    "rule": "collector-edge-v1",
+    "src": "collector",
+    "prop": "NHL SOG",
+    "pick": "Seth Jones Over 2.5 Shots On Goal",
+    "odds": "+165",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Panthers vs. Flames",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "SOG",
+    "sog_l10": 2,
+    "sog_agree": false
+   },
+   {
+    "date": "2026-12-19",
+    "sport": "NFL",
+    "grp": "O",
+    "cat": "POTD",
+    "cid": "2026-12-19|potd|nfl|1a|20261219-SEA-PHI:Jaxon Smith-Njigba:RECEIVING_YARDS:over:99.5",
+    "rule": "collector-potd-v1",
+    "src": "collector",
+    "prop": "NFL Rec yds",
+    "pick": "Jaxon Smith-Njigba Over 99.5 Receiving Yards",
+    "odds": "-135",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "uu": 0,
+    "game": "Eagles vs. Seahawks",
+    "leg": false,
+    "img": null,
+    "sub": "",
+    "fam": "Rec yds"
+   }
+  ],
+  "summary": {
+   "O": {
+    "tickets": {
+     "w": 0,
+     "l": 10,
+     "p": 0,
+     "pct": 0,
+     "units": -10,
+     "pending": 1
+    },
+    "legs": {
+     "w": 0,
+     "l": 0,
+     "p": 0,
+     "pct": 0,
+     "units": 0,
+     "pending": 0
+    }
+   },
+   "E": {
+    "tickets": {
+     "w": 2,
+     "l": 5,
+     "p": 0,
+     "pct": 29,
+     "units": -1.45,
+     "pending": 2
+    },
+    "legs": {
+     "w": 0,
+     "l": 0,
+     "p": 0,
+     "pct": 0,
+     "units": 0,
+     "pending": 0
+    }
+   }
+  }
+ },
+ "record": {
+  "chart": [
+   [
+    "12/15",
+    -1
+   ],
+   [
+    "12/15",
+    -2
+   ],
+   [
+    "12/15",
+    -3
+   ],
+   [
+    "12/16",
+    -4
+   ],
+   [
+    "12/16",
+    -5
+   ],
+   [
+    "12/16",
+    -6
+   ],
+   [
+    "12/16",
+    -7
+   ],
+   [
+    "12/16",
+    -8
+   ],
+   [
+    "12/17",
+    -9
+   ],
+   [
+    "12/17",
+    -10
+   ],
+   [
+    "12/17",
+    -9
+   ],
+   [
+    "12/17",
+    -10
+   ],
+   [
+    "12/17",
+    -9
+   ],
+   [
+    "12/18",
+    -10
+   ],
+   [
+    "12/18",
+    -11
+   ],
+   [
+    "12/18",
+    -12
+   ],
+   [
+    "12/18",
+    -13
+   ]
+  ],
+  "overall": {
+   "parlay": {
+    "w": 0,
+    "l": 6,
+    "p": 0,
+    "pct": 0
+   },
+   "legs": {
+    "w": 3,
+    "l": 6,
+    "p": 0,
+    "pct": 33
+   },
+   "potd": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "pct": 0
+   }
+  }
+ },
+ "edge_record": {
+  "overall": {
+   "w": 2,
+   "l": 5,
+   "p": 0,
+   "pct": 29,
+   "units": -1.45,
+   "pending": 2
+  },
+  "by_sport": {
+   "NHL": {
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "pct": 50,
+    "units": 1.55,
+    "pending": 1
+   },
+   "NBA": {
+    "w": 0,
+    "l": 3,
+    "p": 0,
+    "pct": 0,
+    "units": -3,
+    "pending": 1
+   }
+  },
+  "by_prop": {
+   "NHL SOG": {
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "pct": 50,
+    "units": 1.55,
+    "pending": 1
+   },
+   "NBA Spread": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "pct": 0,
+    "units": -1,
+    "pending": 0
+   },
+   "NBA Rebounds": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "pct": 0,
+    "units": -1,
+    "pending": 0
+   },
+   "NBA 3PM": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "pct": 0,
+    "units": -1,
+    "pending": 0
+   },
+   "NBA Assists": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": 0,
+    "units": 0,
+    "pending": 1
+   }
+  }
+ },
+ "safe250_record": {
+  "overall": {
+   "w": 0,
+   "l": 2,
+   "p": 0,
+   "pct": 0
+  },
+  "by_sport": {
+   "NBA": {
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "pct": 0
+   }
+  },
+  "by_rule": {
+   "collector-plus250-v1": {
+    "overall": {
+     "w": 0,
+     "l": 2,
+     "p": 0,
+     "pct": 0
+    },
+    "by_sport": {
+     "NBA": {
+      "w": 0,
+      "l": 2,
+      "p": 0,
+      "pct": 0
+     }
+    }
+   }
+  }
+ },
+ "clv": {
+  "plays": [
+   {
+    "pick_id": "2026-12-15|edge|nhl|1a|20261215-FLO-BOS:James Hagens:SHOTS_ON_GOAL:over:2.5#0",
+    "pick": "James Hagens Over 2.5 Shots On Goal",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "+230",
+    "close_odds": "+230",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": 1.08,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nhl|1a|20261215-CGY-BUF:Zach Whitecloud:SHOTS_ON_GOAL:over:0.5+20261215-NYI-UTA:Mathew Barzal:SHOTS_ON_GOAL:over:1.5#0",
+    "pick": "Zach Whitecloud Over 0.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-275",
+    "close_odds": "-275",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": null,
+    "close_at": "2026-12-15T23:00:29.927Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nba|1a|20261215-DEN-POR:Christian Braun:ASSISTS:over:1.5+20261215-SAS-CLE:Stephon Castle:POINTS:over:14.5#1",
+    "pick": "Stephon Castle Over 14.5 Points",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-230",
+    "close_odds": "-240",
+    "posted_line": 14.5,
+    "close_line": 14.5,
+    "clv_pct": -3.7,
+    "close_at": "2026-12-16T00:00:36.656Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nhl|1a|20261215-CGY-BUF:Zach Whitecloud:SHOTS_ON_GOAL:over:0.5+20261215-NYI-UTA:Mathew Barzal:SHOTS_ON_GOAL:over:1.5#1",
+    "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-200",
+    "close_odds": "-225",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -10.59,
+    "close_at": "2026-12-16T00:51:02.150Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-15|plus100|nba|1a|20261215-DEN-POR:Christian Braun:ASSISTS:over:1.5+20261215-SAS-CLE:Stephon Castle:POINTS:over:14.5#0",
+    "pick": "Christian Braun Over 1.5 Assists",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-15",
+    "book": "Hard Rock",
+    "posted_odds": "-240",
+    "close_odds": "-240",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -4.37,
+    "close_at": "2026-12-16T03:00:26.071Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|edge|nba|1a|20261216-GSW-IND:GSW:SPREAD:GSW:-8.5#0",
+    "pick": "GSW -8.5",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "+300",
+    "close_odds": "+425",
+    "posted_line": -8.5,
+    "close_line": -8.5,
+    "clv_pct": -29.05,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nba|1a|20261216-NYK-NOP:Saddiq Bey:REBOUNDS:over:2.5+20261216-WAS-BOS:Kyshawn George:ASSISTS:over:2.5#1",
+    "pick": "Kyshawn George Over 2.5 Assists",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-375",
+    "close_odds": "-350",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": null,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#0",
+    "pick": "Grayson Allen Over 9.5 Points",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-275",
+    "close_odds": "-260",
+    "posted_line": 9.5,
+    "close_line": 9.5,
+    "clv_pct": -5.68,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus250|nba|1a|20261216-LAC-CHA:Grayson Allen:POINTS:over:9.5+20261216-GSW-IND:Brandin Podziemski:THREE_POINTS_MADE:over:1.5+20261216-LAL-MIN:Terrence Shannon:POINTS:over:9.5#1",
+    "pick": "Brandin Podziemski Over 1.5 Threes",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-190",
+    "close_odds": "-300",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": 7.08,
+    "close_at": "2026-12-16T23:00:38.053Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nba|1a|20261216-NYK-NOP:Saddiq Bey:REBOUNDS:over:2.5+20261216-WAS-BOS:Kyshawn George:ASSISTS:over:2.5#0",
+    "pick": "Saddiq Bey Over 2.5 Rebounds",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-170",
+    "close_odds": "-170",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": -7.18,
+    "close_at": "2026-12-17T00:00:31.589Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nhl|1a|20261216-SJS-VGK:Will Smith:SHOTS_ON_GOAL:over:1.5+20261216-NYI-COL:Mathew Barzal:SHOTS_ON_GOAL:over:1.5#1",
+    "pick": "Mathew Barzal Over 1.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-230",
+    "close_odds": "-230",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -11.76,
+    "close_at": "2026-12-17T01:00:30.590Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|edge|nba|2a|20261216-LAL-MIN:Rudy Gobert:REBOUNDS:over:11.5#0",
+    "pick": "Rudy Gobert Over 11.5 Rebounds",
+    "section": "Edge",
+    "section_key": "edge",
+    "sport": "NBA",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "+125",
+    "close_odds": "+115",
+    "posted_line": 11.5,
+    "close_line": 11.5,
+    "clv_pct": 1.21,
+    "close_at": "2026-12-17T01:30:22.723Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-16|plus100|nhl|1a|20261216-SJS-VGK:Will Smith:SHOTS_ON_GOAL:over:1.5+20261216-NYI-COL:Mathew Barzal:SHOTS_ON_GOAL:over:1.5#0",
+    "pick": "Will Smith Over 1.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-16",
+    "book": "Hard Rock",
+    "posted_odds": "-230",
+    "close_odds": "-230",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -13.21,
+    "close_at": "2026-12-17T02:00:54.585Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|potd|nba|1a|20261218-GSW-TOR:Charles Bassey:POINTS:over:9.5#0",
+    "pick": "Charles Bassey Over 9.5 Points",
+    "section": "POTD",
+    "section_key": "potd",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-135",
+    "close_odds": "-145",
+    "posted_line": 9.5,
+    "close_line": 9.5,
+    "clv_pct": -6.66,
+    "close_at": "2026-12-18T23:00:38.968Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus100|nba|1a|20261218-OKL-CHA:Aday Mara:POINTS:over:9.5+20261218-HOU-MEM:Isaiah Stewart:REBOUNDS:over:2.5#0",
+    "pick": "Aday Mara Over 9.5 Points",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-160",
+    "close_odds": "-155",
+    "posted_line": 9.5,
+    "close_line": 9.5,
+    "clv_pct": -7,
+    "close_at": "2026-12-18T23:00:38.968Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#3",
+    "pick": "Ajay Mitchell Over 0.5 Threes",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-260",
+    "close_odds": "-260",
+    "posted_line": 0.5,
+    "close_line": 0.5,
+    "clv_pct": -9.92,
+    "close_at": "2026-12-18T23:00:38.968Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus100|nhl|1a|20261218-CAR-COL:Martin Necas:SHOTS_ON_GOAL:over:1.5+20261218-NSH-NYR:Steven Stamkos:SHOTS_ON_GOAL:over:1.5#1",
+    "pick": "Steven Stamkos Over 1.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-230",
+    "close_odds": "-230",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -7.2,
+    "close_at": "2026-12-18T23:00:38.968Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#0",
+    "pick": "Desmond Bane Over 2.5 Threes",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-275",
+    "close_odds": "-275",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": -6.81,
+    "close_at": "2026-12-18T23:30:29.787Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus100|nba|1a|20261218-OKL-CHA:Aday Mara:POINTS:over:9.5+20261218-HOU-MEM:Isaiah Stewart:REBOUNDS:over:2.5#1",
+    "pick": "Isaiah Stewart Over 2.5 Rebounds",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-400",
+    "close_odds": "-426",
+    "posted_line": 2.5,
+    "close_line": 2.5,
+    "clv_pct": null,
+    "close_at": "2026-12-19T00:00:53.265Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#1",
+    "pick": "Alperen Sengun Over 14.5 Points",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-400",
+    "close_odds": "-400",
+    "posted_line": 14.5,
+    "close_line": 14.5,
+    "clv_pct": -5.71,
+    "close_at": "2026-12-19T00:00:53.265Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus250|nba|1a|20261218-ORL-BRO:Desmond Bane:THREE_POINTS_MADE:over:2.5+20261218-HOU-MEM:Alperen Sengun:POINTS:over:14.5+20261218-PHX-MIL:Tyler Herro:THREE_POINTS_MADE:over:1.5+20261218-OKL-CHA:Ajay Mitchell:THREE_POINTS_MADE:over:0.5#2",
+    "pick": "Tyler Herro Over 1.5 Threes",
+    "section": "+250",
+    "section_key": "plus250",
+    "sport": "NBA",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-350",
+    "close_odds": "-325",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -9.45,
+    "close_at": "2026-12-19T00:00:53.265Z",
+    "close_state": "pregame",
+    "product": "collector"
+   },
+   {
+    "pick_id": "2026-12-18|plus100|nhl|1a|20261218-CAR-COL:Martin Necas:SHOTS_ON_GOAL:over:1.5+20261218-NSH-NYR:Steven Stamkos:SHOTS_ON_GOAL:over:1.5#0",
+    "pick": "Martin Necas Over 1.5 Shots On Goal",
+    "section": "Parlay +100",
+    "section_key": "plus100",
+    "sport": "NHL",
+    "date": "2026-12-18",
+    "book": "Hard Rock",
+    "posted_odds": "-240",
+    "close_odds": "-240",
+    "posted_line": 1.5,
+    "close_line": 1.5,
+    "clv_pct": -12.75,
+    "close_at": "2026-12-19T01:00:30.387Z",
+    "close_state": "pregame",
+    "product": "collector"
+   }
+  ]
+ },
+ "alt_lines": [],
+ "legday": {
+  "date": "2026-12-19",
+  "posted": {},
+  "board": []
+ },
+ "edge": {
+  "date": "2026-12-19",
+  "picks": [
+   {
+    "sport": "NBA",
+    "pick": "Kevin Porter Over 3.5 Assists",
+    "odds": "+180",
+    "hr": "+180",
+    "game": "Hawks vs. Magic",
+    "start_et": "Sat 12/19 07:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 1/7 at line, 1/5 (L10 avg 2.4 vs 3.5 line) · Season 1/7 · Minutes L5 18/21/21/17/22 · Matchup: ATL 3/30 vs this stat (3.7 allowed per player with 20+ min, 1 = best for the side taken) · Fair +171 from 4 books (no-vig consensus, exchanges count double), edge 3.3%",
+    "ctx": {
+     "game": "Hawks vs. Magic",
+     "team": "ORL",
+     "opp": "ATL",
+     "away": "ORL",
+     "home": "ATL",
+     "start_et": "Sat 12/19 07:00 PM ET",
+     "opp_rank": {
+      "rank": 3,
+      "of": 30,
+      "pg": 3.7,
+      "gp": 25,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 1,
+      "n": 7,
+      "l5_hits": 1,
+      "l5_n": 5,
+      "season_hits": 1,
+      "season_n": 7,
+      "avg": 2.4
+     }
+    },
+    "hr_sid": "2280974852034789770",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/2280974852034789770",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "watch": [
+     "Second night of a back-to-back",
+     "Teammates out: Franz Wagner, Izaiyah Nelson, Jonathan Isaac, Noah Penda, Paolo Banchero (+1 day-to-day)"
+    ],
+    "watch_inj": [
+     {
+      "name": "Franz Wagner",
+      "status": "Out",
+      "part": "Ankle",
+      "notes": "Sprain"
+     },
+     {
+      "name": "Izaiyah Nelson",
+      "status": "Out",
+      "part": "Ankle",
+      "notes": "Surgery"
+     },
+     {
+      "name": "Jonathan Isaac",
+      "status": "Out",
+      "part": "Knee"
+     },
+     {
+      "name": "Noah Penda",
+      "status": "Out",
+      "part": "Hamstring",
+      "notes": "Strain"
+     },
+     {
+      "name": "Paolo Banchero",
+      "status": "Out",
+      "part": "Ankle",
+      "notes": "Sprain"
+     },
+     {
+      "name": "Wendell Carter Jr.",
+      "status": "GTD",
+      "part": "Ankle",
+      "notes": "Sprain"
+     }
+    ],
+    "watch_inj_at": "2026-12-19T11:00:32.295Z",
+    "edge": 0.033,
+    "fair": "+171",
+    "grade": "C",
+    "edge_single": true
+   },
+   {
+    "sport": "NHL",
+    "pick": "Seth Jones Over 2.5 Shots On Goal",
+    "odds": "+165",
+    "hr": "+165",
+    "game": "Panthers vs. Flames",
+    "start_et": "Sat 12/19 01:00 PM ET",
+    "status": "Pending",
+    "res": "",
+    "stat": "",
+    "alt": true,
+    "why": "Hit: 4/10 at line, 3/5 (L10 avg 2 vs 2.5 line) · Season 16/35 · TOI L10 24.5 · Matchup: CGY 2/32 vs this stat (30.5 allowed per game, 1 = best for the side taken) · Fair +156 from 6 books (no-vig consensus, exchanges count double), edge 3.6%",
+    "ctx": {
+     "game": "Panthers vs. Flames",
+     "team": "FLA",
+     "opp": "CGY",
+     "away": "CGY",
+     "home": "FLA",
+     "start_et": "Sat 12/19 01:00 PM ET",
+     "opp_rank": {
+      "rank": 2,
+      "of": 32,
+      "pg": 30.5,
+      "gp": 33,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "l10": {
+      "hits": 4,
+      "n": 10,
+      "l5_hits": 3,
+      "l5_n": 5,
+      "season_hits": 16,
+      "season_n": 35,
+      "avg": 2
+     }
+    },
+    "hr_sid": "1485176968249999765",
+    "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/1485176968249999765",
+    "link_status": "linked",
+    "dk": {
+     "na": true
+    },
+    "watch": [
+     "Teammates out: Jonah Gadjovich (+1 day-to-day)"
+    ],
+    "trend": "Shots On Goal steady: 2 a game in his last 10, against 2.3 in the 20 before. Ice time 23:59 then 24:31; power-play points 0.7 to 0.2 a game.",
+    "watch_inj": [
+     {
+      "name": "Jonah Gadjovich",
+      "status": "IR",
+      "part": "Upper Body",
+      "notes": "Surgery"
+     },
+     {
+      "name": "Matthew Tkachuk",
+      "status": "DTD",
+      "part": "Upper Body"
+     }
+    ],
+    "watch_inj_at": "2026-12-19T11:00:40.662Z",
+    "edge": 0.0359,
+    "fair": "+156",
+    "grade": "C",
+    "edge_single": true,
+    "sog_l10": 2,
+    "sog_agree": false
+   }
+  ]
+ },
+ "safe250": {
+  "date": "2026-12-19",
+  "label": "+250",
+  "sports": {
+   "NBA": {
+    "sport": "NBA",
+    "n": 4,
+    "id": "2026-12-19|alt250|NBA|1",
+    "ticket_key": "alt250",
+    "label": "+250",
+    "odds": "+203",
+    "posted": "3:00 PM ET",
+    "rule": "collector-plus250-v1",
+    "odds_window": [
+     3,
+     4.25
+    ],
+    "max_legs": 4,
+    "locked": true,
+    "status": "Loss",
+    "legs": [
+     {
+      "sport": "NBA",
+      "pick": "Desmond Bane Over 2.5 Threes",
+      "odds": "-275",
+      "hr": "-275",
+      "game": "Nets vs. Magic",
+      "start_et": "Fri 12/18 07:30 PM ET",
+      "status": "Loss",
+      "res": "L",
+      "stat": "2 3PM",
+      "alt": true,
+      "why": "Hit: 9/10 at line, 5/5 (L10 avg 4.2 vs 2.5 line) · Season 21/24 · Minutes L5 31/28/36/34/35 · Matchup: BKN 6/30 vs this stat (1.9 allowed per player with 20+ min, 1 = best for the side taken) · Fair -223 from 2 books (no-vig consensus, exchanges count double), edge -5.8%",
+      "ctx": {
+       "game": "Nets vs. Magic",
+       "team": "ORL",
+       "opp": "BKN",
+       "away": "ORL",
+       "home": "BKN",
+       "start_et": "Fri 12/18 07:30 PM ET",
+       "opp_rank": {
+        "rank": 6,
+        "of": 30,
+        "pg": 1.9,
+        "gp": 26,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 9,
+        "n": 10,
+        "l5_hits": 5,
+        "l5_n": 5,
+        "season_hits": 21,
+        "season_n": 24,
+        "avg": 4.2
+       }
+      },
+      "hr_sid": "942509924332732816",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/942509924332732816",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "gkey": "NBA:401910137",
+      "espn_event": "401910137",
+      "watch": [
+       "Teammates out: Franz Wagner, Izaiyah Nelson, Jonathan Isaac, Noah Penda, Paolo Banchero (+1 day-to-day)"
+      ],
+      "trend": "Threes steady: 4.2 a game in his last 10, against 4.3 in the 14 before. Minutes 34.9 then 33.",
+      "watch_inj": [
+       {
+        "name": "Franz Wagner",
+        "status": "Out",
+        "part": "Ankle",
+        "notes": "Sprain"
+       },
+       {
+        "name": "Izaiyah Nelson",
+        "status": "Out",
+        "part": "Ankle",
+        "notes": "Surgery"
+       },
+       {
+        "name": "Jonathan Isaac",
+        "status": "Out",
+        "part": "Knee"
+       },
+       {
+        "name": "Noah Penda",
+        "status": "Out",
+        "part": "Hamstring",
+        "notes": "Strain"
+       },
+       {
+        "name": "Paolo Banchero",
+        "status": "Out",
+        "part": "Ankle",
+        "notes": "Sprain"
+       },
+       {
+        "name": "Wendell Carter Jr.",
+        "status": "GTD",
+        "part": "Ankle",
+        "notes": "Sprain"
+       }
+      ],
+      "watch_inj_at": "2026-12-18T20:02:38.285Z"
+     },
+     {
+      "sport": "NBA",
+      "pick": "Alperen Sengun Over 14.5 Points",
+      "odds": "-400",
+      "hr": "-400",
+      "game": "Grizzlies vs. Rockets",
+      "start_et": "Fri 12/18 08:00 PM ET",
+      "status": "Win",
+      "res": "W",
+      "stat": "25 pts",
+      "alt": true,
+      "why": "Hit: 10/10 at line, 5/5 (L10 avg 22.7 vs 14.5 line) · Season 23/24 · Minutes L5 26/33/33/37/39 · Matchup: MEM 10/30 vs this stat (15.3 allowed per player with 20+ min, 1 = best for the side taken) · Fair -305 from 1 books (no-vig consensus, exchanges count double), edge -5.9%",
+      "ctx": {
+       "game": "Grizzlies vs. Rockets",
+       "team": "HOU",
+       "opp": "MEM",
+       "away": "HOU",
+       "home": "MEM",
+       "start_et": "Fri 12/18 08:00 PM ET",
+       "opp_rank": {
+        "rank": 10,
+        "of": 30,
+        "pg": 15.3,
+        "gp": 28,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 10,
+        "n": 10,
+        "l5_hits": 5,
+        "l5_n": 5,
+        "season_hits": 23,
+        "season_n": 24,
+        "avg": 22.7
+       }
+      },
+      "hr_sid": "4520674236924297612",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4520674236924297612",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "gkey": "NBA:401910140",
+      "espn_event": "401910140",
+      "watch": [
+       "Teammates listed: Steven Adams (GTD)"
+      ],
+      "trend": "Points steady: 22.7 a game in his last 10, against 21.6 in the 14 before. Minutes 32.8 then 33.4.",
+      "watch_inj": [
+       {
+        "name": "Steven Adams",
+        "status": "GTD",
+        "part": "Back"
+       }
+      ],
+      "watch_inj_at": "2026-12-18T20:02:38.285Z"
+     },
+     {
+      "sport": "NBA",
+      "pick": "Tyler Herro Over 1.5 Threes",
+      "odds": "-350",
+      "hr": "-350",
+      "game": "Bucks vs. Suns",
+      "start_et": "Fri 12/18 08:00 PM ET",
+      "status": "Pending",
+      "res": "",
+      "stat": "",
+      "alt": true,
+      "why": "Hit: 10/10 at line, 5/5 (L10 avg 3.1 vs 1.5 line) · Season 21/26 · Minutes L5 28/27/32/38/30 · Matchup: PHX 15/30 vs this stat (1.7 allowed per player with 20+ min, 1 = best for the side taken) · Sleeper lists GTD (Foot) · Fair -247 from 2 books (no-vig consensus, exchanges count double), edge -8.5%",
+      "ctx": {
+       "game": "Bucks vs. Suns",
+       "team": "MIL",
+       "opp": "PHX",
+       "away": "PHX",
+       "home": "MIL",
+       "start_et": "Fri 12/18 08:00 PM ET",
+       "opp_rank": {
+        "rank": 15,
+        "of": 30,
+        "pg": 1.7,
+        "gp": 26,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 10,
+        "n": 10,
+        "l5_hits": 5,
+        "l5_n": 5,
+        "season_hits": 21,
+        "season_n": 26,
+        "avg": 3.1
+       }
+      },
+      "hr_sid": "5941365909244477830",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/5941365909244477830",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "watch": [
+       "Minutes down: 29 a game in his last 3, was 34.9",
+       "Teammates out: Jaime Jaquez Jr., Myles Turner, Nate Ament (+1 day-to-day)"
+      ],
+      "trend": "Threes steady: 3.1 a game in his last 10, against 2.9 in the 16 before. Minutes 30.7 then 33.1.",
+      "watch_inj": [
+       {
+        "name": "Jaime Jaquez Jr.",
+        "status": "Out",
+        "part": "Ankle",
+        "notes": "Inflammation"
+       },
+       {
+        "name": "Myles Turner",
+        "status": "Out",
+        "part": "Knee",
+        "notes": "Sprain"
+       },
+       {
+        "name": "Nate Ament",
+        "status": "Out",
+        "part": "Back",
+        "notes": "Spasms"
+       },
+       {
+        "name": "Caris LeVert",
+        "status": "GTD",
+        "part": "Knee"
+       }
+      ],
+      "watch_inj_at": "2026-12-18T20:02:38.285Z"
+     },
+     {
+      "sport": "NBA",
+      "pick": "Ajay Mitchell Over 0.5 Threes",
+      "odds": "-260",
+      "hr": "-260",
+      "game": "Hornets vs. Thunder",
+      "start_et": "Fri 12/18 07:00 PM ET",
+      "status": "Win",
+      "res": "W",
+      "stat": "1 3PM",
+      "alt": true,
+      "why": "Hit: 10/10 at line, 5/5 (L10 avg 1.4 vs 0.5 line) · Season 17/24 · Minutes L5 26/35/32/36/31 · Matchup: CHA 16/30 vs this stat (1.7 allowed per player with 20+ min, 1 = best for the side taken) · Fair -188 from 5 books (no-vig consensus, exchanges count double), edge -9.6%",
+      "ctx": {
+       "game": "Hornets vs. Thunder",
+       "team": "OKC",
+       "opp": "CHA",
+       "away": "OKC",
+       "home": "CHA",
+       "start_et": "Fri 12/18 07:00 PM ET",
+       "opp_rank": {
+        "rank": 16,
+        "of": 30,
+        "pg": 1.7,
+        "gp": 25,
+        "src": "ESPN game logs, per player with 20+ minutes",
+        "per": "player",
+        "scale": "1 = best matchup for the side taken"
+       },
+       "l10": {
+        "hits": 10,
+        "n": 10,
+        "l5_hits": 5,
+        "l5_n": 5,
+        "season_hits": 17,
+        "season_n": 24,
+        "avg": 1.4
+       }
+      },
+      "hr_sid": "4229042432431489413",
+      "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/4229042432431489413",
+      "link_status": "linked",
+      "dk": {
+       "na": true
+      },
+      "gkey": "NBA:401910133",
+      "espn_event": "401910133",
+      "watch": [
+       "Teammates out: Alex Caruso, Cason Wallace, Chet Holmgren, Jalen Williams, Thomas Sorber"
+      ],
+      "trend": "Threes up: 1.4 a game in his last 10, was 0.8 in the 14 before. Why: both more minutes (28 to 31.6) and more per minute (1 to 1.6 threes per 36 min).",
+      "watch_inj": [
+       {
+        "name": "Alex Caruso",
+        "status": "Out",
+        "part": "Ankle",
+        "notes": "Sprain"
+       },
+       {
+        "name": "Cason Wallace",
+        "status": "Out",
+        "part": "Shoulder"
+       },
+       {
+        "name": "Chet Holmgren",
+        "status": "Out",
+        "part": "Knee"
+       },
+       {
+        "name": "Jalen Williams",
+        "status": "Out",
+        "part": "Ankle"
+       },
+       {
+        "name": "Thomas Sorber",
+        "status": "Out",
+        "part": "Knee"
+       }
+      ],
+      "watch_inj_at": "2026-12-18T20:02:38.285Z"
+     }
+    ]
+   }
+  },
+  "availability": {
+   "NHL": {
+    "available": false,
+    "reason": "No +250 ticket passed every check today (0 legs passed on their own)."
+   }
+  },
+  "notes": {},
+  "extra": [],
+  "closed": [],
+  "trial": {
+   "rule": "collector-plus250-v1",
+   "since": "2026-12-15"
+  }
+ },
+ "today": {
+  "title": "Dec 19 picks (Hard Rock)",
+  "tickets": [],
+  "runners_up": [],
+  "ncaaf": [],
+  "sports": {
+   "NBA": {
+    "potd": null,
+    "parlay": null
+   },
+   "NHL": {
+    "potd": null,
+    "parlay": null
+   },
+   "NFL": {
+    "potd": {
+     "sport": "NFL",
+     "pick": "Jaxon Smith-Njigba Over 99.5 Receiving Yards",
+     "odds": "-135",
+     "hr": "-135",
+     "game": "Eagles vs. Seahawks",
+     "start_et": "Sat 12/19 05:00 PM ET",
+     "status": "Pending",
+     "res": "",
+     "stat": "",
+     "alt": true,
+     "why": "Hit: 7/10 at line, 3/5 (L10 avg 114.3 vs 99.5 line) · Season 10/13 · Matchup: PHI 11/32 vs this stat (245.6 allowed per game, 1 = best for the side taken) · Fair -116 from 3 books (no-vig consensus, exchanges count double), edge -6.6%",
+     "ctx": {
+      "game": "Eagles vs. Seahawks",
+      "team": "SEA",
+      "opp": "PHI",
+      "away": "SEA",
+      "home": "PHI",
+      "start_et": "Sat 12/19 05:00 PM ET",
+      "opp_rank": {
+       "rank": 11,
+       "of": 32,
+       "pg": 245.6,
+       "gp": 13,
+       "src": "nflverse weekly stats",
+       "scale": "1 = best matchup for the side taken"
+      },
+      "l10": {
+       "hits": 7,
+       "n": 10,
+       "l5_hits": 3,
+       "l5_n": 5,
+       "season_hits": 10,
+       "season_n": 13,
+       "avg": 114.3
+      }
+     },
+     "hr_sid": "7736354091779096976",
+     "hr_link": "https://share.hardrock.bet/Pt0T/bet?deep_link_value=hardrock://betslip/7736354091779096976",
+     "link_status": "linked",
+     "dk": {
+      "na": true
+     },
+     "gkey": "NFL:401873125",
+     "espn_event": "401873125",
+     "watch": [
+      "Teammates out: DeMarcus Lawrence, Jacardia Wright, Nehemiah Pritchett, Ty Okada, Anthony Bradford, Bud Clark, Chris Stoll, Drew Lock, Elijah Arroyo, George Holani, Jadarian Price, Jake Bobo, Julian Neal, Mason Richman, Robbie Ouzts, Terrion Arnold (+3 day-to-day)"
+     ],
+     "watch_inj": [
+      {
+       "name": "DeMarcus Lawrence",
+       "status": "Out",
+       "part": "Shoulder"
+      },
+      {
+       "name": "Jacardia Wright",
+       "status": "Out",
+       "part": "Foot"
+      },
+      {
+       "name": "Nehemiah Pritchett",
+       "status": "Out",
+       "part": "Hamstring"
+      },
+      {
+       "name": "Ty Okada",
+       "status": "Out",
+       "part": "Knee",
+       "notes": "Fracture"
+      },
+      {
+       "name": "Anthony Bradford",
+       "status": "IR",
+       "part": "Knee",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Bud Clark",
+       "status": "IR",
+       "part": "Ankle",
+       "notes": "Fracture"
+      },
+      {
+       "name": "Chris Stoll",
+       "status": "IR",
+       "part": "Neck",
+       "notes": "Stinger"
+      },
+      {
+       "name": "Drew Lock",
+       "status": "IR",
+       "part": "Elbow",
+       "notes": "Tendinitis"
+      },
+      {
+       "name": "Elijah Arroyo",
+       "status": "IR",
+       "part": "Shoulder",
+       "notes": "Surgery"
+      },
+      {
+       "name": "George Holani",
+       "status": "IR",
+       "part": "Knee - MCL",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Jadarian Price",
+       "status": "IR",
+       "part": "Knee - ACL",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Jake Bobo",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Julian Neal",
+       "status": "IR",
+       "part": "Hamstring"
+      },
+      {
+       "name": "Mason Richman",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Robbie Ouzts",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Terrion Arnold",
+       "status": "NA",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Aaron Smith",
+       "status": "Questionable",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Jarran Reed",
+       "status": "Questionable",
+       "part": "Toe"
+      },
+      {
+       "name": "Zach Charbonnet",
+       "status": "Questionable",
+       "part": "Knee"
+      }
+     ],
+     "watch_inj_at": "2026-12-19T11:00:44.215Z",
+     "why_src": "POTD #1",
+     "name": "POTD #1"
+    },
+    "parlay": null
+   }
+  },
+  "date": "2026-12-19",
+  "potd_status": "posted",
+  "potd_status_text": "",
+  "potd_status_by_sport": {
+   "NBA": "none_qualified",
+   "NHL": "none_qualified",
+   "NFL": "posted"
+  },
+  "collector": {
+   "built": "2026-12-19T12:00:33.104Z",
+   "tickets": null,
+   "note": "Built by the free ParlayBOT collector from Linemate prices, the NHL feed, nflverse open data, ESPN player game logs and Sleeper's injury list."
+  }
+ },
+ "generated": 1797688832.575,
+ "player_status": {
+  "built": "2026-12-19 9:00 AM ET",
+  "sources": {
+   "sleeper": "Sleeper player list (once a day)",
+   "hardrock": "Hard Rock props pulled after posting (every run)"
+  },
+  "players": [
+   {
+    "sp": "NBA",
+    "team": "Charlotte Hornets",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-18 9:55 PM ET",
+    "note": "Head",
+    "name": "Brandon Miller",
+    "key": "brandon miller"
+   },
+   {
+    "sp": "NBA",
+    "team": "Denver Nuggets",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-18 7:30 PM ET",
+    "note": "Not Injury Related",
+    "name": "Derrick Jones",
+    "key": "derrick jones"
+   },
+   {
+    "sp": "NBA",
+    "team": "Denver Nuggets",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-18 7:30 PM ET",
+    "note": "Not Injury Related",
+    "name": "Rui Hachimura",
+    "key": "rui hachimura"
+   },
+   {
+    "sp": "NBA",
+    "team": "Los Angeles Lakers",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-19 2:40 AM ET",
+    "note": "Knee",
+    "name": "Matisse Thybulle",
+    "key": "matisse thybulle"
+   },
+   {
+    "sp": "NBA",
+    "team": "Portland Trail Blazers",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-18 5:10 PM ET",
+    "note": "Shoulder",
+    "name": "Jrue Holiday",
+    "key": "jrue holiday"
+   },
+   {
+    "sp": "NBA",
+    "team": "Orlando Magic",
+    "label": "GTD",
+    "raw": "GTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-18 6:25 PM ET",
+    "note": "Ankle",
+    "name": "Wendell Carter",
+    "key": "wendell carter"
+   },
+   {
+    "sp": "NHL",
+    "team": "St. Louis Blues",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-17 10:05 PM ET",
+    "note": "Lower Body",
+    "name": "Pavel Buchnevich",
+    "key": "pavel buchnevich"
+   },
+   {
+    "sp": "NHL",
+    "team": "Boston Bruins",
+    "label": "GTD",
+    "raw": "DTD",
+    "src": "Sleeper player list",
+    "posted": "2026-12-18 12:40 PM ET",
+    "note": "Undisclosed",
+    "name": "Charlie McAvoy",
+    "key": "charlie mcavoy"
+   },
+   {
+    "sp": "NFL",
+    "team": "Seattle Seahawks",
+    "label": "Questionable",
+    "raw": "Questionable",
+    "src": "Sleeper player list",
+    "posted": "2026-12-17 8:35 PM ET",
+    "note": "Knee",
+    "name": "Zach Charbonnet",
+    "key": "zach charbonnet"
+   }
+  ]
+ },
+ "late_injury": {
+  "date": "2026-12-19",
+  "checked_et": "2026-12-19 9:00 AM ET",
+  "stage": "Sleeper + pulled props",
+  "flags": []
+ }
+}
