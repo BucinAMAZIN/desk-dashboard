@@ -24,6 +24,9 @@ const DATA = process.env.COLLECTOR_DATA ?? "parlay/data.json";
 const DATA_ALT = process.env.COLLECTOR_DATA_ALT ?? DATA.replace(/\.json$/, "-alt.json");
 // Main and Alt records count from this day (Jasen's choice, Dec 15). Everything graded before it lives in data-before.json, its own record.
 const FRESH_FROM = "2026-12-15";
+// Jasen, Dec 20, 2026: keep POTD and +100; +250 tickets stop (set true to bring them back). Edge picks are still made
+// and graded for data, and the app leaves Edge and +250 out of My Record and the profit totals.
+const PLUS250_ON = false;
 const DATA_BEFORE = process.env.COLLECTOR_DATA_BEFORE ?? DATA.replace(/\.json$/, "-before.json");
 const SETS = ["main", "alt"];
 const setOf = (i) => (i.set === "alt" ? "alt" : "main");
@@ -315,6 +318,7 @@ async function buildTickets(day) {
       const st = statusOf(day, set);
       const t = plus100(pool, now);
       if (t) { addItem(day, "plus100", sport, t.legs, {}, set); st.plus100[sport] = "posted"; } else st.plus100[sport] = "none_qualified";
+      if (!PLUS250_ON) continue;
       const { ticket, eligible } = plus250(pool, now);
       if (ticket) { addItem(day, "plus250", sport, ticket.legs, { rule: RULE_IDS.plus250 }, set); st.plus250[sport] = "posted"; }
       else st.plus250[sport] = `No +250 ticket passed every check today (${eligible} leg${eligible === 1 ? "" : "s"} passed on their own).`;
@@ -591,7 +595,9 @@ function writeDesk(day, extra = null, set = "main") {
     // The Heist was Grok's; with no new Heist the old card would stay up, so it is cleared.
     if (data.heist && data.heist.date !== today) data.heist = null;
   }
-  if (day.runs.tickets) {
+  // +250 stopped (Jasen, Dec 20, 2026): no Today card. Old +250 rows stay in results_v2; the app leaves them out of every record.
+  if (!PLUS250_ON) data.safe250 = null;
+  else if (day.runs.tickets) {
     const s250 = { sports: {}, availability: {}, notes: {}, extra: [], closed: [] };
     for (const sport of PICK_SPORTS) {
       if (day.slate[sport] !== "games") continue;
