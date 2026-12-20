@@ -32,7 +32,8 @@ export function legDay(cands, now) {
   const out = {};
   for (const c of ok.sort((a, b) => b.score - a.score)) {
     const list = (out[c.sport] ??= []);
-    if (list.length >= 10 || list.some((x) => x.player === c.player && x.gameId === c.gameId)) continue;
+    // Jasen, Dec 20, 2026: at most 3 Props per sport per night, the best 3 by score; fewer when fewer qualify.
+    if (list.length >= 3 || list.some((x) => x.player === c.player && x.gameId === c.gameId)) continue;
     list.push({ ...c, rank: list.length + 1 });
   }
   return Object.values(out).flat();

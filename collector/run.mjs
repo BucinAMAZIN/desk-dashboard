@@ -28,7 +28,9 @@ const FRESH_FROM = "2026-12-15";
 // and graded for data, and the app leaves Edge and +250 out of My Record and the profit totals.
 const PLUS250_ON = false;
 const DATA_BEFORE = process.env.COLLECTOR_DATA_BEFORE ?? DATA.replace(/\.json$/, "-before.json");
-const SETS = ["main", "alt"];
+// Alt-line picks stopped (Jasen, Dec 20, 2026): only the Main set is built. data-alt.json stays as it was, out of every record.
+// Every Hard Rock line, main and alt, is still saved and graded for the Data tab.
+const SETS = ["main"];
 const setOf = (i) => (i.set === "alt" ? "alt" : "main");
 const inSet = (c, set) => (set === "alt" ? c.alt === true : c.alt !== true);
 const STATE = process.env.COLLECTOR_STATE ?? "collector/state";
