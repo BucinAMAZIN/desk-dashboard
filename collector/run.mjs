@@ -16,6 +16,7 @@ import { gradeDay } from "./lib/ledger.mjs";
 import { trendOf } from "./lib/trend.mjs";
 import { keepFromAll, keeps } from "./lib/season.mjs";
 import { seasonBackfill, thinForPages } from "./lib/seasonfiles.mjs";
+import { dropOldCappers } from "./lib/drop-cappers.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -748,6 +749,15 @@ if (!existsSync(`${STATE}/fresh-start.json`)) {
     writeJson(`${STATE}/fresh-start.json`, { ...mark, cappers: now.toISOString() }, 1);
     log("Fresh start: capper win-loss lines and recent parlays moved to the before file");
   }
+}
+
+// Once (Jasen, Dec 20, 2026, "Delete them"): the 12 old X cappers are deleted for good, names and records.
+if (!dry && !existsSync(`${STATE}/cappers-deleted.json`)) {
+  try {
+    const done = dropOldCappers({ data: DATA, before: DATA_BEFORE, write: (f, v) => writeJson(f, v, f === DATA ? 1 : undefined) });
+    for (const line of done) log(`  old cappers deleted: ${line}`);
+    writeJson(`${STATE}/cappers-deleted.json`, { at: now.toISOString(), removed: done }, 1);
+  } catch (e) { log(`  old cappers: ${e.message}`); }
 }
 
 // 1. Archive: Linemate's whole board three times a day (morning build, 1 PM, 6 PM).
