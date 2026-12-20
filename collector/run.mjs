@@ -28,6 +28,8 @@ const FRESH_FROM = "2026-12-15";
 // Jasen, Dec 20, 2026: keep POTD and +100; +250 tickets stop (set true to bring them back). Edge picks are still made
 // and graded for data, and the app leaves Edge and +250 out of My Record and the profit totals.
 const PLUS250_ON = false;
+// Jasen, Dec 20, 2026: "Drop the 3 props per sports let's focus on potd and +100". Props (Leg Day) picks stop; set true to bring them back.
+const PROPS_ON = false;
 const DATA_BEFORE = process.env.COLLECTOR_DATA_BEFORE ?? DATA.replace(/\.json$/, "-before.json");
 // Alt-line picks stopped (Jasen, Dec 20, 2026): only the Main set is built. data-alt.json stays as it was, out of every record.
 // Every Hard Rock line, main and alt, is still saved and graded for the Data tab.
@@ -299,7 +301,7 @@ async function buildMorning(day) {
     for (const set of SETS) {
       const pool = cands.filter((c) => inSet(c, set));
       const st = statusOf(day, set);
-      for (const c of legDay(pool, now)) addItem(day, "legday", sport, [c], { rank: c.rank }, set);
+      if (PROPS_ON) for (const c of legDay(pool, now)) addItem(day, "legday", sport, [c], { rank: c.rank }, set);
       for (const c of edgePicks(pool, now)) addItem(day, "edge", sport, [c], {}, set);
       const p = potd(pool, now);
       if (p) { addItem(day, "potd", sport, [p], {}, set); st.potd[sport] = "posted"; } else st.potd[sport] = "none_qualified";
@@ -593,7 +595,7 @@ function writeDesk(day, extra = null, set = "main") {
     })) };
     const posted = {};
     for (const i of mine("legday")) { const k = BOARD_KEY[i.sport]; posted[k] ??= { at: etClock(i.postedAt), n: 0, source: "collector", held: [] }; posted[k].n++; }
-    data.legday = { date: today, posted, board: mine("legday").map((i) => { const r = playRow(i.legs[0], { rank: i.rank }); return { ...r, player: i.legs[0].player, prop: propText(i.legs[0]), pick: undefined, status: r.res ? r.status : "pending" }; }) };
+    data.legday = !PROPS_ON ? null : { date: today, posted, board: mine("legday").map((i) => { const r = playRow(i.legs[0], { rank: i.rank }); return { ...r, player: i.legs[0].player, prop: propText(i.legs[0]), pick: undefined, status: r.res ? r.status : "pending" }; }) };
     for (const cap of Array.isArray(data.cappers) ? data.cappers : []) if (cap && typeof cap === "object") cap.today = [];
     // The Heist was Grok's; with no new Heist the old card would stay up, so it is cleared.
     if (data.heist && data.heist.date !== today) data.heist = null;
