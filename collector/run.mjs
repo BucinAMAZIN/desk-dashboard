@@ -17,6 +17,7 @@ import { trendOf } from "./lib/trend.mjs";
 import { keepFromAll, keeps } from "./lib/season.mjs";
 import { seasonBackfill, thinForPages } from "./lib/seasonfiles.mjs";
 import { dropOldCappers } from "./lib/drop-cappers.mjs";
+import { dropNcaa } from "./lib/drop-ncaa.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -42,7 +43,8 @@ const now = process.env.COLLECTOR_NOW ? new Date(process.env.COLLECTOR_NOW) : ne
 const log = (...a) => console.log(...a);
 
 const PICK_SPORTS = (process.env.COLLECTOR_SPORTS ?? "nba,nhl,nfl").split(",");
-const ARCHIVE_SPORTS = Object.keys(SPORTS);
+// College basketball and football are no longer saved (Jasen, Dec 21: "Can we remove NCAA basketball and football?", "Both.").
+const ARCHIVE_SPORTS = Object.keys(SPORTS).filter((s) => s !== "ncaab" && s !== "ncaaf");
 const BOARD_KEY = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAA F", ncaab: "NCAAB", wnba: "WNBA", mlb: "MLB" };
 const ROW_SPORT = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAM", wnba: "WNBA", mlb: "MLB" };
 const GKEY = { nba: "NBA", nhl: "NHL", nfl: "NFL", ncaaf: "NCAAF", ncaab: "NCAAB", wnba: "WNBA", mlb: "MLB" };
@@ -906,6 +908,15 @@ if (!existsSync(`${STATE}/fresh-start.json`)) {
     writeJson(`${STATE}/fresh-start.json`, { ...mark, cappers: now.toISOString() }, 1);
     log("Fresh start: capper win-loss lines and recent parlays moved to the before file");
   }
+}
+
+// Once (Jasen, Dec 21, 2026, "We can delete both NCAA"): saved college basketball and football data is deleted.
+if (!dry && !existsSync(`${STATE}/ncaa-deleted.json`)) {
+  try {
+    const done = dropNcaa({ files: [DATA, DATA_ALT, DATA_BEFORE], dayDir: `${STATE}/days`, write: (f, v) => writeJson(f, v, f === DATA ? 1 : undefined) });
+    for (const line of done) log(`  NCAA deleted: ${line}`);
+    writeJson(`${STATE}/ncaa-deleted.json`, { at: now.toISOString(), removed: done }, 1);
+  } catch (e) { log(`  NCAA delete: ${e.message}`); }
 }
 
 // Once (Jasen, Dec 20, 2026, "Delete them"): the 12 old X cappers are deleted for good, names and records.
