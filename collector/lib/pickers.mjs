@@ -7,6 +7,10 @@ const STAT_BAN_BASKETBALL = new Set(["STEALS", "BLOCKS", "STEALS_PLUS_BLOCKS"]);
 const goodFair = (c) => c.fair != null && c.books >= 4 && (c.sharp >= 1 || c.books >= 6) && c.spread != null && c.spread <= 0.05;
 const leadOk = (c, now, min = 20) => Date.parse(c.start) - now.getTime() >= min * 60e3;
 const share = (h, n) => (n ? h / n : 0);
+// Jasen, Dec 21, 2026 ("Add that rule"): a player listed Questionable or game-time decision is skipped on overs
+// and still allowed on unders, for POTD, +100 legs, follow-ups and swaps. Out, Doubtful and IR never get picked.
+const GTD = new Set(["Questionable", "GTD", "DTD"]);
+export const gtdOver = (c) => c.side === "over" && GTD.has(c.injury?.status);
 
 export const RULE_IDS = { legday: "collector-legday-v1", edge: "collector-edge-v1", potd: "collector-potd-v1", plus100: "collector-plus100-v1", plus250: "collector-plus250-v1" };
 
@@ -66,7 +70,7 @@ export function edgePicks(cands, now) {
 
 /** POTD: one prop a sport, Hard Rock -105 to -135, 7+ of the last 10 at the exact line (8+ preferred), matchup rank 20 or better preferred. */
 export function potd(cands, now, usedGames = new Set(), minLead = 20) {
-  const ok = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId)
+  const ok = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId) && !gtdOver(c)
     && c.hrOdds <= -105 && c.hrOdds >= -135 && c.n10 === 10 && c.hits10 >= 7
     && !(fam(c.sport) === "basketball" && STAT_BAN_BASKETBALL.has(c.market)));
   ok.sort((a, b) => b.hits10 - a.hits10 || (b.oppRank?.rank <= 20) - (a.oppRank?.rank <= 20) || (b.hits5 ?? 0) - (a.hits5 ?? 0) || (b.ev ?? -1) - (a.ev ?? -1));
@@ -100,7 +104,7 @@ function build(pool, sizes, lo, hi, oneGame, score) {
 
 /** +100: 2-3 legs, any real Hard Rock line down to -500, 7+ of the last 10 at the exact line, combined +100 to +140. */
 export function plus100(cands, now, usedGames = new Set(), minLead = 20) {
-  const pool = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId)
+  const pool = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId) && !gtdOver(c)
     && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7)
     .sort((a, b) => b.hits10 - a.hits10 || b.hits5 - a.hits5 || (b.ev ?? -1) - (a.ev ?? -1));
   // One line per player: his best one.
@@ -121,7 +125,7 @@ export function replacementLeg(cat, cands, now, kept, pulled) {
   if (cat === "potd") return potd(cands.filter(notPulled), now, usedGames, 20);
   if (cat !== "plus100") return null;
   const keptDec = kept.reduce((a, l) => a * dec(l.hrOdds), 1);
-  const pool = cands.filter((c) => notPulled(c) && c.kind === "player" && c.hrSid && leadOk(c, now, 20) && !usedGames.has(c.gameId)
+  const pool = cands.filter((c) => notPulled(c) && !gtdOver(c) && c.kind === "player" && c.hrSid && leadOk(c, now, 20) && !usedGames.has(c.gameId)
     && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && !kept.some((l) => l.player === c.player))
     .filter((c) => { const d = keptDec * dec(c.hrOdds); return d >= 2.0 && d <= 2.4; })
     .sort((a, b) => (share(b.hits10, b.n10) + 0.5 * share(b.hits5, b.n5) + (b.ev ?? 0)) - (share(a.hits10, a.n10) + 0.5 * share(a.hits5, a.n5) + (a.ev ?? 0)));
