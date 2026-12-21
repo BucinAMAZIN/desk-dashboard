@@ -577,6 +577,8 @@ function writeDesk(day, extra = null, set = "main") {
       const tStatus = t ? (t.result ? resWord[t.result.res] : "Pending") : null;
       sports[BOARD_KEY[sport]] = {
         potd: p ? { ...playRow(p.legs[0]), why_src: `POTD #${p.n}`, name: `POTD #${p.n}` } : null,
+        // Every POTD in the sport's chain, oldest first, so Today shows each follow-up as its own card (Jasen, Dec 21: "count them in the record").
+        potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0]), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n })),
         parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l)) } : null,
       };
     }
