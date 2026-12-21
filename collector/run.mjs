@@ -480,7 +480,9 @@ async function applySwapBack(day) {
     const r = await fetch(`${SWAP_BACK.url}?date=${encodeURIComponent(day.date)}`, { signal: AbortSignal.timeout(20e3), redirect: "follow" });
     const j = await r.json();
     list = Array.isArray(j?.swaps) ? j.swaps : [];
-  } catch (e) { log(`  swap back relay: ${e.message}`); return; }
+    day.runs.swapRelay = { ok: j?.ok === true, choices: list.length, at: now.toISOString() };
+    log(`  swap back relay: ${list.length} choice(s) saved for ${day.date}`);
+  } catch (e) { day.runs.swapRelay = { ok: false, error: e.message, at: now.toISOString() }; log(`  swap back relay: ${e.message}`); return; }
   for (const i of open) {
     const ask = list.find((x) => x && x.cid === i.cid && x.choice === "original");
     if (!ask) continue;
