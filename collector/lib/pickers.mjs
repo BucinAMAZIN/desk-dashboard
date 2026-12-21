@@ -68,10 +68,13 @@ export function edgePicks(cands, now) {
   return out;
 }
 
-/** POTD: one prop a sport, Hard Rock -105 to -135, 7+ of the last 10 at the exact line (8+ preferred), matchup rank 20 or better preferred. */
+/** POTD: one prop a sport, Hard Rock -105 to -135, 8+ of the last 10 at the exact line, matchup rank 20 or better preferred.
+ * Jasen, Dec 21, 2026: floor raised from 7 to 8 of 10 (POTD legs at 7 of 10 went 1-5). Also covers POTD follow-ups and POTD swaps. +100 stays at 7. */
+export const POTD_MIN_HITS10 = 8;
+
 export function potd(cands, now, usedGames = new Set(), minLead = 20) {
   const ok = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId) && !gtdOver(c)
-    && c.hrOdds <= -105 && c.hrOdds >= -135 && c.n10 === 10 && c.hits10 >= 7
+    && c.hrOdds <= -105 && c.hrOdds >= -135 && c.n10 === 10 && c.hits10 >= POTD_MIN_HITS10
     && !(fam(c.sport) === "basketball" && STAT_BAN_BASKETBALL.has(c.market)));
   ok.sort((a, b) => b.hits10 - a.hits10 || (b.oppRank?.rank <= 20) - (a.oppRank?.rank <= 20) || (b.hits5 ?? 0) - (a.hits5 ?? 0) || (b.ev ?? -1) - (a.ev ?? -1));
   return ok[0] ?? null;
