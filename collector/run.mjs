@@ -459,8 +459,10 @@ const firstStart = (i) => Math.min(...i.legs.map((l) => Date.parse(l.start)));
 const hitsText = (c) => [c.n10 ? `L10 ${c.hits10}/${c.n10}` : "", c.n5 ? `L5 ${c.hits5}/${c.n5}` : "", c.seasonGames ? `Season ${c.seasonHits}/${c.seasonGames}` : ""].filter(Boolean).join(" · ");
 async function offerSwapBack(day) {
   for (const i of day.items) {
-    if (!["potd", "plus100"].includes(i.cat) || i.result || !i.swaps?.length || i.swapBackDone) { delete i.swapBack; continue; }
-    const w = i.swaps.at(-1);
+    // Only the newest swap counts, and only an automatic one (a pulled leg replaced). After a swap back the
+    // card offers nothing until Hard Rock pulls a leg again; then the auto swap runs and the offer can return (Jasen, Dec 21).
+    const w = i.swaps?.at(-1);
+    if (!["potd", "plus100"].includes(i.cat) || i.result || !w || w.manual || /^you swapped back/.test(w.why ?? "")) { delete i.swapBack; continue; }
     const inLeg = i.legs.find((l) => pickText(l) === w.in && !l.result);
     if (!inLeg || firstStart(i) <= now.getTime()) { delete i.swapBack; continue; }
     const c = (await candidatesFor(i.sport)).find((x) => pickText(x) === w.out && x.hrSid && Date.parse(x.start) > now.getTime());
@@ -468,7 +470,7 @@ async function offerSwapBack(day) {
     const back = slim(c);
     const odds = i.legs.length === 1 ? back.hrOdds : american(i.legs.reduce((a, l) => a * dec(l === inLeg ? back.hrOdds : l.hrOdds), 1));
     const fresh = !i.swapBack;
-    i.swapBack = { in: w.in, out: w.out, leg: back, odds, at: now.toISOString() };
+    i.swapBack = { in: w.in, out: w.out, leg: back, odds, at: now.toISOString(), since: w.at };
     if (fresh) log(`  swap back offered ${i.cid}: ${w.out} is listed again at ${fmtOdds(back.hrOdds)} (ticket would be ${fmtOdds(odds)})`);
   }
 }
@@ -484,14 +486,15 @@ async function applySwapBack(day) {
     log(`  swap back relay: ${list.length} choice(s) saved for ${day.date}`);
   } catch (e) { day.runs.swapRelay = { ok: false, error: e.message, at: now.toISOString() }; log(`  swap back relay: ${e.message}`); return; }
   for (const i of open) {
+    // His script keeps one choice per ticket, the newest. It only counts if he confirmed after this swap was made,
+    // so a ticket can be swapped, swapped back, swapped again and swapped back again.
     const ask = list.find((x) => x && x.cid === i.cid && x.choice === "original");
-    if (!ask) continue;
+    if (!ask || !(Date.parse(ask.at) > Date.parse(i.swapBack.since ?? i.swaps.at(-1).at))) continue;
     const at = i.legs.findIndex((l) => pickText(l) === i.swapBack.in && !l.result);
     if (at < 0 || firstStart(i) <= now.getTime()) continue;
     i.legs[at] = i.swapBack.leg;
     i.odds = i.legs.length === 1 ? i.legs[0].hrOdds : american(i.legs.reduce((a, l) => a * dec(l.hrOdds), 1));
-    i.swaps.push({ out: i.swapBack.in, why: "you swapped back to the original pick", in: i.swapBack.out, at: now.toISOString(), asked: String(ask.at ?? "") });
-    i.swapBackDone = now.toISOString();
+    i.swaps.push({ out: i.swapBack.in, why: "you swapped back to the original pick", in: i.swapBack.out, at: now.toISOString(), asked: String(ask.at ?? ""), manual: true });
     log(`  swapped back ${i.cid}: ${i.swapBack.in} -> ${i.swapBack.out} (ticket ${fmtOdds(i.odds)})`);
     delete i.swapBack;
   }
@@ -502,7 +505,7 @@ function swapBackRow(i, l, date) {
   if (!b || l.result || pickText(l) !== b.in) return {};
   const o = b.leg;
   return { swap_back: {
-    cid: i.cid, date, relay: SWAP_BACK.url || "",
+    cid: i.cid, date, since: b.since ?? "", relay: SWAP_BACK.url || "",
     current: b.in, current_odds: fmtOdds(l.hrOdds), current_hits: hitsText(l), current_ticket: i.legs.length > 1 ? fmtOdds(i.odds) : "",
     original: b.out, odds: fmtOdds(o.hrOdds), hits: hitsText(o), rank: o.oppRank?.rank ?? null, game: gameText(o), start_et: etStart(o.start),
     ticket: i.legs.length > 1 ? fmtOdds(b.odds) : "", hr_link: hrLink(o.hrSid), until_et: etClock(new Date(Math.min(firstStart(i), Date.parse(o.start))).toISOString()),
