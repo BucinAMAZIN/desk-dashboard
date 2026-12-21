@@ -503,7 +503,7 @@ function swapBackRow(i, l, date) {
     cid: i.cid, date, relay: SWAP_BACK.url || "",
     current: b.in, current_odds: fmtOdds(l.hrOdds), current_hits: hitsText(l), current_ticket: i.legs.length > 1 ? fmtOdds(i.odds) : "",
     original: b.out, odds: fmtOdds(o.hrOdds), hits: hitsText(o), rank: o.oppRank?.rank ?? null, game: gameText(o), start_et: etStart(o.start),
-    ticket: i.legs.length > 1 ? fmtOdds(b.odds) : "", hr_link: hrLink(o.hrSid), until_et: etClock(new Date(firstStart(i)).toISOString()),
+    ticket: i.legs.length > 1 ? fmtOdds(b.odds) : "", hr_link: hrLink(o.hrSid), until_et: etClock(new Date(Math.min(firstStart(i), Date.parse(o.start))).toISOString()),
   } };
 }
 
