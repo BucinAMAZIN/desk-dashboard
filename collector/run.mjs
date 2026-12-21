@@ -163,6 +163,9 @@ function whyText(c) {
   return parts.join(" · ");
 }
 
+/** "Swapped: X out (Hard Rock pulled this prop), Y in." for a ticket that had a pulled leg replaced. */
+const swapText = (i) => (i.swaps?.length ? i.swaps.map((w) => `Swapped: ${w.out} out (${w.why}), ${w.in} in.`).join(" ") : "");
+
 function playRow(leg, extra = {}) {
   const r = leg.result;
   return {
@@ -416,9 +419,10 @@ async function refreshLinks(day) {
 // ---------- swaps for legs Hard Rock pulled ----------
 /**
  * When Hard Rock lists a posted POTD or +100 leg at no line at all, find the next best leg that fits the same rules.
- * "suggest" (Dec 21): the swap is only worked out and logged while Jasen decides how the record grades a swapped ticket.
+ * The new leg replaces the pulled one, the ticket's price is recomputed, and the card says what was swapped.
  */
-const SWAP_PULLED = "suggest";
+// "on" from Dec 21 (Jasen: "I would implement the swap. Yes."): the swap goes on the ticket and the ticket is graded with the new leg.
+const SWAP_PULLED = "on";
 async function swapPulled(day) {
   for (const i of day.items) {
     if (!["potd", "plus100"].includes(i.cat) || i.result) continue;
@@ -430,6 +434,15 @@ async function swapPulled(day) {
     i.swapIdea = c
       ? { out: pickText(out), in: pickText(c), odds: fmtOdds(c.hrOdds), hits: `${c.hits10}/${c.n10}`, ticket: i.cat === "plus100" ? fmtOdds(american(kept.reduce((a, l) => a * dec(l.hrOdds), dec(c.hrOdds)))) : null, game: gameText(c), at: now.toISOString() }
       : { out: pickText(out), in: null, at: now.toISOString() };
+    if (SWAP_PULLED === "on" && c) {
+      const at = i.legs.indexOf(out);
+      i.legs[at] = slim(c);
+      i.odds = i.legs.length === 1 ? i.legs[0].hrOdds : american(i.legs.reduce((a, l) => a * dec(l.hrOdds), 1));
+      (i.swaps ??= []).push({ out: pickText(out), why: out.pulledHow ?? "Hard Rock pulled this prop", in: pickText(i.legs[at]), at: now.toISOString() });
+      delete i.swapIdea;
+      log(`  swapped ${i.cid}: ${i.swaps.at(-1).out} -> ${i.swaps.at(-1).in} (ticket ${fmtOdds(i.odds)})`);
+      continue;
+    }
     log(`  swap idea (${SWAP_PULLED}) ${i.cid}: ${i.swapIdea.out} -> ${i.swapIdea.in ?? "nothing fits"}${c ? ` ${i.swapIdea.odds}, ${i.swapIdea.hits}, ticket ${i.swapIdea.ticket ?? "-"}, ${i.swapIdea.game}` : ""}`);
   }
 }
@@ -639,14 +652,14 @@ function writeDesk(day, extra = null, set = "main") {
       const t = mine("plus100").filter((i) => i.sport === sport).pop();
       const tStatus = t ? (t.result ? resWord[t.result.res] : "Pending") : null;
       sports[BOARD_KEY[sport]] = {
-        potd: p ? { ...playRow(p.legs[0]), why_src: `POTD #${p.n}`, name: `POTD #${p.n}` } : null,
+        potd: p ? { ...playRow(p.legs[0]), why_src: `POTD #${p.n}`, name: `POTD #${p.n}`, ...(p.swaps ? { swapped: swapText(p) } : {}) } : null,
         // Every POTD in the sport's chain, oldest first, so Today shows each follow-up as its own card (Jasen, Dec 21: "count them in the record").
-        potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0]), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n })),
-        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l)) } : null,
+        potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0]), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n, ...(i.swaps ? { swapped: swapText(i) } : {}) })),
+        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l)), ...(t.swaps ? { swapped: swapText(t) } : {}) } : null,
         // Every +100 ticket in the sport's chain, oldest first; a follow-up only exists when one qualified (Jasen, Dec 21).
         parlay_chain: mine("plus100").filter((i) => i.sport === sport).map((i) => {
           const status = i.result ? resWord[i.result.res] : "Pending";
-          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: i.legs.map((l) => playRow(l)) };
+          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: i.legs.map((l) => playRow(l)), ...(i.swaps ? { swapped: swapText(i) } : {}) };
         }),
       };
     }
