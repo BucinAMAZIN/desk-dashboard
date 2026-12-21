@@ -10,7 +10,7 @@ import { makeFeeds } from "./lib/feeds.mjs";
 import { save as saveArchive, pack } from "./lib/archive.mjs";
 import { buildTeams, TEAMS_V } from "./lib/teams.mjs";
 import { loadAllowed, oppRank } from "./lib/enrich.mjs";
-import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250 } from "./lib/pickers.mjs";
+import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250, replacementLeg } from "./lib/pickers.mjs";
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
 import { gradeDay } from "./lib/ledger.mjs";
 import { trendOf } from "./lib/trend.mjs";
@@ -183,9 +183,13 @@ function playRow(leg, extra = {}) {
       ...(leg.oppRank ? { opp_rank: leg.oppRank } : {}),
       ...(leg.n10 ? { l10: { hits: leg.hits10, n: leg.n10, l5_hits: leg.hits5, l5_n: leg.n5, season_hits: leg.seasonHits, season_n: leg.seasonGames, avg: leg.l10Avg } } : {}),
     },
-    hr_sid: leg.hrSid ?? null,
-    hr_link: hrLink(leg.hrSid),
+    // The link opens Hard Rock's current selection (refreshed each run); odds above stay as posted for the record.
+    hr_sid: (!r && leg.linkSid) || leg.hrSid || null,
+    hr_link: hrLink((!r && leg.linkSid) || leg.hrSid),
     link_status: leg.hrSid ? "linked" : "unlinked",
+    ...(!r && leg.moved ? { line_moved: { was: leg.line, now: leg.moved.line, odds: fmtOdds(leg.moved.hrOdds), at: etClock(leg.moved.at) } } : {}),
+    ...(!r && !leg.moved && leg.oddsNow != null && leg.oddsNow !== leg.hrOdds ? { odds_now: fmtOdds(leg.oddsNow) } : {}),
+    ...(!r && leg.linkAt ? { link_checked: etClock(leg.linkAt) } : {}),
     dk: { na: true },
     ...(leg.espnGame ? { gkey: `${GKEY[leg.sport]}:${leg.espnGame}`, espn_event: leg.espnGame } : {}),
     ...(leg.watch?.length ? { watch: leg.watch } : {}),
@@ -369,6 +373,65 @@ async function checkPulled(day) {
     }
   }
   return changed;
+}
+
+// ---------- Hard Rock links follow the current line ----------
+/**
+ * Every run (every 10 minutes on Jasen's timer, Dec 21), each posted leg that hasn't started is looked up again.
+ * Same line still listed: the link and odds are refreshed. Line moved: the link opens Hard Rock's current line
+ * (the main line first, else the nearest) and the card says so. The record keeps the line and odds as posted.
+ */
+async function refreshLinks(day) {
+  let changed = false;
+  const open = day.items.flatMap((i) => i.legs).filter((l) => !l.result && Date.parse(l.start) > now.getTime());
+  for (const sport of new Set(open.map((l) => l.sport))) {
+    const rows = await rowsFor(sport);
+    if (!rows.length) continue;
+    const cands = [...playerCandidates(rows, sport), ...teamCandidates(rows, sport)].filter((x) => x.hrSid);
+    for (const l of open.filter((x) => x.sport === sport)) {
+      const mine = cands.filter((x) => x.gameId === l.gameId && x.market === l.market && x.side === l.side && (l.kind === "team" || x.player === l.player));
+      if (!mine.length) continue;
+      const same = mine.find((x) => x.line === l.line);
+      const before = JSON.stringify([l.linkSid, l.oddsNow, l.moved?.line, l.moved?.hrOdds]);
+      if (same) {
+        l.linkSid = same.hrSid;
+        l.oddsNow = same.hrOdds;
+        delete l.moved;
+      } else {
+        const main = mine.find((x) => x.alt !== true) ?? [...mine].sort((a, b) => Math.abs(a.line - l.line) - Math.abs(b.line - l.line))[0];
+        l.linkSid = main.hrSid;
+        l.oddsNow = main.hrOdds;
+        l.moved = { line: main.line, hrOdds: main.hrOdds, at: now.toISOString() };
+      }
+      l.linkAt = now.toISOString();
+      if (JSON.stringify([l.linkSid, l.oddsNow, l.moved?.line, l.moved?.hrOdds]) !== before) {
+        changed = true;
+        if (l.moved) log(`  line moved: ${pickText(l)} -> ${l.moved.line} (${fmtOdds(l.moved.hrOdds)})`);
+      }
+    }
+  }
+  return changed;
+}
+
+// ---------- swaps for legs Hard Rock pulled ----------
+/**
+ * When Hard Rock lists a posted POTD or +100 leg at no line at all, find the next best leg that fits the same rules.
+ * "suggest" (Dec 21): the swap is only worked out and logged while Jasen decides how the record grades a swapped ticket.
+ */
+const SWAP_PULLED = "suggest";
+async function swapPulled(day) {
+  for (const i of day.items) {
+    if (!["potd", "plus100"].includes(i.cat) || i.result) continue;
+    const out = i.legs.find((l) => l.pulled && !l.result && Date.parse(l.start) > now.getTime());
+    if (!out) { delete i.swapIdea; continue; }
+    const cands = (await candidatesFor(i.sport)).filter((c) => inSet(c, setOf(i)));
+    const kept = i.legs.filter((l) => l !== out);
+    const c = replacementLeg(i.cat, cands, now, kept, out);
+    i.swapIdea = c
+      ? { out: pickText(out), in: pickText(c), odds: fmtOdds(c.hrOdds), hits: `${c.hits10}/${c.n10}`, ticket: i.cat === "plus100" ? fmtOdds(american(kept.reduce((a, l) => a * dec(l.hrOdds), dec(c.hrOdds)))) : null, game: gameText(c), at: now.toISOString() }
+      : { out: pickText(out), in: null, at: now.toISOString() };
+    log(`  swap idea (${SWAP_PULLED}) ${i.cid}: ${i.swapIdea.out} -> ${i.swapIdea.in ?? "nothing fits"}${c ? ` ${i.swapIdea.odds}, ${i.swapIdea.hits}, ticket ${i.swapIdea.ticket ?? "-"}, ${i.swapIdea.game}` : ""}`);
+  }
 }
 
 /** The app's player status list and injury stamp, for players with props today. */
@@ -833,6 +896,8 @@ if (!noPicks) {
 
 // 4. Closing prices and grades, for yesterday's late games too.
 await checkPulled(day);
+await refreshLinks(day);
+await swapPulled(day);
 await closeAndGrade(prev);
 await closeAndGrade(day);
 if (!noPicks && day.runs.morning) await buildChains(day);

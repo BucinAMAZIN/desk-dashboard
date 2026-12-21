@@ -110,6 +110,24 @@ export function plus100(cands, now, usedGames = new Set(), minLead = 20) {
   return build(uniq, [2, 3], 2.0, 2.4, oneGame, (c) => share(c.hits10, c.n10) + 0.5 * share(c.hits5, c.n5) + (c.ev ?? 0));
 }
 
+/**
+ * A swap for a leg Hard Rock pulled with no line left (Jasen, Dec 21). Same rules as the original pick:
+ * POTD: the best POTD from a game the other legs don't use. +100: the best +100 leg that keeps the ticket +100 to +140
+ * with the legs that stay, from a game none of them uses. Null when nothing fits.
+ */
+export function replacementLeg(cat, cands, now, kept, pulled) {
+  const usedGames = new Set(kept.map((l) => l.gameId));
+  const notPulled = (c) => !(c.gameId === pulled.gameId && c.player === pulled.player);
+  if (cat === "potd") return potd(cands.filter(notPulled), now, usedGames, 20);
+  if (cat !== "plus100") return null;
+  const keptDec = kept.reduce((a, l) => a * dec(l.hrOdds), 1);
+  const pool = cands.filter((c) => notPulled(c) && c.kind === "player" && c.hrSid && leadOk(c, now, 20) && !usedGames.has(c.gameId)
+    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && !kept.some((l) => l.player === c.player))
+    .filter((c) => { const d = keptDec * dec(c.hrOdds); return d >= 2.0 && d <= 2.4; })
+    .sort((a, b) => (share(b.hits10, b.n10) + 0.5 * share(b.hits5, b.n5) + (b.ev ?? 0)) - (share(a.hits10, a.n10) + 0.5 * share(a.hits5, a.n5) + (a.ev ?? 0)));
+  return pool[0] ?? null;
+}
+
 const P250 = {
   nba: new Set(["POINTS", "ASSISTS", "THREE_POINTS_MADE", "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS", "POINTS_PLUS_REBOUNDS", "POINTS_PLUS_ASSISTS", "ASSISTS_PLUS_REBOUNDS"]),
   wnba: new Set(["POINTS", "ASSISTS", "THREE_POINTS_MADE", "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS", "POINTS_PLUS_REBOUNDS", "POINTS_PLUS_ASSISTS", "ASSISTS_PLUS_REBOUNDS"]),
