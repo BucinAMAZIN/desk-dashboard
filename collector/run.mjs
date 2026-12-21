@@ -447,6 +447,66 @@ async function swapPulled(day) {
   }
 }
 
+// ---------- swap back, when the pulled pick returns ----------
+/**
+ * After an auto swap, if Hard Rock lists the original pick again at the same line before the ticket's first game,
+ * the swapped-in leg offers the old bot's Swap pill so he can put the original back (Jasen, Dec 21).
+ * His Confirm goes to his own Google Apps Script web app; the next run reads it and makes the change.
+ * The record grades whatever legs are on the ticket when its first game starts.
+ */
+const SWAP_BACK = readJson("collector/swapback.json", { url: "" });
+const firstStart = (i) => Math.min(...i.legs.map((l) => Date.parse(l.start)));
+const hitsText = (c) => [c.n10 ? `L10 ${c.hits10}/${c.n10}` : "", c.n5 ? `L5 ${c.hits5}/${c.n5}` : "", c.seasonGames ? `Season ${c.seasonHits}/${c.seasonGames}` : ""].filter(Boolean).join(" · ");
+async function offerSwapBack(day) {
+  for (const i of day.items) {
+    if (!["potd", "plus100"].includes(i.cat) || i.result || !i.swaps?.length || i.swapBackDone) { delete i.swapBack; continue; }
+    const w = i.swaps.at(-1);
+    const inLeg = i.legs.find((l) => pickText(l) === w.in && !l.result);
+    if (!inLeg || firstStart(i) <= now.getTime()) { delete i.swapBack; continue; }
+    const c = (await candidatesFor(i.sport)).find((x) => pickText(x) === w.out && x.hrSid && Date.parse(x.start) > now.getTime());
+    if (!c) { delete i.swapBack; continue; }
+    const back = slim(c);
+    const odds = i.legs.length === 1 ? back.hrOdds : american(i.legs.reduce((a, l) => a * dec(l === inLeg ? back.hrOdds : l.hrOdds), 1));
+    const fresh = !i.swapBack;
+    i.swapBack = { in: w.in, out: w.out, leg: back, odds, at: now.toISOString() };
+    if (fresh) log(`  swap back offered ${i.cid}: ${w.out} is listed again at ${fmtOdds(back.hrOdds)} (ticket would be ${fmtOdds(odds)})`);
+  }
+}
+async function applySwapBack(day) {
+  const open = day.items.filter((i) => i.swapBack);
+  if (!open.length || !SWAP_BACK.url) return;
+  let list = [];
+  try {
+    const r = await fetch(`${SWAP_BACK.url}?date=${encodeURIComponent(day.date)}`, { signal: AbortSignal.timeout(20e3), redirect: "follow" });
+    const j = await r.json();
+    list = Array.isArray(j?.swaps) ? j.swaps : [];
+  } catch (e) { log(`  swap back relay: ${e.message}`); return; }
+  for (const i of open) {
+    const ask = list.find((x) => x && x.cid === i.cid && x.choice === "original");
+    if (!ask) continue;
+    const at = i.legs.findIndex((l) => pickText(l) === i.swapBack.in && !l.result);
+    if (at < 0 || firstStart(i) <= now.getTime()) continue;
+    i.legs[at] = i.swapBack.leg;
+    i.odds = i.legs.length === 1 ? i.legs[0].hrOdds : american(i.legs.reduce((a, l) => a * dec(l.hrOdds), 1));
+    i.swaps.push({ out: i.swapBack.in, why: "you swapped back to the original pick", in: i.swapBack.out, at: now.toISOString(), asked: String(ask.at ?? "") });
+    i.swapBackDone = now.toISOString();
+    log(`  swapped back ${i.cid}: ${i.swapBack.in} -> ${i.swapBack.out} (ticket ${fmtOdds(i.odds)})`);
+    delete i.swapBack;
+  }
+}
+/** The swap_back block on the swapped-in leg's row, for the app's Swap pill. */
+function swapBackRow(i, l, date) {
+  const b = i.swapBack;
+  if (!b || l.result || pickText(l) !== b.in) return {};
+  const o = b.leg;
+  return { swap_back: {
+    cid: i.cid, date, relay: SWAP_BACK.url || "",
+    current: b.in, current_odds: fmtOdds(l.hrOdds), current_hits: hitsText(l), current_ticket: i.legs.length > 1 ? fmtOdds(i.odds) : "",
+    original: b.out, odds: fmtOdds(o.hrOdds), hits: hitsText(o), rank: o.oppRank?.rank ?? null, game: gameText(o), start_et: etStart(o.start),
+    ticket: i.legs.length > 1 ? fmtOdds(b.odds) : "", hr_link: hrLink(o.hrSid), until_et: etClock(new Date(firstStart(i)).toISOString()),
+  } };
+}
+
 /** The app's player status list and injury stamp, for players with props today. */
 async function injuryBlock(day, set = "main") {
   const players = [];
@@ -652,14 +712,14 @@ function writeDesk(day, extra = null, set = "main") {
       const t = mine("plus100").filter((i) => i.sport === sport).pop();
       const tStatus = t ? (t.result ? resWord[t.result.res] : "Pending") : null;
       sports[BOARD_KEY[sport]] = {
-        potd: p ? { ...playRow(p.legs[0]), why_src: `POTD #${p.n}`, name: `POTD #${p.n}`, ...(p.swaps ? { swapped: swapText(p) } : {}) } : null,
+        potd: p ? { ...playRow(p.legs[0], swapBackRow(p, p.legs[0], day.date)), why_src: `POTD #${p.n}`, name: `POTD #${p.n}`, ...(p.swaps ? { swapped: swapText(p) } : {}) } : null,
         // Every POTD in the sport's chain, oldest first, so Today shows each follow-up as its own card (Jasen, Dec 21: "count them in the record").
-        potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0]), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n, ...(i.swaps ? { swapped: swapText(i) } : {}) })),
-        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l)), ...(t.swaps ? { swapped: swapText(t) } : {}) } : null,
+        potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0], swapBackRow(i, i.legs[0], day.date)), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n, ...(i.swaps ? { swapped: swapText(i) } : {}) })),
+        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l, swapBackRow(t, l, day.date))), ...(t.swaps ? { swapped: swapText(t) } : {}) } : null,
         // Every +100 ticket in the sport's chain, oldest first; a follow-up only exists when one qualified (Jasen, Dec 21).
         parlay_chain: mine("plus100").filter((i) => i.sport === sport).map((i) => {
           const status = i.result ? resWord[i.result.res] : "Pending";
-          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: i.legs.map((l) => playRow(l)), ...(i.swaps ? { swapped: swapText(i) } : {}) };
+          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: i.legs.map((l) => playRow(l, swapBackRow(i, l, day.date))), ...(i.swaps ? { swapped: swapText(i) } : {}) };
         }),
       };
     }
@@ -911,6 +971,8 @@ if (!noPicks) {
 await checkPulled(day);
 await refreshLinks(day);
 await swapPulled(day);
+await offerSwapBack(day);
+await applySwapBack(day);
 await closeAndGrade(prev);
 await closeAndGrade(day);
 if (!noPicks && day.runs.morning) await buildChains(day);
