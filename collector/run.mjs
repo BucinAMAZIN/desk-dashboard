@@ -18,6 +18,7 @@ import { keepFromAll, keeps } from "./lib/season.mjs";
 import { seasonBackfill, thinForPages } from "./lib/seasonfiles.mjs";
 import { dropOldCappers } from "./lib/drop-cappers.mjs";
 import { dropNcaa } from "./lib/drop-ncaa.mjs";
+import { streakFlags } from "./lib/streakflag.mjs";
 
 const dry = process.argv.includes("--dry");
 const noPicks = process.argv.includes("--no-picks") || process.env.COLLECTOR_NO_PICKS === "1";
@@ -775,6 +776,8 @@ function writeDesk(day, extra = null, set = "main") {
   }
   if (extra) Object.assign(data, extra);
   data.generated = now.getTime() / 1000;
+  // Book-adjusting flag, Data tab only (Jasen, Dec 23): never touches picks, swaps or the record.
+  if (set === "main") { try { data.streak_flag = streakFlags({ stateDir: STATE, ledgerDir: "parlay/ledger-players", from: FRESH_FROM, label: pickText }); } catch (e) { log(`  streak flag: ${e.message}`); } }
   writeJson(FILE, data, 1);
 }
 
