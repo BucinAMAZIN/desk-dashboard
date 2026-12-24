@@ -1,0 +1,76 @@
+{
+  "note": "Swap timelines before Dec 24, rebuilt from the collector's run logs and saved day files. Before Dec 24 the logs recorded a move only when the line changed or its price changed after a line change, so price-only moves at the posted line are missing. Data only.",
+  "swaps": [
+    {
+      "date": "2026-12-21",
+      "cid": "2026-12-21|plus100|nhl|1|20261221-CBJ-PHI:Travis Konecny:ASSISTS:under:0.5+20261221-UTA-VAN:Vincent Trocheck:ASSISTS:under:0.5",
+      "out": "Travis Konecny Under 0.5 Assists", "in": "Shea Theodore Under 0.5 Assists",
+      "outLine": 0.5, "outOdds": -210,
+      "outKey": { "sport": "nhl", "player": "Travis Konecny", "market": "ASSISTS", "side": "under", "line": 0.5 },
+      "trail": [
+        { "ev": "posted", "at": "2026-12-21T15:00:33.753Z", "line": 0.5, "odds": -210 },
+        { "ev": "pulled", "at": "2026-12-21T16:31:08Z", "why": "Hard Rock no longer prices this prop" },
+        { "ev": "swapped", "at": "2026-12-21T16:50:32.300Z", "in": "Shea Theodore Under 0.5 Assists" }
+      ],
+      "back": { "at": "2026-12-21T17:21:28Z", "line": 0.5, "swappedBack": "2026-12-21T17:40:35.623Z" },
+      "outRes": { "res": "L", "actual": 1, "from": "ledger" },
+      "inRes": { "res": "W", "actual": 0, "from": "ledger" },
+      "note": "You swapped back to Konecny on Confirm, so the ticket played him."
+    },
+    {
+      "date": "2026-12-22",
+      "cid": "2026-12-22|potd|nhl|1|20261222-BOS-NYI:Brayden Schenn:POINTS:under:0.5",
+      "out": "Brayden Schenn Under 0.5 Points", "in": "Kirill Marchenko Under 0.5 Points",
+      "outLine": 0.5, "outOdds": -115,
+      "outKey": { "sport": "nhl", "player": "Brayden Schenn", "market": "POINTS", "side": "under", "line": 0.5 },
+      "trail": [
+        { "ev": "posted", "at": "2026-12-22T12:00:32.108Z", "line": 0.5, "odds": -115 },
+        { "ev": "pulled", "at": "2026-12-22T16:20:09Z", "why": "Hard Rock no longer prices this prop" },
+        { "ev": "swapped", "at": "2026-12-22T16:20:46.762Z", "in": "Kirill Marchenko Under 0.5 Points", "inOdds": -105 }
+      ],
+      "back": { "at": "2026-12-22T17:21:00Z", "line": 0.5, "odds": -115 },
+      "outRes": { "res": "L", "actual": 1, "from": "ledger" },
+      "inRes": { "res": "W", "actual": 0 }
+    },
+    {
+      "date": "2026-12-22",
+      "cid": "2026-12-22|plus100|nba|1|20261222-DET-OKL:Kevin Huerter:ASSISTS:over:2.5+20261222-DAL-GSW:Brandin Podziemski:STEALS:under:1.5",
+      "out": "Brandin Podziemski Under 1.5 Steals", "in": "Anthony Davis Over 0.5 Steals",
+      "outLine": 1.5, "outOdds": -220,
+      "outKey": { "sport": "nba", "player": "Brandin Podziemski", "market": "STEALS", "side": "under", "line": 1.5 },
+      "trail": [
+        { "ev": "posted", "at": "2026-12-22T15:00:36.923Z", "line": 1.5, "odds": -220 },
+        { "ev": "pulled", "at": "2026-12-22T20:40:09Z", "why": "Hard Rock no longer prices this prop" },
+        { "ev": "swapped", "at": "2026-12-22T20:40:24.636Z", "in": "Anthony Davis Over 0.5 Steals", "inOdds": -240 }
+      ],
+      "back": { "at": "2026-12-22T21:41:00Z", "line": 1.5 },
+      "outRes": { "res": "W", "actual": 1, "from": "ledger" },
+      "inRes": { "res": "L", "actual": 0 },
+      "note": "Kevin Huerter lost too, so the ticket lost either way. Posted price is the ledger's."
+    },
+    {
+      "date": "2026-12-23",
+      "cid": "2026-12-23|potd|nba|1|20261223-HOU-PHI:Anfernee Simons:POINTS_PLUS_ASSISTS_PLUS_REBOUNDS:under:14.5",
+      "out": "Anfernee Simons Under 14.5 Pts + Reb + Ast", "in": "Oso Ighodaro Under 6.5 Points",
+      "outLine": 14.5, "outOdds": -115,
+      "outKey": { "sport": "nba", "player": "Anfernee Simons", "market": "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS", "side": "under", "line": 14.5 },
+      "trail": [
+        { "ev": "posted", "at": "2026-12-23T12:00:49.136Z", "line": 14.5, "odds": -115 },
+        { "ev": "move", "at": "2026-12-23T14:40:10Z", "line": 13.5, "odds": -110, "dir": "line down", "harder": true },
+        { "ev": "move", "at": "2026-12-23T15:40:10Z", "line": 13.5, "odds": -115, "dir": "price steeper", "harder": true },
+        { "ev": "move", "at": "2026-12-23T20:40:09Z", "line": 13.5, "odds": -120, "dir": "price steeper", "harder": true },
+        { "ev": "pulled", "at": "2026-12-23T22:41:06Z", "why": "Hard Rock no longer prices this prop" },
+        { "ev": "swapped", "at": "2026-12-23T22:40:23.648Z", "in": "Oso Ighodaro Under 6.5 Points", "inOdds": -130 }
+      ],
+      "inRes": { "res": "W", "actual": 4 },
+      "note": "Not listed again before the 7:30 PM tip. Rockets -5.5 at tip (opened -6.5), won 124-97."
+    }
+  ],
+  "edgePulls": [
+    { "date": "2026-12-21", "pick": "De'Andre Hunter Over 1.5 Assists", "posted": "2026-12-21T12:00:38.721Z", "odds": 115, "pulled": "2026-12-21T16:44:13Z", "res": "L", "actual": 1 },
+    { "date": "2026-12-22", "pick": "Charlie Coyle Under 1.5 Shots On Goal", "posted": "2026-12-22T12:00:32.108Z", "odds": 145, "pulled": "2026-12-22T16:20:09Z", "pulledAgain": "2026-12-22T20:20:11Z", "moves": [{ "at": "2026-12-22T22:20:10Z", "line": 2.5, "odds": -180, "dir": "line up" }, { "at": "2026-12-22T23:20:11Z", "line": 2.5, "odds": -175, "dir": "price cheaper" }], "res": "L", "actual": 4 },
+    { "date": "2026-12-22", "pick": "Juraj Slafkovsky Under 2.5 Shots On Goal", "posted": "2026-12-22T12:00:32.108Z", "odds": 100, "pulled": "2026-12-22T18:20:09Z", "res": "W", "actual": 1 },
+    { "date": "2026-12-22", "pick": "Stephen Curry Under 0.5 Steals", "posted": "2026-12-22T12:00:32.108Z", "odds": 150, "pulled": "2026-12-22T20:40:09Z", "res": null },
+    { "date": "2026-12-23", "pick": "Baylor Scheierman Under 1.5 Assists", "posted": "2026-12-23T12:00:49.136Z", "odds": 135, "pulled": "2026-12-23T13:40:10Z", "res": "W", "actual": 1 }
+  ]
+}

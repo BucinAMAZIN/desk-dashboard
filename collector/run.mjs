@@ -18,6 +18,7 @@ import { keepFromAll, keeps } from "./lib/season.mjs";
 import { seasonBackfill, thinForPages } from "./lib/seasonfiles.mjs";
 import { dropOldCappers } from "./lib/drop-cappers.mjs";
 import { dropNcaa } from "./lib/drop-ncaa.mjs";
+import { fillSwapTrails } from "./lib/swaptrail.mjs";
 import { streakFlags } from "./lib/streakflag.mjs";
 
 const dry = process.argv.includes("--dry");
@@ -359,11 +360,34 @@ async function buildChains(day) {
   }
 }
 
+// ---------- swap timeline ----------
+// Jasen, Dec 24 (voice): "Can we track all these like this going forward?" "And track whether the line moves up or down
+// before it's swapped?" "And then I want to know whether it hit or lost." Each posted POTD, +100 and Edge leg keeps a trail: posted, every line or price move with its direction,
+// when Hard Rock pulled it, when it came back, and the swap. The swap entry keeps the pulled leg's trail, when the
+// original was listed again, and how the pulled original and the swapped-in leg graded. Data only: picks, swap rules and the record never read it.
+const TRAILED = new Set(["potd", "plus100", "edge"]);
+const impliedP = (o) => (o == null ? null : o < 0 ? -o / (-o + 100) : 100 / (o + 100));
+function trailOf(l, i) {
+  return (l.trail ??= [{ ev: "posted", at: l.swappedInAt ?? i.postedAt ?? now.toISOString(), line: l.line, odds: l.hrOdds }]);
+}
+function trailMove(l, i, line, odds) {
+  const t = trailOf(l, i);
+  const last = [...t].reverse().find((p) => p.line != null);
+  if (last && last.line === line && last.odds === odds) return false;
+  const dir = !last ? "" : line > last.line ? "line up" : line < last.line ? "line down" : impliedP(odds) > impliedP(last.odds) ? "price steeper" : "price cheaper";
+  // harder: the same bet got tougher to win (an under's line dropped, an over's rose, or the price got steeper).
+  const harder = !last ? null : line !== last.line ? (l.side === "under" ? line < last.line : line > last.line) : impliedP(odds) > impliedP(last.odds);
+  t.push({ ev: "move", at: now.toISOString(), line, odds, dir, harder });
+  return true;
+}
+const itemsByLeg = (day) => new Map(day.items.flatMap((i) => i.legs.map((l) => [l, i])));
+
 // ---------- props Hard Rock pulled after posting ----------
 /** A posted prop that Hard Rock no longer lists at any line before the start is flagged; that usually means an injury or a scratch. */
 async function checkPulled(day) {
   let changed = false;
   const open = day.items.flatMap((i) => i.legs).filter((l) => l.kind === "player" && !l.result && Date.parse(l.start) > now.getTime());
+  const byLeg = itemsByLeg(day);
   for (const sport of new Set(open.map((l) => l.sport))) {
     const rows = await rowsFor(sport);
     if (!rows.length) continue;
@@ -374,8 +398,9 @@ async function checkPulled(day) {
       if (!gameLive.has(l.gameId)) continue; // the whole game is off the feed: not about this player
       const has = hrNow.has(`${l.gameId}|${l.player}|${l.market}`);
       const listed = inGame.has(`${l.gameId}|${l.player}`);
-      if (!has && !l.pulled) { l.pulled = now.toISOString(); l.pulledHow = listed ? "Hard Rock no longer prices this prop" : "No book lists this player's props any more"; changed = true; log(`  pulled: ${pickText(l)} (${l.pulledHow})`); }
-      else if (has && l.pulled) { delete l.pulled; delete l.pulledHow; changed = true; }
+      const it = byLeg.get(l);
+      if (!has && !l.pulled) { l.pulled = now.toISOString(); l.pulledHow = listed ? "Hard Rock no longer prices this prop" : "No book lists this player's props any more"; changed = true; log(`  pulled: ${pickText(l)} (${l.pulledHow})`); if (it && TRAILED.has(it.cat)) trailOf(l, it).push({ ev: "pulled", at: now.toISOString(), why: l.pulledHow }); }
+      else if (has && l.pulled) { delete l.pulled; delete l.pulledHow; changed = true; if (it && TRAILED.has(it.cat)) trailOf(l, it).push({ ev: "back", at: now.toISOString() }); }
     }
   }
   return changed;
@@ -390,6 +415,7 @@ async function checkPulled(day) {
 async function refreshLinks(day) {
   let changed = false;
   const open = day.items.flatMap((i) => i.legs).filter((l) => !l.result && Date.parse(l.start) > now.getTime());
+  const byLeg = itemsByLeg(day);
   for (const sport of new Set(open.map((l) => l.sport))) {
     const rows = await rowsFor(sport);
     if (!rows.length) continue;
@@ -410,6 +436,8 @@ async function refreshLinks(day) {
         l.moved = { line: main.line, hrOdds: main.hrOdds, at: now.toISOString() };
       }
       l.linkAt = now.toISOString();
+      const it = byLeg.get(l);
+      if (it && TRAILED.has(it.cat) && trailMove(l, it, same ? l.line : l.moved.line, l.oddsNow)) changed = true;
       if (JSON.stringify([l.linkSid, l.oddsNow, l.moved?.line, l.moved?.hrOdds]) !== before) {
         changed = true;
         if (l.moved) log(`  line moved: ${pickText(l)} -> ${l.moved.line} (${fmtOdds(l.moved.hrOdds)})`);
@@ -439,9 +467,11 @@ async function swapPulled(day) {
       : { out: pickText(out), in: null, at: now.toISOString() };
     if (SWAP_PULLED === "on" && c) {
       const at = i.legs.indexOf(out);
-      i.legs[at] = slim(c);
+      i.legs[at] = { ...slim(c), swappedInAt: now.toISOString() };
       i.odds = i.legs.length === 1 ? i.legs[0].hrOdds : american(i.legs.reduce((a, l) => a * dec(l.hrOdds), 1));
-      (i.swaps ??= []).push({ out: pickText(out), why: out.pulledHow ?? "Hard Rock pulled this prop", in: pickText(i.legs[at]), at: now.toISOString() });
+      const trail = [...trailOf(out, i), { ev: "swapped", at: now.toISOString(), in: pickText(i.legs[at]), inOdds: i.legs[at].hrOdds }];
+      const { trail: _t, result: _r, ...outLeg } = out;
+      (i.swaps ??= []).push({ out: pickText(out), why: out.pulledHow ?? "Hard Rock pulled this prop", in: pickText(i.legs[at]), at: now.toISOString(), outLine: out.line, outOdds: out.hrOdds, trail, outLeg });
       delete i.swapIdea;
       log(`  swapped ${i.cid}: ${i.swaps.at(-1).out} -> ${i.swaps.at(-1).in} (ticket ${fmtOdds(i.odds)})`);
       continue;
@@ -477,6 +507,8 @@ async function offerSwapBack(day) {
     const back = slim(c);
     const odds = i.legs.length === 1 ? back.hrOdds : american(i.legs.reduce((a, l) => a * dec(l === inLeg ? back.hrOdds : l.hrOdds), 1));
     const fresh = !i.swapBack;
+    // Swap timeline (Dec 24): the first time the original is listed again after this swap.
+    if (!w.back) w.back = { at: now.toISOString(), line: back.line, odds: back.hrOdds };
     i.swapBack = { in: w.in, out: w.out, leg: back, odds, at: now.toISOString(), since: w.at };
     if (fresh) log(`  swap back offered ${i.cid}: ${w.out} is listed again at ${fmtOdds(back.hrOdds)} (ticket would be ${fmtOdds(odds)})`);
   }
@@ -574,6 +606,18 @@ async function closeAndGrade(day) {
     } catch (e) {
       log(`  grade ${pickText(l)}: ${e.message}`);
     }
+  }
+  // Swap timeline (Dec 24): grade the pulled original as if it had been played, and note how the swapped-in leg did.
+  // Data only; the record still grades the legs on the ticket.
+  for (const i of day.items) for (const w of i.swaps ?? []) {
+    if (w.outLeg && !w.outRes && Date.parse(w.outLeg.start) < now.getTime()) {
+      try {
+        const r = await feeds.gradeLeg(w.outLeg, unitOf);
+        if (r) { w.outRes = { res: r.res, actual: r.actual ?? null, stat: r.stat ?? null, at: now.toISOString() }; changed = true; }
+      } catch (e) { log(`  grade pulled ${w.out}: ${e.message}`); }
+    }
+    const inLeg = i.legs.find((l) => pickText(l) === w.in);
+    if (!w.inRes && inLeg?.result) { w.inRes = { res: inLeg.result.res, actual: inLeg.result.actual ?? null, stat: inLeg.result.stat ?? null }; changed = true; }
   }
   // A ticket is graded once every leg is in, or as soon as one leg loses.
   for (const i of day.items) {
@@ -1058,6 +1102,8 @@ for (const set of SETS) {
 }
 // GitHub Pages serves at most 1 GB: thin the oldest dated player files if the site gets near it.
 if (!dry) { try { thinForPages({ log }); } catch (e) { log(`  pages size: ${e.message}`); } }
+// Swap timeline (Dec 24): the hand-built trails for earlier swaps, and pulled originals graded from the ledger. Data only.
+try { fillSwapTrails({ stateDir: STATE, ledgerDir: "parlay/ledger-players", backfillFile: "collector/swaptrail-backfill.json", days: { [yesterday]: prev, [today]: day }, log }); } catch (e) { log(`  swap trail: ${e.message}`); }
 writeJson(dayFile(yesterday), prev, 1);
 if (day.runs.morning || day.items.length || Object.keys(day.runs).length) writeJson(dayFile(today), day, 1);
 log(`Done ${now.toISOString()}: ${day.items.length} items today, ${day.items.filter((i) => i.result).length} graded.`);
