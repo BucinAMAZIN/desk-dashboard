@@ -1069,7 +1069,7 @@ if (!noPicks && day.runs.morning) await buildChains(day);
 
 // 4b2. Player cards: every finished NBA and NHL game of the last three weeks, from ESPN box scores (Dec 26).
 if (process.env.COLLECTOR_NO_LEDGER !== "1" && !dry) {
-  try { await fillRecentGames({ parlayDir: "parlay", stateDir: STATE, today, log }); } catch (e) { log(`  recent games: ${e.message}`); }
+  try { await fillRecentGames({ feeds, parlayDir: "parlay", stateDir: STATE, today, log }); } catch (e) { log(`  recent games: ${e.message}`); }
 }
 
 // 4c. The Teams tab's file: tonight's team lines and what each side walks in with. Rebuilt with each full snapshot,

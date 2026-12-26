@@ -782,5 +782,16 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     return out;
   }
 
-  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore, gameWeather, gamePace, teamRecords };
+  // Player cards (Dec 26): one NBA player's ESPN game log, and a day's finished NHL games with their box scores.
+  async function nbaRecent(name) {
+    const id = (await nbaIdMap(stateDir, now, log))[nameKey(name)];
+    if (!id) return null;
+    return (await gameLog("nba", id)).map((r) => ({ date: r.date, opp: r.opp, team: r.team, box: nbaBoxLine(r.raw), sc: nbaScore(r) }));
+  }
+  async function nhlFinals(date) {
+    const out = [];
+    for (const g of await nhlGames(date, now)) if (g.state === "post") { const b = await nhlBox(g.id); if (b?.final) out.push(b); }
+    return out;
+  }
+  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore, gameWeather, gamePace, teamRecords, nbaRecent, nhlFinals };
 }
