@@ -1,0 +1,3249 @@
+{
+ "date": "2026-12-21",
+ "items": [
+  {
+   "cid": "2026-12-21|edge|nba|1|20261221-IND-LAL:Jake LaRavia:THREE_POINTS_MADE:under:0.5",
+   "cat": "edge",
+   "sport": "nba",
+   "n": 1,
+   "set": "main",
+   "odds": 180,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261221-IND-LAL",
+     "feedGame": "20261221-IND-LAL",
+     "espnGame": "401910167",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "THREE_POINTS_MADE",
+     "side": "under",
+     "line": 0.5,
+     "player": "Jake LaRavia",
+     "playerId": "d91cf0b3-d6c7-4ac9-94d2-0176bca798c7",
+     "espnId": "4592691",
+     "team": "LAL",
+     "opp": "IND",
+     "away": "IND",
+     "homeTeam": "LAL",
+     "awayName": "Pacers",
+     "homeName": "Lakers",
+     "homeAway": "home",
+     "hrOdds": 180,
+     "hrSid": "5971521598734336388",
+     "fair": 0.3717,
+     "ev": 0.0407,
+     "books": 13,
+     "sharp": 4,
+     "spread": 0.0277,
+     "alt": false,
+     "hits10": 3,
+     "n10": 10,
+     "hits5": 2,
+     "n5": 5,
+     "seasonHits": 10,
+     "seasonGames": 27,
+     "l10Avg": 1.2,
+     "seasonAvg": 1,
+     "l10": [
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      1,
+      2
+     ],
+     "min5": [
+      37,
+      34,
+      28,
+      29,
+      24
+     ],
+     "oppRank": {
+      "rank": 28,
+      "of": 30,
+      "pg": 1.9,
+      "gp": 28,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "C",
+     "trend": "Threes steady: 1.2 a game in his last 10, against 0.9 in the 17 before. Minutes 25.9 then 27.7; shots taken 4.8 to 6.9 a game.",
+     "watchInj": [
+      {
+       "name": "Adou Thiero",
+       "status": "GTD",
+       "part": "Face"
+      },
+      {
+       "name": "Matisse Thybulle",
+       "status": "GTD",
+       "part": "Knee",
+       "notes": "Bruise"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:35.492Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates listed: Adou Thiero (GTD), Matisse Thybulle (GTD)"
+     ],
+     "watchV": 3,
+     "linkSid": "5971521598734336388",
+     "oddsNow": 175,
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "close": {
+      "hrOdds": 175,
+      "fair": 0.3591,
+      "books": 14,
+      "at": "2026-12-22T01:50:35.613Z"
+     },
+     "clv": 0.0056,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 3PM",
+      "at": "2026-12-22T06:00:33.321Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 180,
+    "at": "2026-12-22T06:00:33.321Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nba|2|20261221-NYK-CLE:OG Anunoby:STEALS:under:0.5",
+   "cat": "edge",
+   "sport": "nba",
+   "n": 2,
+   "set": "main",
+   "odds": 230,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261221-NYK-CLE",
+     "feedGame": "20261221-NYK-CLE",
+     "espnGame": "401910160",
+     "start": "2026-12-22T00:00:00.000+00:00",
+     "market": "STEALS",
+     "side": "under",
+     "line": 0.5,
+     "player": "OG Anunoby",
+     "playerId": "3a2e7adf-b4d0-45b0-872f-0df540b26d91",
+     "espnId": "3934719",
+     "team": "NYK",
+     "opp": "CLE",
+     "away": "NYK",
+     "homeTeam": "CLE",
+     "awayName": "Knicks",
+     "homeName": "Cavaliers",
+     "homeAway": "away",
+     "hrOdds": 230,
+     "hrSid": "6895114688223379889",
+     "fair": 0.3146,
+     "ev": 0.0382,
+     "books": 4,
+     "sharp": 3,
+     "spread": 0.0142,
+     "alt": false,
+     "hits10": 1,
+     "n10": 10,
+     "hits5": 1,
+     "n5": 5,
+     "seasonHits": 5,
+     "seasonGames": 22,
+     "l10Avg": 1.5,
+     "seasonAvg": 1.3,
+     "l10": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      3,
+      5,
+      1,
+      1,
+      1
+     ],
+     "min5": [
+      33,
+      34,
+      31,
+      26,
+      37
+     ],
+     "oppRank": {
+      "rank": 5,
+      "of": 30,
+      "pg": 0.9,
+      "gp": 28,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "C",
+     "trend": "Steals up: 1.5 a game in his last 10, was 1.1 in the 12 before. Why: not minutes, which held about the same (32.8 to 34.4); he's doing more with it (1.2 to 1.6 steals per 36 min).",
+     "watchInj": [
+      {
+       "name": "Jalen Brunson",
+       "status": "Out",
+       "part": "Wrist",
+       "notes": "Soreness"
+      },
+      {
+       "name": "Jordan Clarkson",
+       "status": "Out",
+       "part": "Foot",
+       "notes": "Plantar Fasciitis"
+      },
+      {
+       "name": "Landry Shamet",
+       "status": "Out",
+       "part": "Calf"
+      },
+      {
+       "name": "Miles McBride",
+       "status": "Out",
+       "part": "Groin"
+      },
+      {
+       "name": "Mohamed Diawara",
+       "status": "Out",
+       "part": "Calf",
+       "notes": "Strain"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:35.492Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Jalen Brunson, Jordan Clarkson, Landry Shamet, Miles McBride, Mohamed Diawara"
+     ],
+     "watchV": 3,
+     "linkSid": "5173613730661007793",
+     "oddsNow": -180,
+     "moved": {
+      "line": 1.5,
+      "hrOdds": -180,
+      "at": "2026-12-21T23:50:23.840Z"
+     },
+     "linkAt": "2026-12-21T23:50:23.840Z",
+     "result": {
+      "res": "W",
+      "actual": 0,
+      "stat": "0 stl",
+      "at": "2026-12-22T03:00:30.657Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 230,
+    "at": "2026-12-22T03:00:30.657Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nba|3|20261221-SAC-ORL:De'Andre Hunter:ASSISTS:over:1.5",
+   "cat": "edge",
+   "sport": "nba",
+   "n": 3,
+   "set": "main",
+   "odds": 115,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261221-SAC-ORL",
+     "feedGame": "20261221-SAC-ORL",
+     "espnGame": "401910161",
+     "start": "2026-12-22T00:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "over",
+     "line": 1.5,
+     "player": "De'Andre Hunter",
+     "playerId": "fd8ff0e9-4c31-4490-9941-eea4aadc5772",
+     "espnId": "4065732",
+     "team": "SAC",
+     "opp": "ORL",
+     "away": "SAC",
+     "homeTeam": "ORL",
+     "awayName": "Kings",
+     "homeName": "Magic",
+     "homeAway": "away",
+     "hrOdds": 115,
+     "hrSid": "8337200234742546842",
+     "fair": 0.4795,
+     "ev": 0.0308,
+     "books": 8,
+     "sharp": 3,
+     "spread": 0.0269,
+     "alt": false,
+     "hits10": 6,
+     "n10": 10,
+     "hits5": 2,
+     "n5": 5,
+     "seasonHits": 15,
+     "seasonGames": 25,
+     "l10Avg": 2.2,
+     "seasonAvg": 2.1,
+     "l10": [
+      3,
+      3,
+      1,
+      1,
+      1,
+      4,
+      2,
+      3,
+      1,
+      3
+     ],
+     "min5": [
+      38,
+      36,
+      33,
+      34,
+      37
+     ],
+     "oppRank": {
+      "rank": 12,
+      "of": 30,
+      "pg": 3.5,
+      "gp": 27,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "C",
+     "trend": "Assists steady: 2.2 a game in his last 10, against 2.1 in the 15 before. Minutes 33.9 then 35.5.",
+     "watchInj": [
+      {
+       "name": "Keegan Murray",
+       "status": "Out",
+       "part": "Ankle"
+      },
+      {
+       "name": "Ben Simmons",
+       "status": "IR",
+       "part": "Achilles",
+       "notes": "Ruptured"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:35.492Z",
+     "watchBase": [
+      "Second night of a back-to-back"
+     ],
+     "watch": [
+      "Second night of a back-to-back",
+      "Teammates out: Keegan Murray, Ben Simmons"
+     ],
+     "watchV": 3,
+     "pulled": "2026-12-21T16:43:40.526Z",
+     "pulledHow": "Hard Rock no longer prices this prop",
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 ast",
+      "at": "2026-12-22T03:00:30.657Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 115,
+    "at": "2026-12-22T03:00:30.657Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|potd|nba|1|20261221-IND-LAL:Pascal Siakam:ASSISTS_PLUS_REBOUNDS:under:9.5",
+   "cat": "potd",
+   "sport": "nba",
+   "n": 1,
+   "set": "main",
+   "odds": -115,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261221-IND-LAL",
+     "feedGame": "20261221-IND-LAL",
+     "espnGame": "401910167",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "ASSISTS_PLUS_REBOUNDS",
+     "side": "under",
+     "line": 9.5,
+     "player": "Pascal Siakam",
+     "playerId": "7dc9c852-56cc-4585-b3a1-eeaa7288af6d",
+     "espnId": "3149673",
+     "team": "IND",
+     "opp": "LAL",
+     "away": "IND",
+     "homeTeam": "LAL",
+     "awayName": "Pacers",
+     "homeName": "Lakers",
+     "homeAway": "away",
+     "hrOdds": -115,
+     "hrSid": "1467538583255646642",
+     "fair": 0.5064,
+     "ev": -0.0533,
+     "books": 12,
+     "sharp": 1,
+     "spread": 0.0071,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 19,
+     "seasonGames": 27,
+     "l10Avg": 6.7,
+     "seasonAvg": 8.7,
+     "l10": [
+      8,
+      4,
+      4,
+      8,
+      9,
+      5,
+      10,
+      6,
+      9,
+      4
+     ],
+     "min5": [
+      36,
+      36,
+      23,
+      30,
+      28
+     ],
+     "oppRank": {
+      "rank": 19,
+      "of": 30,
+      "pg": 8.8,
+      "gp": 28,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Reb + Ast down: 6.7 a game in his last 10, was 9.9 in the 17 before. Why: not minutes, which held about the same (32.5 to 29.9); he's doing less with it (11 to 8.1 reb + ast per 36 min).",
+     "watchInj": [
+      {
+       "name": "Ben Sheppard",
+       "status": "Out",
+       "part": "Knee"
+      },
+      {
+       "name": "Braden Smith",
+       "status": "Out",
+       "part": "Shoulder",
+       "notes": "Strain"
+      },
+      {
+       "name": "Quenton Jackson",
+       "status": "Out",
+       "part": "Foot",
+       "notes": "Fracture"
+      },
+      {
+       "name": "Tyrese Haliburton",
+       "status": "Out",
+       "part": "Leg",
+       "notes": "Soreness"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:35.492Z",
+     "watchBase": [
+      "Second night of a back-to-back"
+     ],
+     "watch": [
+      "Second night of a back-to-back",
+      "Teammates out: Ben Sheppard, Braden Smith, Quenton Jackson, Tyrese Haliburton"
+     ],
+     "watchV": 3,
+     "linkSid": "5527252172353438130",
+     "oddsNow": 100,
+     "moved": {
+      "line": 8.5,
+      "hrOdds": 100,
+      "at": "2026-12-22T02:50:46.173Z"
+     },
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "result": {
+      "res": "W",
+      "actual": 7,
+      "stat": "7 RA",
+      "at": "2026-12-22T06:00:33.321Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": -115,
+    "at": "2026-12-22T06:00:33.321Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|1|20261221-CBJ-PHI:Trevor Zegras:SHOTS_ON_GOAL:under:1.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 1,
+   "set": "main",
+   "odds": 140,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CBJ-PHI",
+     "feedGame": "2026020587",
+     "espnGame": null,
+     "nhlId": "8481533",
+     "start": "2026-12-22T00:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "under",
+     "line": 1.5,
+     "player": "Trevor Zegras",
+     "playerId": "e3fb4782-f792-4ca1-a3de-08eb6b25516d",
+     "team": "PHI",
+     "opp": "CBJ",
+     "away": "CBJ",
+     "homeTeam": "PHI",
+     "awayName": "Blue Jackets",
+     "homeName": "Flyers",
+     "homeAway": "home",
+     "hrOdds": 140,
+     "hrSid": "5780772776744976784",
+     "fair": 0.4514,
+     "ev": 0.0833,
+     "books": 15,
+     "sharp": 3,
+     "spread": 0.0212,
+     "alt": false,
+     "hits10": 3,
+     "n10": 10,
+     "hits5": 1,
+     "n5": 5,
+     "seasonHits": 19,
+     "seasonGames": 38,
+     "l10Avg": 1.9,
+     "seasonAvg": 1.9,
+     "l10": [
+      3,
+      2,
+      1,
+      3,
+      2,
+      2,
+      0,
+      3,
+      2,
+      1
+     ],
+     "toi10": 16.4,
+     "sog10": 1.9,
+     "oppRank": {
+      "rank": 22,
+      "of": 32,
+      "pg": 28.7,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "A",
+     "sogL10": 1.9,
+     "sogAgree": false,
+     "trend": "Shots On Goal steady: 1.9 a game in his last 10, against 2.1 in the 20 before. Ice time 17:52 then 16:26; power-play points 0.3 to 0.1 a game.",
+     "watchInj": [
+      {
+       "name": "Owen Tippett",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Dan Vladar",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Nikita Grebenkin",
+       "status": "IR",
+       "part": "Upper Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [
+      "Second night of a back-to-back"
+     ],
+     "watch": [
+      "Second night of a back-to-back",
+      "Teammates out: Owen Tippett, Dan Vladar, Nikita Grebenkin"
+     ],
+     "watchV": 3,
+     "linkSid": "5881799389128819079",
+     "oddsNow": -170,
+     "linkAt": "2026-12-21T23:50:23.840Z",
+     "moved": {
+      "line": 2.5,
+      "hrOdds": -170,
+      "at": "2026-12-21T23:50:23.840Z"
+     },
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 SOG",
+      "at": "2026-12-22T02:40:24.258Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 140,
+    "at": "2026-12-22T02:40:24.258Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|2|20261221-UTA-VAN:Dylan Guenther:SHOTS_ON_GOAL:under:2.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 2,
+   "set": "main",
+   "odds": 130,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-UTA-VAN",
+     "feedGame": "2026020588",
+     "espnGame": null,
+     "nhlId": "8482699",
+     "start": "2026-12-22T02:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "under",
+     "line": 2.5,
+     "player": "Dylan Guenther",
+     "playerId": "40fcab4b-271c-4f0a-bc9b-84e9b36871b3",
+     "team": "UTA",
+     "opp": "VAN",
+     "away": "UTA",
+     "homeTeam": "VAN",
+     "awayName": "Mammoth",
+     "homeName": "Canucks",
+     "homeAway": "away",
+     "hrOdds": 130,
+     "hrSid": "1861399900481257877",
+     "fair": 0.4595,
+     "ev": 0.0568,
+     "books": 13,
+     "sharp": 3,
+     "spread": 0.0236,
+     "alt": false,
+     "hits10": 5,
+     "n10": 10,
+     "hits5": 3,
+     "n5": 5,
+     "seasonHits": 18,
+     "seasonGames": 32,
+     "l10Avg": 2.5,
+     "seasonAvg": 2.5,
+     "l10": [
+      1,
+      2,
+      4,
+      1,
+      4,
+      1,
+      1,
+      4,
+      4,
+      3
+     ],
+     "toi10": 17.6,
+     "sog10": 2.5,
+     "oppRank": {
+      "rank": 26,
+      "of": 32,
+      "pg": 29.6,
+      "gp": 34,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "B",
+     "sogL10": 2.5,
+     "sogAgree": false,
+     "trend": "Shots On Goal steady: 2.5 a game in his last 10, against 2.3 in the 20 before. Ice time 17:27 then 17:37; power-play points 0.3 to 0.1 a game.",
+     "watchInj": [
+      {
+       "name": "Maveric Lamoureux",
+       "status": "IR",
+       "part": "Shoulder"
+      },
+      {
+       "name": "Michael Carcone",
+       "status": "IR",
+       "part": "Upper Body",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Logan Cooley",
+       "status": "DTD",
+       "part": "Lower Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Maveric Lamoureux, Michael Carcone (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "linkSid": "1861399900481257877",
+     "oddsNow": 100,
+     "linkAt": "2026-12-22T01:50:35.613Z",
+     "close": {
+      "hrOdds": 100,
+      "fair": 0.4645,
+      "books": 18,
+      "at": "2026-12-22T00:50:22.999Z"
+     },
+     "clv": 0.0683,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 5,
+      "stat": "5 SOG",
+      "at": "2026-12-22T04:50:27.139Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 130,
+    "at": "2026-12-22T04:50:27.139Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|3|20261221-CAR-VGK:Jack Eichel:SHOTS_ON_GOAL:under:2.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 3,
+   "set": "main",
+   "odds": 130,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CAR-VGK",
+     "feedGame": "2026020589",
+     "espnGame": null,
+     "nhlId": "8478403",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "under",
+     "line": 2.5,
+     "player": "Jack Eichel",
+     "playerId": "bddf3c65-9913-43a8-8e7a-47da63216990",
+     "team": "VGK",
+     "opp": "CAR",
+     "away": "CAR",
+     "homeTeam": "VGK",
+     "awayName": "Hurricanes",
+     "homeName": "Golden Knights",
+     "homeAway": "home",
+     "hrOdds": 130,
+     "hrSid": "259017535148655013",
+     "fair": 0.4567,
+     "ev": 0.0504,
+     "books": 15,
+     "sharp": 3,
+     "spread": 0.0227,
+     "alt": false,
+     "hits10": 2,
+     "n10": 10,
+     "hits5": 1,
+     "n5": 5,
+     "seasonHits": 16,
+     "seasonGames": 36,
+     "l10Avg": 3.4,
+     "seasonAvg": 2.9,
+     "l10": [
+      5,
+      3,
+      3,
+      2,
+      5,
+      1,
+      4,
+      4,
+      4,
+      3
+     ],
+     "toi10": 22.8,
+     "sog10": 3.4,
+     "oppRank": {
+      "rank": 1,
+      "of": 32,
+      "pg": 23,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "B",
+     "sogL10": 3.4,
+     "sogAgree": false,
+     "trend": "Shots On Goal up: 3.4 a game in his last 10, was 2.7 in the 20 before. Why: both more ice time (20:23 to 22:51) and more per minute (2.6 to 3 shots on goal per 20 min); power-play points 0.5 to 0.7 a game.",
+     "watchInj": [
+      {
+       "name": "Victor Olofsson",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Alex Pietrangelo",
+       "status": "IR",
+       "part": "Hip"
+      },
+      {
+       "name": "Brett Howden",
+       "status": "IR",
+       "part": "Arm"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Victor Olofsson, Alex Pietrangelo, Brett Howden"
+     ],
+     "watchV": 3,
+     "linkSid": "259017535148655013",
+     "oddsNow": -125,
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "close": {
+      "hrOdds": -125,
+      "fair": 0.4883,
+      "books": 20,
+      "at": "2026-12-22T01:50:35.613Z"
+     },
+     "clv": 0.1231,
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 2,
+      "stat": "2 SOG",
+      "at": "2026-12-22T05:50:24.790Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 130,
+    "at": "2026-12-22T05:50:24.790Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|4|20261221-CAR-VGK:Ivan Barbashev:SHOTS_ON_GOAL:under:1.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 4,
+   "set": "main",
+   "odds": 105,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CAR-VGK",
+     "feedGame": "2026020589",
+     "espnGame": null,
+     "nhlId": "8477964",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "under",
+     "line": 1.5,
+     "player": "Ivan Barbashev",
+     "playerId": "9a00a104-8adc-4f58-8aaf-2b90e44b8161",
+     "team": "VGK",
+     "opp": "CAR",
+     "away": "CAR",
+     "homeTeam": "VGK",
+     "awayName": "Hurricanes",
+     "homeName": "Golden Knights",
+     "homeAway": "home",
+     "hrOdds": 105,
+     "hrSid": "7299210545295655337",
+     "fair": 0.5055,
+     "ev": 0.0363,
+     "books": 13,
+     "sharp": 3,
+     "spread": 0.0317,
+     "alt": false,
+     "hits10": 6,
+     "n10": 10,
+     "hits5": 3,
+     "n5": 5,
+     "seasonHits": 23,
+     "seasonGames": 36,
+     "l10Avg": 1.5,
+     "seasonAvg": 1.3,
+     "l10": [
+      3,
+      0,
+      1,
+      1,
+      4,
+      3,
+      1,
+      0,
+      0,
+      2
+     ],
+     "toi10": 16,
+     "sog10": 1.5,
+     "oppRank": {
+      "rank": 1,
+      "of": 32,
+      "pg": 23,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "C",
+     "sogL10": 1.5,
+     "sogAgree": false,
+     "trend": "Shots On Goal steady: 1.5 a game in his last 10, against 1.3 in the 20 before. Ice time 15:09 then 15:57.",
+     "watchInj": [
+      {
+       "name": "Victor Olofsson",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Alex Pietrangelo",
+       "status": "IR",
+       "part": "Hip"
+      },
+      {
+       "name": "Brett Howden",
+       "status": "IR",
+       "part": "Arm"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Victor Olofsson, Alex Pietrangelo, Brett Howden"
+     ],
+     "watchV": 3,
+     "linkSid": "7299210545295655337",
+     "oddsNow": -150,
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "close": {
+      "hrOdds": -150,
+      "fair": 0.5585,
+      "books": 18,
+      "at": "2026-12-22T01:50:35.613Z"
+     },
+     "clv": 0.1448,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 2,
+      "stat": "2 SOG",
+      "at": "2026-12-22T05:50:24.790Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 105,
+    "at": "2026-12-22T05:50:24.790Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|5|20261221-CBJ-PHI:Christian Dvorak:ASSISTS:over:0.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 5,
+   "set": "main",
+   "odds": 240,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CBJ-PHI",
+     "feedGame": "2026020587",
+     "espnGame": null,
+     "nhlId": "8477989",
+     "start": "2026-12-22T00:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "over",
+     "line": 0.5,
+     "player": "Christian Dvorak",
+     "playerId": "c17aad43-c0a7-4d33-9183-3e4edd0bac66",
+     "team": "PHI",
+     "opp": "CBJ",
+     "away": "CBJ",
+     "homeTeam": "PHI",
+     "awayName": "Blue Jackets",
+     "homeName": "Flyers",
+     "homeAway": "home",
+     "hrOdds": 240,
+     "hrSid": "2045881310771282320",
+     "fair": 0.3161,
+     "ev": 0.0748,
+     "books": 12,
+     "sharp": 1,
+     "spread": 0.0242,
+     "alt": false,
+     "hits10": 2,
+     "n10": 10,
+     "hits5": 1,
+     "n5": 5,
+     "seasonHits": 13,
+     "seasonGames": 38,
+     "l10Avg": 0.2,
+     "seasonAvg": 0.4,
+     "l10": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "toi10": 17.1,
+     "sog10": 1.7,
+     "oppRank": {
+      "rank": 14,
+      "of": 32,
+      "pg": 5.4,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "B",
+     "trend": "Assists down: 0.2 a game in his last 10, was 0.6 in the 20 before. Why: not ice time, which held about the same (18:17 to 17:08); he's doing less with it (0.6 to 0.2 assists per 20 min); shifts 23.3 to 21.2 a game.",
+     "watchInj": [
+      {
+       "name": "Owen Tippett",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Dan Vladar",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Nikita Grebenkin",
+       "status": "IR",
+       "part": "Upper Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [
+      "Second night of a back-to-back"
+     ],
+     "watch": [
+      "Second night of a back-to-back",
+      "Teammates out: Owen Tippett, Dan Vladar, Nikita Grebenkin"
+     ],
+     "watchV": 3,
+     "linkSid": "2045881310771282320",
+     "oddsNow": 220,
+     "linkAt": "2026-12-21T23:50:23.840Z",
+     "close": {
+      "hrOdds": 220,
+      "fair": 0.3134,
+      "books": 18,
+      "at": "2026-12-21T22:50:23.256Z"
+     },
+     "clv": 0.0657,
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 ast",
+      "at": "2026-12-22T02:40:24.258Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 240,
+    "at": "2026-12-22T02:40:24.258Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|6|20261221-CBJ-PHI:Denver Barkey:ASSISTS:over:0.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 6,
+   "set": "main",
+   "odds": 225,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CBJ-PHI",
+     "feedGame": "2026020587",
+     "espnGame": null,
+     "nhlId": "8484142",
+     "start": "2026-12-22T00:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "over",
+     "line": 0.5,
+     "player": "Denver Barkey",
+     "playerId": "2fac70c4-6b22-4fb9-88cf-6942ea48989b",
+     "team": "PHI",
+     "opp": "CBJ",
+     "away": "CBJ",
+     "homeTeam": "PHI",
+     "awayName": "Blue Jackets",
+     "homeName": "Flyers",
+     "homeAway": "home",
+     "hrOdds": 225,
+     "hrSid": "8220034924919521668",
+     "fair": 0.3306,
+     "ev": 0.0743,
+     "books": 9,
+     "sharp": 3,
+     "spread": 0.0211,
+     "alt": false,
+     "hits10": 6,
+     "n10": 10,
+     "hits5": 3,
+     "n5": 5,
+     "seasonHits": 15,
+     "seasonGames": 34,
+     "l10Avg": 0.7,
+     "seasonAvg": 0.5,
+     "l10": [
+      0,
+      1,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "toi10": 16.2,
+     "sog10": 1.6,
+     "oppRank": {
+      "rank": 14,
+      "of": 32,
+      "pg": 5.4,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "B",
+     "trend": "Assists up: 0.7 a game in his last 10, was 0.4 in the 20 before. Why: not ice time, which held about the same (15:03 to 16:09); he's doing more with it (0.5 to 0.9 assists per 20 min).",
+     "watchInj": [
+      {
+       "name": "Owen Tippett",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Dan Vladar",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Nikita Grebenkin",
+       "status": "IR",
+       "part": "Upper Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [
+      "Second night of a back-to-back"
+     ],
+     "watch": [
+      "Second night of a back-to-back",
+      "Teammates out: Owen Tippett, Dan Vladar, Nikita Grebenkin"
+     ],
+     "watchV": 3,
+     "linkSid": "8220034924919521668",
+     "oddsNow": 175,
+     "linkAt": "2026-12-21T23:50:23.840Z",
+     "close": {
+      "hrOdds": 175,
+      "fair": 0.314,
+      "books": 13,
+      "at": "2026-12-21T22:50:23.256Z"
+     },
+     "clv": 0.0204,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 ast",
+      "at": "2026-12-22T02:40:24.258Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 225,
+    "at": "2026-12-22T02:40:24.258Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|7|20261221-WSH-TOR:Gavin McKenna:ASSISTS:over:0.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 7,
+   "set": "main",
+   "odds": 220,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-WSH-TOR",
+     "feedGame": "2026020585",
+     "espnGame": null,
+     "nhlId": "8486067",
+     "start": "2026-12-21T19:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "over",
+     "line": 0.5,
+     "player": "Gavin McKenna",
+     "playerId": "e08c14e1-64aa-4e72-a0f3-7f0573d0e067",
+     "team": "TOR",
+     "opp": "WAS",
+     "away": "WAS",
+     "homeTeam": "TOR",
+     "awayName": "Capitals",
+     "homeName": "Maple Leafs",
+     "homeAway": "home",
+     "hrOdds": 220,
+     "hrSid": "3078456869671534980",
+     "fair": 0.335,
+     "ev": 0.0719,
+     "books": 15,
+     "sharp": 4,
+     "spread": 0.0247,
+     "alt": false,
+     "hits10": 4,
+     "n10": 10,
+     "hits5": 1,
+     "n5": 5,
+     "seasonHits": 12,
+     "seasonGames": 35,
+     "l10Avg": 0.4,
+     "seasonAvg": 0.3,
+     "l10": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "toi10": 15.5,
+     "sog10": 1.1,
+     "oppRank": {
+      "rank": 6,
+      "of": 32,
+      "pg": 5.8,
+      "gp": 31,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "B",
+     "trend": "Assists steady: 0.4 a game in his last 10, against 0.3 in the 20 before. Ice time 13:54 then 15:33.",
+     "watchInj": [
+      {
+       "name": "Cade Webber",
+       "status": "IR",
+       "part": "Elbow"
+      },
+      {
+       "name": "Chris Tanev",
+       "status": "IR",
+       "part": "Lower Body"
+      },
+      {
+       "name": "Elvis Merzlikins",
+       "status": "IR",
+       "part": "Shoulder",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Marshall Rifai",
+       "status": "IR",
+       "part": "Lower Body"
+      },
+      {
+       "name": "Max Domi",
+       "status": "IR",
+       "part": "Back",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Miles Wood",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "William Villeneuve",
+       "status": "IR",
+       "part": "Knee",
+       "notes": "Surgery"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Cade Webber, Chris Tanev, Elvis Merzlikins, Marshall Rifai, Max Domi, Miles Wood, William Villeneuve"
+     ],
+     "watchV": 3,
+     "linkSid": "3078456869671534980",
+     "oddsNow": 200,
+     "linkAt": "2026-12-21T18:51:25.002Z",
+     "close": {
+      "hrOdds": 210,
+      "fair": 0.3352,
+      "books": 13,
+      "at": "2026-12-21T17:50:27.164Z"
+     },
+     "clv": 0.0727,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 ast",
+      "at": "2026-12-21T21:30:29.118Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 220,
+    "at": "2026-12-21T21:30:29.118Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|8|20261221-UTA-VAN:Jonathan Lekkerimaki:POINTS:over:0.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 8,
+   "set": "main",
+   "odds": 120,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-UTA-VAN",
+     "feedGame": "2026020588",
+     "espnGame": null,
+     "nhlId": "8483476",
+     "start": "2026-12-22T02:00:00.000+00:00",
+     "market": "POINTS",
+     "side": "over",
+     "line": 0.5,
+     "player": "Jonathan Lekkerimaki",
+     "playerId": "a5a06cd7-5730-4e1c-9162-413d3131db76",
+     "team": "VAN",
+     "opp": "UTA",
+     "away": "UTA",
+     "homeTeam": "VAN",
+     "awayName": "Mammoth",
+     "homeName": "Canucks",
+     "homeAway": "home",
+     "hrOdds": 120,
+     "hrSid": "1564162325074805139",
+     "fair": 0.4783,
+     "ev": 0.0523,
+     "books": 11,
+     "sharp": 1,
+     "spread": 0.0182,
+     "alt": false,
+     "hits10": 2,
+     "n10": 10,
+     "hits5": 0,
+     "n5": 5,
+     "seasonHits": 17,
+     "seasonGames": 38,
+     "l10Avg": 0.4,
+     "seasonAvg": 0.6,
+     "l10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0
+     ],
+     "toi10": 16.2,
+     "sog10": 1.5,
+     "oppRank": {
+      "rank": 10,
+      "of": 32,
+      "pg": 8.9,
+      "gp": 35,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "B",
+     "trend": "Points steady: 0.4 a game in his last 10, against 0.7 in the 20 before. Ice time 16:01 then 16:10; power-play points 0.5 to 0.2 a game.",
+     "watchInj": [
+      {
+       "name": "Filip Chytil",
+       "status": "IR",
+       "part": "Upper Body"
+      },
+      {
+       "name": "Guillaume Brisebois",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Jake DeBrusk",
+       "status": "IR",
+       "part": "Upper Body"
+      },
+      {
+       "name": "Mackenzie MacEachern",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Thatcher Demko",
+       "status": "IR",
+       "part": "Hip",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Zeev Buium",
+       "status": "IR",
+       "part": "Lower Body"
+      },
+      {
+       "name": "Elias Pettersson",
+       "status": "DTD",
+       "part": "Upper Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Filip Chytil, Guillaume Brisebois, Jake DeBrusk, Mackenzie MacEachern, Thatcher Demko, Zeev Buium (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "linkSid": "1564162325074805139",
+     "oddsNow": 100,
+     "linkAt": "2026-12-22T01:50:35.613Z",
+     "close": {
+      "hrOdds": 100,
+      "fair": 0.4511,
+      "books": 16,
+      "at": "2026-12-22T00:50:22.999Z"
+     },
+     "clv": -0.0077,
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 pts",
+      "at": "2026-12-22T04:50:27.139Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "W",
+    "odds": 120,
+    "at": "2026-12-22T04:50:27.139Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|edge|nhl|9|20261221-CAR-VGK:Shayne Gostisbehere:SHOTS_ON_GOAL:over:1.5",
+   "cat": "edge",
+   "sport": "nhl",
+   "n": 9,
+   "set": "main",
+   "odds": 115,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CAR-VGK",
+     "feedGame": "2026020589",
+     "espnGame": null,
+     "nhlId": "8476906",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "over",
+     "line": 1.5,
+     "player": "Shayne Gostisbehere",
+     "playerId": "3f60eb87-c3e2-4233-99bf-852873295aa8",
+     "team": "CAR",
+     "opp": "VGK",
+     "away": "CAR",
+     "homeTeam": "VGK",
+     "awayName": "Hurricanes",
+     "homeName": "Golden Knights",
+     "homeAway": "away",
+     "hrOdds": 115,
+     "hrSid": "1076108872502084007",
+     "fair": 0.4847,
+     "ev": 0.0421,
+     "books": 10,
+     "sharp": 1,
+     "spread": 0.0193,
+     "alt": false,
+     "hits10": 5,
+     "n10": 10,
+     "hits5": 2,
+     "n5": 5,
+     "seasonHits": 20,
+     "seasonGames": 35,
+     "l10Avg": 1.6,
+     "seasonAvg": 1.7,
+     "l10": [
+      2,
+      2,
+      1,
+      0,
+      0,
+      3,
+      2,
+      4,
+      1,
+      1
+     ],
+     "toi10": 18.3,
+     "sog10": 1.6,
+     "oppRank": {
+      "rank": 23,
+      "of": 32,
+      "pg": 26,
+      "gp": 33,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "grade": "C",
+     "sogL10": 1.6,
+     "sogAgree": true,
+     "trend": "Shots On Goal steady: 1.6 a game in his last 10, against 1.8 in the 20 before. Ice time 17:17 then 18:19; power-play points 0.3 to 0.5 a game.",
+     "watchInj": [],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [],
+     "watchV": 3,
+     "linkSid": "1076108872502084007",
+     "oddsNow": -105,
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "close": {
+      "hrOdds": -105,
+      "fair": 0.4645,
+      "books": 17,
+      "at": "2026-12-22T01:50:35.613Z"
+     },
+     "clv": -0.0013,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 SOG",
+      "at": "2026-12-22T05:50:24.790Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 115,
+    "at": "2026-12-22T05:50:24.790Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|potd|nhl|1|20261221-WSH-TOR:Pierre-Luc Dubois:SHOTS_ON_GOAL:under:1.5",
+   "cat": "potd",
+   "sport": "nhl",
+   "n": 1,
+   "set": "main",
+   "odds": -125,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-WSH-TOR",
+     "feedGame": "2026020585",
+     "espnGame": null,
+     "nhlId": "8479400",
+     "start": "2026-12-21T19:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "under",
+     "line": 1.5,
+     "player": "Pierre-Luc Dubois",
+     "playerId": "74306406-2cee-4313-80c9-88d45558e804",
+     "team": "WAS",
+     "opp": "TOR",
+     "away": "WAS",
+     "homeTeam": "TOR",
+     "awayName": "Capitals",
+     "homeName": "Maple Leafs",
+     "homeAway": "away",
+     "hrOdds": -125,
+     "hrSid": "2343666442968367496",
+     "fair": 0.4885,
+     "ev": -0.1208,
+     "books": 12,
+     "sharp": 3,
+     "spread": 0.0152,
+     "alt": false,
+     "hits10": 10,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 17,
+     "seasonGames": 28,
+     "l10Avg": 0.6,
+     "seasonAvg": 1.5,
+     "l10": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "toi10": 16,
+     "sog10": 0.6,
+     "oppRank": {
+      "rank": 27,
+      "of": 32,
+      "pg": 29.6,
+      "gp": 34,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Shots On Goal down: 0.6 a game in his last 10, was 1.9 in the 18 before. Why: not ice time, which held about the same (16:34 to 16:03); he's doing less with it (2.3 to 0.7 shots on goal per 20 min).",
+     "watchInj": [
+      {
+       "name": "Boone Jenner",
+       "status": "IR",
+       "part": "Finger",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Jakob Chychrun",
+       "status": "IR",
+       "part": "Upper Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Boone Jenner, Jakob Chychrun"
+     ],
+     "watchV": 3,
+     "linkSid": "2343666442968367496",
+     "oddsNow": -130,
+     "linkAt": "2026-12-21T18:51:25.002Z",
+     "close": {
+      "hrOdds": -120,
+      "fair": 0.4984,
+      "books": 17,
+      "at": "2026-12-21T17:50:27.164Z"
+     },
+     "clv": -0.1028,
+     "clvLogged": true,
+     "result": {
+      "res": "V",
+      "actual": null,
+      "stat": "did not play",
+      "at": "2026-12-22T01:00:30.493Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "V",
+    "odds": -125,
+    "at": "2026-12-22T01:00:30.493Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|potd|nfl|1|20261221-NE-KC:Noah Gray:RECEIVING_YARDS:over:10.5",
+   "cat": "potd",
+   "sport": "nfl",
+   "n": 1,
+   "set": "main",
+   "odds": -120,
+   "postedAt": "2026-12-21T12:00:38.721Z",
+   "legs": [
+    {
+     "sport": "nfl",
+     "kind": "player",
+     "gameId": "20261221-NE-KC",
+     "feedGame": "2026_15_NE_KC",
+     "espnGame": "401873139",
+     "start": "2026-12-22T01:15:00.000+00:00",
+     "market": "RECEIVING_YARDS",
+     "side": "over",
+     "line": 10.5,
+     "player": "Noah Gray",
+     "playerId": "4c045001-060e-4b40-9e3b-cf018be04bda",
+     "team": "KC",
+     "opp": "NE",
+     "away": "NE",
+     "homeTeam": "KC",
+     "awayName": "Patriots",
+     "homeName": "Chiefs",
+     "homeAway": "home",
+     "hrOdds": -120,
+     "hrSid": "7551126475951440295",
+     "fair": 0.5042,
+     "ev": -0.0756,
+     "books": 17,
+     "sharp": 3,
+     "spread": 0.0207,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 4,
+     "n5": 5,
+     "seasonHits": 10,
+     "seasonGames": 13,
+     "l10Avg": 24.5,
+     "seasonAvg": 22.2,
+     "l10": [
+      34,
+      21,
+      23,
+      21,
+      6,
+      11,
+      15,
+      44,
+      53,
+      17
+     ],
+     "oppRank": {
+      "rank": 7,
+      "of": 32,
+      "pg": 248.4,
+      "gp": 13,
+      "src": "nflverse weekly stats",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "watchInj": [
+      {
+       "name": "Ben VanSumeren",
+       "status": "IR",
+       "part": "Knee",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Brashard Smith",
+       "status": "IR",
+       "part": "Hamstring"
+      },
+      {
+       "name": "Ethan Downs",
+       "status": "IR",
+       "part": "Knee - ACL"
+      },
+      {
+       "name": "Jalen Royals",
+       "status": "IR",
+       "part": "Ankle",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Jared Wiley",
+       "status": "IR",
+       "part": "Ankle",
+       "notes": "Fracture"
+      },
+      {
+       "name": "Jeff Caldwell",
+       "status": "IR",
+       "part": "Knee",
+       "notes": "Soreness"
+      },
+      {
+       "name": "Jimmy Holiday",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Joe Forson",
+       "status": "NA"
+      },
+      {
+       "name": "John Michael Gyllenborg",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Josh Simmons",
+       "status": "IR",
+       "part": "Back"
+      },
+      {
+       "name": "L'Jarius Sneed",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Melvin Smith Jr.",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Tyquan Thornton",
+       "status": "IR",
+       "part": "Ankle",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Bryson Eason",
+       "status": "Questionable",
+       "part": "Illness"
+      },
+      {
+       "name": "Jaylon Moore",
+       "status": "Questionable",
+       "part": "Ankle"
+      },
+      {
+       "name": "Jeffrey Bassa",
+       "status": "Questionable",
+       "part": "Ankle"
+      },
+      {
+       "name": "Omarr Norman-Lott",
+       "status": "Questionable",
+       "part": "Knee"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:01:00.544Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Ben VanSumeren, Brashard Smith, Ethan Downs, Jalen Royals, Jared Wiley, Jeff Caldwell, Jimmy Holiday, Joe Forson, John Michael Gyllenborg, Josh Simmons, L'Jarius Sneed, Melvin Smith Jr., Tyquan Thornton (+4 day-to-day)"
+     ],
+     "watchV": 3,
+     "linkSid": "8573168713457598887",
+     "oddsNow": -110,
+     "linkAt": "2026-12-22T01:10:24.298Z",
+     "moved": {
+      "line": 11.5,
+      "hrOdds": -110,
+      "at": "2026-12-22T01:10:24.298Z"
+     },
+     "result": {
+      "res": "L",
+      "actual": 10,
+      "stat": "10 yds",
+      "at": "2026-12-22T05:40:23.009Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": -120,
+    "at": "2026-12-22T05:40:23.009Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|plus100|nba|1|20261221-CHI-MIA:Nic Claxton:REBOUNDS:under:6.5+20261221-DEN-LAC:Jamal Murray:STEALS:over:0.5",
+   "cat": "plus100",
+   "sport": "nba",
+   "n": 1,
+   "set": "main",
+   "odds": 140,
+   "postedAt": "2026-12-21T15:00:33.753Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261221-CHI-MIA",
+     "feedGame": "20261221-CHI-MIA",
+     "espnGame": "401910163",
+     "start": "2026-12-22T00:30:00.000+00:00",
+     "market": "REBOUNDS",
+     "side": "under",
+     "line": 6.5,
+     "player": "Nic Claxton",
+     "playerId": "b5bb5a68-e8d5-46c8-a643-54a6a67a2e43",
+     "espnId": "4278067",
+     "team": "CHI",
+     "opp": "MIA",
+     "away": "CHI",
+     "homeTeam": "MIA",
+     "awayName": "Bulls",
+     "homeName": "Heat",
+     "homeAway": "away",
+     "hrOdds": -140,
+     "hrSid": "904443586641265066",
+     "fair": 0.5408,
+     "ev": -0.0729,
+     "books": 23,
+     "sharp": 3,
+     "spread": 0.0207,
+     "alt": false,
+     "hits10": 10,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 17,
+     "seasonGames": 18,
+     "l10Avg": 4.2,
+     "seasonAvg": 4.4,
+     "l10": [
+      4,
+      4,
+      5,
+      6,
+      5,
+      6,
+      3,
+      5,
+      3,
+      1
+     ],
+     "min5": [
+      22,
+      20,
+      18,
+      25,
+      24
+     ],
+     "oppRank": {
+      "rank": 15,
+      "of": 30,
+      "pg": 5.3,
+      "gp": 28,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "injury": {
+      "status": "GTD",
+      "part": "Groin"
+     },
+     "trend": "Rebounds steady: 4.2 a game in his last 10, against 4.6 in the 8 before. Minutes 22 then 20.3.",
+     "watchInj": [
+      {
+       "name": "Caleb Wilson",
+       "status": "Out",
+       "part": "Hand"
+      },
+      {
+       "name": "Jalen Smith",
+       "status": "Out",
+       "part": "Calf",
+       "notes": "Strain"
+      },
+      {
+       "name": "Noa Essengue",
+       "status": "GTD",
+       "part": "Pelvis",
+       "notes": "Bruise"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:35.492Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Caleb Wilson, Jalen Smith (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "linkSid": "2366143140699701674",
+     "oddsNow": 110,
+     "linkAt": "2026-12-22T00:20:24.756Z",
+     "moved": {
+      "line": 5.5,
+      "hrOdds": 110,
+      "at": "2026-12-22T00:20:24.756Z"
+     },
+     "result": {
+      "res": "L",
+      "actual": 9,
+      "stat": "9 reb",
+      "at": "2026-12-22T03:30:31.077Z"
+     }
+    },
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261221-DEN-LAC",
+     "feedGame": "20261221-DEN-LAC",
+     "espnGame": "401910168",
+     "start": "2026-12-22T03:30:00.000+00:00",
+     "market": "STEALS",
+     "side": "over",
+     "line": 0.5,
+     "player": "Jamal Murray",
+     "playerId": "b19fbe49-9f3f-4c33-8ae1-31a8be6eed42",
+     "espnId": "3936299",
+     "team": "DEN",
+     "opp": "LAC",
+     "away": "DEN",
+     "homeTeam": "LAC",
+     "awayName": "Nuggets",
+     "homeName": "Clippers",
+     "homeAway": "away",
+     "hrOdds": -250,
+     "hrSid": "853432223559451040",
+     "fair": 0.6649,
+     "ev": -0.0691,
+     "books": 2,
+     "sharp": 2,
+     "spread": 0.0039,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 19,
+     "seasonGames": 25,
+     "l10Avg": 1.7,
+     "seasonAvg": 1.4,
+     "l10": [
+      3,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      3,
+      0
+     ],
+     "min5": [
+      39,
+      39,
+      33,
+      32,
+      37
+     ],
+     "oppRank": {
+      "rank": 15,
+      "of": 30,
+      "pg": 1,
+      "gp": 27,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Steals up: 1.7 a game in his last 10, was 1.2 in the 15 before. Why: not minutes, which held about the same (37 to 35.2); he's doing more with it (1.2 to 1.7 steals per 36 min).",
+     "watchInj": [
+      {
+       "name": "Trevon Brazile",
+       "status": "Out",
+       "part": "Thumb",
+       "notes": "Sprain"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:35.492Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Trevon Brazile"
+     ],
+     "watchV": 3,
+     "linkSid": "6335438869976187296",
+     "oddsNow": 170,
+     "linkAt": "2026-12-22T03:20:23.531Z",
+     "moved": {
+      "line": 1.5,
+      "hrOdds": 170,
+      "at": "2026-12-22T03:20:23.531Z"
+     },
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 stl",
+      "at": "2026-12-22T06:30:28.764Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 140,
+    "at": "2026-12-22T03:30:31.077Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|plus100|nhl|1|20261221-CBJ-PHI:Travis Konecny:ASSISTS:under:0.5+20261221-UTA-VAN:Vincent Trocheck:ASSISTS:under:0.5",
+   "cat": "plus100",
+   "sport": "nhl",
+   "n": 1,
+   "set": "main",
+   "odds": 134,
+   "postedAt": "2026-12-21T15:00:33.753Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CBJ-PHI",
+     "feedGame": "2026020587",
+     "espnGame": null,
+     "nhlId": "8478439",
+     "start": "2026-12-22T00:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "under",
+     "line": 0.5,
+     "player": "Travis Konecny",
+     "playerId": "2c9a17d4-6f63-484e-aaa0-830ef5abdbed",
+     "team": "PHI",
+     "opp": "CBJ",
+     "away": "CBJ",
+     "homeTeam": "PHI",
+     "awayName": "Blue Jackets",
+     "homeName": "Flyers",
+     "homeAway": "home",
+     "hrOdds": -210,
+     "hrSid": "7288634226983960976",
+     "fair": 0.6351,
+     "ev": -0.0625,
+     "books": 18,
+     "sharp": 4,
+     "spread": 0.0154,
+     "alt": false,
+     "hits10": 10,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 20,
+     "seasonGames": 28,
+     "l10Avg": 0,
+     "seasonAvg": 0.4,
+     "l10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "toi10": 17.4,
+     "sog10": 1.9,
+     "oppRank": {
+      "rank": 19,
+      "of": 32,
+      "pg": 5.4,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Assists down: 0 a game in his last 10, was 0.6 in the 18 before. Why: not ice time, which held about the same (17:13 to 17:27); he's doing less with it (0.6 to 0 assists per 20 min); power-play points 0.3 to 0 a game.",
+     "watchInj": [
+      {
+       "name": "Owen Tippett",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Dan Vladar",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Nikita Grebenkin",
+       "status": "IR",
+       "part": "Upper Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [
+      "Second night of a back-to-back"
+     ],
+     "watch": [
+      "Second night of a back-to-back",
+      "Teammates out: Owen Tippett, Dan Vladar, Nikita Grebenkin"
+     ],
+     "watchV": 3,
+     "linkSid": "7288634226983960976",
+     "oddsNow": -170,
+     "linkAt": "2026-12-21T23:50:23.840Z",
+     "close": {
+      "hrOdds": -170,
+      "fair": 0.6296,
+      "books": 18,
+      "at": "2026-12-21T22:50:23.256Z"
+     },
+     "clv": -0.0705,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 1,
+      "stat": "1 ast",
+      "at": "2026-12-22T02:40:24.258Z"
+     }
+    },
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-UTA-VAN",
+     "feedGame": "2026020588",
+     "espnGame": null,
+     "nhlId": "8476389",
+     "start": "2026-12-22T02:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "under",
+     "line": 0.5,
+     "player": "Vincent Trocheck",
+     "playerId": "f63ba192-596e-408e-b062-db057bc0296b",
+     "team": "UTA",
+     "opp": "VAN",
+     "away": "UTA",
+     "homeTeam": "VAN",
+     "awayName": "Mammoth",
+     "homeName": "Canucks",
+     "homeAway": "away",
+     "hrOdds": -170,
+     "hrSid": "5886197398327394706",
+     "fair": 0.622,
+     "ev": -0.0122,
+     "books": 17,
+     "sharp": 3,
+     "spread": 0.0157,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 27,
+     "seasonGames": 38,
+     "l10Avg": 0.1,
+     "seasonAvg": 0.3,
+     "l10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "toi10": 18.9,
+     "sog10": 1.8,
+     "oppRank": {
+      "rank": 32,
+      "of": 32,
+      "pg": 7.4,
+      "gp": 34,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Assists down: 0.1 a game in his last 10, was 0.5 in the 20 before. Why: not ice time, which held about the same (19:47 to 18:54); he's doing less with it (0.5 to 0.1 assists per 20 min); power-play points 0.2 to 0 a game.",
+     "watchInj": [
+      {
+       "name": "Maveric Lamoureux",
+       "status": "IR",
+       "part": "Shoulder"
+      },
+      {
+       "name": "Michael Carcone",
+       "status": "IR",
+       "part": "Upper Body",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Logan Cooley",
+       "status": "DTD",
+       "part": "Lower Body"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Maveric Lamoureux, Michael Carcone (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "linkSid": "5886197398327394706",
+     "oddsNow": -180,
+     "linkAt": "2026-12-22T01:50:35.613Z",
+     "close": {
+      "hrOdds": -180,
+      "fair": 0.6258,
+      "books": 18,
+      "at": "2026-12-22T00:50:22.999Z"
+     },
+     "clv": -0.0061,
+     "clvLogged": true,
+     "result": {
+      "res": "V",
+      "actual": null,
+      "stat": "did not play",
+      "at": "2026-12-22T08:00:30.595Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "swaps": [
+    {
+     "out": "Travis Konecny Under 0.5 Assists",
+     "why": "Hard Rock no longer prices this prop",
+     "in": "Shea Theodore Under 0.5 Assists",
+     "at": "2026-12-21T16:50:32.300Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-21T15:00:33.753Z",
+       "line": 0.5,
+       "odds": -210
+      },
+      {
+       "ev": "pulled",
+       "at": "2026-12-21T16:31:08Z",
+       "why": "Hard Rock no longer prices this prop"
+      },
+      {
+       "ev": "swapped",
+       "at": "2026-12-21T16:50:32.300Z",
+       "in": "Shea Theodore Under 0.5 Assists"
+      }
+     ],
+     "back": {
+      "at": "2026-12-21T17:21:28Z",
+      "line": 0.5,
+      "swappedBack": "2026-12-21T17:40:35.623Z"
+     },
+     "outLine": 0.5,
+     "outOdds": -210,
+     "outKey": {
+      "sport": "nhl",
+      "player": "Travis Konecny",
+      "market": "ASSISTS",
+      "side": "under",
+      "line": 0.5
+     },
+     "outRes": {
+      "res": "L",
+      "actual": 1,
+      "from": "ledger"
+     },
+     "inRes": {
+      "res": "W",
+      "actual": 0,
+      "from": "ledger"
+     },
+     "note": "You swapped back to Konecny on Confirm, so the ticket played him.",
+     "backfilled": true
+    },
+    {
+     "out": "Shea Theodore Under 0.5 Assists",
+     "why": "you swapped back to the original pick",
+     "in": "Travis Konecny Under 0.5 Assists",
+     "at": "2026-12-21T17:40:35.623Z",
+     "asked": "2026-12-21T17:39:56.472Z",
+     "inRes": {
+      "res": "L",
+      "actual": 1
+     }
+    }
+   ],
+   "swapBackDone": "2026-12-21T17:40:35.623Z",
+   "result": {
+    "res": "L",
+    "odds": 134,
+    "at": "2026-12-22T02:40:24.258Z"
+   }
+  },
+  {
+   "cid": "2026-12-21|plus100|nhl|2|20261221-CAR-VGK:Jordan Staal:ASSISTS:under:0.5+20261221-CAR-VGK:Jack Eichel:SHOTS_ON_GOAL:over:2.5",
+   "cat": "plus100",
+   "sport": "nhl",
+   "n": 2,
+   "set": "main",
+   "odds": 140,
+   "postedAt": "2026-12-22T02:40:24.258Z",
+   "legs": [
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CAR-VGK",
+     "feedGame": "2026020589",
+     "espnGame": null,
+     "nhlId": "8473533",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "ASSISTS",
+     "side": "under",
+     "line": 0.5,
+     "player": "Jordan Staal",
+     "playerId": "b252be81-d03d-492d-b056-d39ae4bf7d63",
+     "team": "CAR",
+     "opp": "VGK",
+     "away": "CAR",
+     "homeTeam": "VGK",
+     "awayName": "Hurricanes",
+     "homeName": "Golden Knights",
+     "homeAway": "away",
+     "hrOdds": -325,
+     "hrSid": "2788425178598736302",
+     "fair": 0.7311,
+     "ev": -0.044,
+     "books": 10,
+     "sharp": 4,
+     "spread": 0.0073,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 17,
+     "seasonGames": 21,
+     "l10Avg": 0.1,
+     "seasonAvg": 0.2,
+     "l10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "toi10": 15.7,
+     "sog10": 2.2,
+     "oppRank": {
+      "rank": 7,
+      "of": 32,
+      "pg": 4.8,
+      "gp": 33,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Assists steady: 0.1 a game in his last 10, against 0.3 in the 11 before. Ice time 15:16 then 15:41; power-play points 0 to 0.1 a game.",
+     "watchInj": [],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [],
+     "watchV": 3,
+     "linkSid": "2788425178598736302",
+     "oddsNow": -325,
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "close": {
+      "hrOdds": -325,
+      "fair": 0.7311,
+      "books": 10,
+      "at": "2026-12-22T02:50:46.173Z"
+     },
+     "clv": -0.044,
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 0,
+      "stat": "0 ast",
+      "at": "2026-12-22T05:50:24.790Z"
+     }
+    },
+    {
+     "sport": "nhl",
+     "kind": "player",
+     "gameId": "20261221-CAR-VGK",
+     "feedGame": "2026020589",
+     "espnGame": null,
+     "nhlId": "8478403",
+     "start": "2026-12-22T03:00:00.000+00:00",
+     "market": "SHOTS_ON_GOAL",
+     "side": "over",
+     "line": 2.5,
+     "player": "Jack Eichel",
+     "playerId": "bddf3c65-9913-43a8-8e7a-47da63216990",
+     "team": "VGK",
+     "opp": "CAR",
+     "away": "CAR",
+     "homeTeam": "VGK",
+     "awayName": "Hurricanes",
+     "homeName": "Golden Knights",
+     "homeAway": "home",
+     "hrOdds": -120,
+     "hrSid": "2478166251535466917",
+     "fair": 0.5117,
+     "ev": -0.0619,
+     "books": 20,
+     "sharp": 3,
+     "spread": 0.0175,
+     "alt": false,
+     "hits10": 8,
+     "n10": 10,
+     "hits5": 4,
+     "n5": 5,
+     "seasonHits": 20,
+     "seasonGames": 36,
+     "l10Avg": 3.4,
+     "seasonAvg": 2.9,
+     "l10": [
+      5,
+      3,
+      3,
+      2,
+      5,
+      1,
+      4,
+      4,
+      4,
+      3
+     ],
+     "toi10": 22.8,
+     "sog10": 3.4,
+     "oppRank": {
+      "rank": 32,
+      "of": 32,
+      "pg": 23,
+      "gp": 32,
+      "src": "NHL box scores",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Shots On Goal up: 3.4 a game in his last 10, was 2.7 in the 20 before. Why: both more ice time (20:23 to 22:51) and more per minute (2.6 to 3 shots on goal per 20 min); power-play points 0.5 to 0.7 a game.",
+     "watchInj": [
+      {
+       "name": "Victor Olofsson",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Alex Pietrangelo",
+       "status": "IR",
+       "part": "Hip"
+      },
+      {
+       "name": "Brett Howden",
+       "status": "IR",
+       "part": "Arm"
+      }
+     ],
+     "watchInjAt": "2026-12-21T11:00:58.337Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Victor Olofsson, Alex Pietrangelo, Brett Howden"
+     ],
+     "watchV": 3,
+     "linkSid": "2478166251535466917",
+     "oddsNow": -120,
+     "linkAt": "2026-12-22T02:50:46.173Z",
+     "close": {
+      "hrOdds": -120,
+      "fair": 0.5117,
+      "books": 20,
+      "at": "2026-12-22T02:50:46.173Z"
+     },
+     "clv": -0.0619,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 2,
+      "stat": "2 SOG",
+      "at": "2026-12-22T05:50:24.790Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 140,
+    "at": "2026-12-22T05:50:24.790Z"
+   }
+  }
+ ],
+ "runs": {
+  "split": "2026-12-21T05:00:31.980Z",
+  "snap07": "2026-12-21T12:00:38.721Z",
+  "morningBy": {
+   "nba": "2026-12-21T12:00:38.721Z",
+   "nhl": "2026-12-21T12:00:38.721Z",
+   "nfl": "2026-12-21T12:00:38.721Z"
+  },
+  "morning": "2026-12-21T12:00:38.721Z",
+  "ticketsBy": {
+   "nba": "2026-12-21T15:00:33.753Z",
+   "nhl": "2026-12-21T15:00:33.753Z",
+   "nfl": "2026-12-21T15:00:33.753Z"
+  },
+  "tickets": "2026-12-21T15:00:33.753Z",
+  "swapRelay": {
+   "ok": true,
+   "choices": 1,
+   "at": "2026-12-21T17:40:35.623Z"
+  },
+  "snap13": "2026-12-21T18:00:37.095Z",
+  "snap18": "2026-12-21T23:00:38.267Z"
+ },
+ "status": {
+  "potd": {
+   "nba": "posted",
+   "nhl": "posted",
+   "nfl": "posted"
+  },
+  "plus100": {
+   "nba": "chain_done",
+   "nhl": "posted",
+   "nfl": "none_qualified"
+  },
+  "plus250": {}
+ },
+ "slate": {
+  "nba": "games",
+  "nhl": "games",
+  "nfl": "games"
+ },
+ "archive": {
+  "1300": {
+   "nfl": {
+    "rows": 280,
+    "entries": 105,
+    "bytes": 131515
+   },
+   "nba": {
+    "rows": 3364,
+    "entries": 1963,
+    "bytes": 1793321
+   },
+   "nhl": {
+    "rows": 430,
+    "entries": 392,
+    "bytes": 181522
+   },
+   "epl": {
+    "rows": 444,
+    "entries": 383,
+    "bytes": 111035
+   },
+   "laliga": {
+    "rows": 74,
+    "entries": 66,
+    "bytes": 22014
+   }
+  },
+  "1800": {
+   "nfl": {
+    "rows": 284,
+    "entries": 105,
+    "bytes": 134602
+   },
+   "nba": {
+    "rows": 3404,
+    "entries": 1998,
+    "bytes": 1922351
+   },
+   "nhl": {
+    "rows": 472,
+    "entries": 424,
+    "bytes": 207511
+   },
+   "epl": {
+    "rows": 442,
+    "entries": 385,
+    "bytes": 111491
+   },
+   "laliga": {
+    "rows": 77,
+    "entries": 67,
+    "bytes": 20446
+   }
+  },
+  "0700": {
+   "nfl": {
+    "rows": 274,
+    "entries": 106,
+    "bytes": 124372
+   },
+   "nba": {
+    "rows": 3129,
+    "entries": 1914,
+    "bytes": 1565415
+   },
+   "nhl": {
+    "rows": 392,
+    "entries": 362,
+    "bytes": 159662
+   },
+   "ncaaf": {
+    "rows": 198,
+    "entries": 109,
+    "bytes": 66853
+   },
+   "ncaab": {
+    "rows": 682,
+    "entries": 439,
+    "bytes": 331338
+   },
+   "epl": {
+    "rows": 418,
+    "entries": 373,
+    "bytes": 99361
+   },
+   "laliga": {
+    "rows": 74,
+    "entries": 66,
+    "bytes": 21434
+   }
+  }
+ },
+ "starts": {
+  "nfl": [
+   "2026-12-22T01:15:00.000+00:00"
+  ],
+  "nba": [
+   "2026-12-22T00:00:00.000+00:00",
+   "2026-12-22T00:30:00.000+00:00",
+   "2026-12-22T01:00:00.000+00:00",
+   "2026-12-22T03:00:00.000+00:00",
+   "2026-12-22T03:30:00.000+00:00"
+  ],
+  "nhl": [
+   "2026-12-21T19:00:00.000+00:00",
+   "2026-12-22T00:00:00.000+00:00",
+   "2026-12-22T02:00:00.000+00:00",
+   "2026-12-22T03:00:00.000+00:00"
+  ],
+  "ncaaf": [
+   "2026-12-21T16:00:00.000+00:00",
+   "2026-12-21T19:30:00.000+00:00"
+  ],
+  "ncaab": [
+   "2026-12-21T17:00:00.000+00:00",
+   "2026-12-21T18:00:00.000+00:00",
+   "2026-12-21T19:00:00.000+00:00",
+   "2026-12-21T20:00:00.000+00:00",
+   "2026-12-21T21:00:00.000+00:00",
+   "2026-12-21T22:00:00.000+00:00",
+   "2026-12-21T22:30:00.000+00:00",
+   "2026-12-21T23:00:00.000+00:00",
+   "2026-12-21T23:30:00.000+00:00",
+   "2026-12-22T00:00:00.000+00:00",
+   "2026-12-22T00:30:00.000+00:00",
+   "2026-12-22T01:00:00.000+00:00",
+   "2026-12-22T02:00:00.000+00:00"
+  ],
+  "epl": [
+   "2026-12-21T20:00:00.000+00:00",
+   "2026-12-26T12:30:00.000+00:00",
+   "2026-12-26T15:00:00.000+00:00",
+   "2026-12-26T17:30:00.000+00:00",
+   "2026-12-26T20:00:00.000+00:00"
+  ],
+  "laliga": [
+   "2026-12-21T20:00:00.000+00:00"
+  ]
+ },
+ "linesUp": {
+  "nba": "2026-12-21T12:00:38.721Z",
+  "nhl": "2026-12-21T12:00:38.721Z",
+  "nfl": "2026-12-21T12:00:38.721Z"
+ },
+ "closes": {
+  "1030": {
+   "ncaaf": {
+    "rows": 40,
+    "entries": 29,
+    "bytes": 17006
+   }
+  },
+  "1130": {
+   "ncaab": {
+    "rows": 12,
+    "entries": 5,
+    "bytes": 9574
+   }
+  },
+  "1143": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 9865
+   }
+  },
+  "1150": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 9863
+   }
+  },
+  "1220": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 8227
+   }
+  },
+  "1223": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 8227
+   }
+  },
+  "1224": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 8227
+   }
+  },
+  "1230": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 8227
+   }
+  },
+  "1236": {
+   "ncaab": {
+    "rows": 11,
+    "entries": 5,
+    "bytes": 8227
+   }
+  },
+  "1240": {
+   "ncaab": {
+    "rows": 12,
+    "entries": 5,
+    "bytes": 8368
+   }
+  },
+  "1244": {
+   "ncaab": {
+    "rows": 12,
+    "entries": 5,
+    "bytes": 8368
+   }
+  },
+  "1250": {
+   "ncaab": {
+    "rows": 12,
+    "entries": 5,
+    "bytes": 8368
+   }
+  },
+  "1251": {
+   "ncaab": {
+    "rows": 12,
+    "entries": 5,
+    "bytes": 8368
+   }
+  },
+  "1320": {
+   "nhl": {
+    "rows": 91,
+    "entries": 85,
+    "bytes": 41502
+   }
+  },
+  "1330": {
+   "nhl": {
+    "rows": 91,
+    "entries": 85,
+    "bytes": 41502
+   }
+  },
+  "1340": {
+   "nhl": {
+    "rows": 91,
+    "entries": 85,
+    "bytes": 41501
+   }
+  },
+  "1350": {
+   "nhl": {
+    "rows": 91,
+    "entries": 85,
+    "bytes": 41502
+   }
+  },
+  "1351": {
+   "nhl": {
+    "rows": 91,
+    "entries": 85,
+    "bytes": 41502
+   }
+  },
+  "1420": {
+   "epl": {
+    "rows": 79,
+    "entries": 60,
+    "bytes": 23635
+   },
+   "laliga": {
+    "rows": 74,
+    "entries": 66,
+    "bytes": 22015
+   }
+  },
+  "1430": {
+   "epl": {
+    "rows": 77,
+    "entries": 61,
+    "bytes": 24322
+   },
+   "laliga": {
+    "rows": 77,
+    "entries": 67,
+    "bytes": 20446
+   }
+  },
+  "1440": {
+   "epl": {
+    "rows": 77,
+    "entries": 61,
+    "bytes": 24322
+   },
+   "laliga": {
+    "rows": 77,
+    "entries": 67,
+    "bytes": 20446
+   }
+  },
+  "1450": {
+   "epl": {
+    "rows": 77,
+    "entries": 61,
+    "bytes": 24322
+   },
+   "laliga": {
+    "rows": 77,
+    "entries": 67,
+    "bytes": 20446
+   }
+  },
+  "1820": {
+   "nba": {
+    "rows": 1018,
+    "entries": 607,
+    "bytes": 590831
+   },
+   "nhl": {
+    "rows": 188,
+    "entries": 169,
+    "bytes": 81243
+   }
+  },
+  "1830": {
+   "nba": {
+    "rows": 1018,
+    "entries": 607,
+    "bytes": 590831
+   },
+   "nhl": {
+    "rows": 188,
+    "entries": 169,
+    "bytes": 81244
+   }
+  },
+  "1840": {
+   "nba": {
+    "rows": 1006,
+    "entries": 601,
+    "bytes": 591262
+   },
+   "nhl": {
+    "rows": 188,
+    "entries": 169,
+    "bytes": 81243
+   }
+  },
+  "1850": {
+   "nba": {
+    "rows": 1753,
+    "entries": 1041,
+    "bytes": 985538
+   },
+   "nhl": {
+    "rows": 188,
+    "entries": 169,
+    "bytes": 81243
+   }
+  },
+  "1900": {
+   "nba": {
+    "rows": 747,
+    "entries": 440,
+    "bytes": 379417
+   }
+  },
+  "1910": {
+   "nba": {
+    "rows": 747,
+    "entries": 440,
+    "bytes": 379418
+   }
+  },
+  "1920": {
+   "nba": {
+    "rows": 1737,
+    "entries": 1036,
+    "bytes": 947533
+   }
+  },
+  "1930": {
+   "nfl": {
+    "rows": 283,
+    "entries": 105,
+    "bytes": 135912
+   },
+   "nba": {
+    "rows": 990,
+    "entries": 596,
+    "bytes": 552374
+   }
+  },
+  "1940": {
+   "nfl": {
+    "rows": 283,
+    "entries": 105,
+    "bytes": 135913
+   },
+   "nba": {
+    "rows": 990,
+    "entries": 596,
+    "bytes": 552373
+   }
+  },
+  "1950": {
+   "nfl": {
+    "rows": 283,
+    "entries": 105,
+    "bytes": 135912
+   },
+   "nba": {
+    "rows": 990,
+    "entries": 596,
+    "bytes": 552374
+   }
+  },
+  "2000": {
+   "nfl": {
+    "rows": 283,
+    "entries": 105,
+    "bytes": 135910
+   }
+  },
+  "2010": {
+   "nfl": {
+    "rows": 283,
+    "entries": 105,
+    "bytes": 135910
+   }
+  },
+  "2019": {
+   "nhl": {
+    "rows": 81,
+    "entries": 73,
+    "bytes": 34091
+   }
+  },
+  "2020": {
+   "nhl": {
+    "rows": 81,
+    "entries": 73,
+    "bytes": 34091
+   }
+  },
+  "2030": {
+   "nhl": {
+    "rows": 81,
+    "entries": 73,
+    "bytes": 34091
+   }
+  },
+  "2040": {
+   "nhl": {
+    "rows": 81,
+    "entries": 73,
+    "bytes": 34091
+   }
+  },
+  "2050": {
+   "nhl": {
+    "rows": 81,
+    "entries": 73,
+    "bytes": 34091
+   }
+  },
+  "2120": {
+   "nba": {
+    "rows": 421,
+    "entries": 220,
+    "bytes": 210951
+   },
+   "nhl": {
+    "rows": 117,
+    "entries": 102,
+    "bytes": 46961
+   }
+  },
+  "2130": {
+   "nba": {
+    "rows": 421,
+    "entries": 220,
+    "bytes": 210951
+   },
+   "nhl": {
+    "rows": 117,
+    "entries": 102,
+    "bytes": 46961
+   }
+  },
+  "2140": {
+   "nba": {
+    "rows": 421,
+    "entries": 220,
+    "bytes": 210951
+   },
+   "nhl": {
+    "rows": 117,
+    "entries": 102,
+    "bytes": 46961
+   }
+  },
+  "2150": {
+   "nba": {
+    "rows": 797,
+    "entries": 436,
+    "bytes": 412298
+   },
+   "nhl": {
+    "rows": 117,
+    "entries": 102,
+    "bytes": 46961
+   }
+  },
+  "2200": {
+   "nba": {
+    "rows": 376,
+    "entries": 216,
+    "bytes": 197253
+   }
+  },
+  "2210": {
+   "nba": {
+    "rows": 376,
+    "entries": 216,
+    "bytes": 197253
+   }
+  },
+  "2220": {
+   "nba": {
+    "rows": 376,
+    "entries": 216,
+    "bytes": 197253
+   }
+  }
+ }
+}

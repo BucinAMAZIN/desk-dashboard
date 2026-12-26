@@ -1,0 +1,1546 @@
+{
+ "date": "2026-12-25",
+ "items": [
+  {
+   "cid": "2026-12-25|potd|nba|1|20261225-PHI-LAL:Collin Sexton:POINTS_PLUS_REBOUNDS:under:16.5",
+   "cat": "potd",
+   "sport": "nba",
+   "n": 1,
+   "set": "main",
+   "odds": -120,
+   "postedAt": "2026-12-25T12:00:33.025Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261225-PHI-LAL",
+     "feedGame": "20261225-PHI-LAL",
+     "espnGame": "401909099",
+     "start": "2026-12-25T22:00:00.000+00:00",
+     "market": "POINTS_PLUS_REBOUNDS",
+     "side": "under",
+     "line": 16.5,
+     "player": "Collin Sexton",
+     "playerId": "191d7c74-60e4-4d58-b711-4d815b71a750",
+     "espnId": "4277811",
+     "team": "LAL",
+     "opp": "PHI",
+     "away": "PHI",
+     "homeTeam": "LAL",
+     "awayName": "76ers",
+     "homeName": "Lakers",
+     "homeAway": "home",
+     "hrOdds": -120,
+     "hrSid": "8460618359650779567",
+     "fair": 0.5134,
+     "ev": -0.0587,
+     "books": 13,
+     "sharp": 2,
+     "spread": 0.0092,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 24,
+     "seasonGames": 29,
+     "l10Avg": 10.8,
+     "seasonAvg": 11.9,
+     "l10": [
+      10,
+      11,
+      16,
+      11,
+      7,
+      10,
+      19,
+      8,
+      12,
+      4
+     ],
+     "min5": [
+      13,
+      12,
+      23,
+      17,
+      11
+     ],
+     "oppRank": {
+      "rank": 16,
+      "of": 30,
+      "pg": 20.1,
+      "gp": 29,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "linkSid": "2684329625083052463",
+     "oddsNow": -120,
+     "linkAt": "2026-12-25T21:50:26.198Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-25T12:00:33.025Z",
+       "line": 16.5,
+       "odds": -120
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T16:28:45.963Z",
+       "line": 16.5,
+       "odds": -125,
+       "dir": "price steeper",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T17:30:28.016Z",
+       "line": 16.5,
+       "odds": -130,
+       "dir": "price steeper",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T19:30:28.961Z",
+       "line": 15.5,
+       "odds": -110,
+       "dir": "line down",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T20:30:28.462Z",
+       "line": 15.5,
+       "odds": -115,
+       "dir": "price steeper",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T21:30:31.594Z",
+       "line": 15.5,
+       "odds": -120,
+       "dir": "price steeper",
+       "harder": true
+      }
+     ],
+     "trend": "Pts + Reb down: 10.8 a game in his last 10, was 12.4 in the 19 before. Why: mostly less minutes (18.6 to 14.7); his rate per minute held about the same.",
+     "watchInj": [
+      {
+       "name": "Luka Dončić",
+       "status": "Out",
+       "part": "Quadriceps"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:46.770Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Luka Dončić"
+     ],
+     "watchV": 3,
+     "moved": {
+      "line": 15.5,
+      "hrOdds": -120,
+      "at": "2026-12-25T21:50:26.198Z"
+     },
+     "result": {
+      "res": "L",
+      "actual": 18,
+      "stat": "18 PR",
+      "at": "2026-12-26T01:00:33.357Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": -120,
+    "at": "2026-12-26T01:00:33.357Z"
+   }
+  },
+  {
+   "cid": "2026-12-25|potd|nfl|1|20261225-LA-SEA:Kyren Williams:RUSHING_YARDS:over:20.5",
+   "cat": "potd",
+   "sport": "nfl",
+   "n": 1,
+   "set": "main",
+   "odds": -115,
+   "postedAt": "2026-12-25T12:00:33.025Z",
+   "legs": [
+    {
+     "sport": "nfl",
+     "kind": "player",
+     "gameId": "20261225-LA-SEA",
+     "feedGame": "2026_16_LA_SEA",
+     "espnGame": "401873143",
+     "start": "2026-12-26T01:15:00.000+00:00",
+     "market": "RUSHING_YARDS",
+     "side": "over",
+     "line": 20.5,
+     "player": "Kyren Williams",
+     "playerId": "68ba6051-b886-4099-9173-a93f2fc8ff81",
+     "team": "LAR",
+     "opp": "SEA",
+     "away": "LAR",
+     "homeTeam": "SEA",
+     "awayName": "Rams",
+     "homeName": "Seahawks",
+     "homeAway": "away",
+     "hrOdds": -115,
+     "hrSid": "8718764457156805033",
+     "fair": 0.4966,
+     "ev": -0.0715,
+     "books": 19,
+     "sharp": 2,
+     "spread": 0.0084,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 4,
+     "n5": 5,
+     "seasonHits": 13,
+     "seasonGames": 14,
+     "l10Avg": 45.1,
+     "seasonAvg": 53.2,
+     "l10": [
+      34,
+      35,
+      14,
+      46,
+      23,
+      45,
+      56,
+      99,
+      50,
+      49
+     ],
+     "oppRank": {
+      "rank": 29,
+      "of": 32,
+      "pg": 91.1,
+      "gp": 14,
+      "src": "nflverse weekly stats",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "linkSid": "8718764457156805033",
+     "oddsNow": -120,
+     "linkAt": "2026-12-26T01:10:22.785Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-25T12:00:33.025Z",
+       "line": 20.5,
+       "odds": -115
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T17:40:21.103Z",
+       "line": 20.5,
+       "odds": -120,
+       "dir": "price steeper",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T23:40:21.545Z",
+       "line": 21.5,
+       "odds": -110,
+       "dir": "line up",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-26T01:10:22.785Z",
+       "line": 20.5,
+       "odds": -120,
+       "dir": "line down",
+       "harder": false
+      }
+     ],
+     "watchInj": [
+      {
+       "name": "Dan Villari",
+       "status": "Out",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Duplicate Player",
+       "status": "Out"
+      },
+      {
+       "name": "Omar Speights",
+       "status": "Out",
+       "part": "Knee - MCL",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Bill Murray",
+       "status": "IR",
+       "part": "Achilles"
+      },
+      {
+       "name": "Blake Grupe",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Davante Adams",
+       "status": "IR",
+       "part": "Hamstring",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Davis Allen",
+       "status": "IR",
+       "part": "Ankle",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Dean Connors",
+       "status": "IR",
+       "part": "Hand",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Dylan McMahon",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Eddie Walls III",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Ethan Evans",
+       "status": "IR",
+       "part": "Kneecap",
+       "notes": "Dislocated"
+      },
+      {
+       "name": "Jaylen Watson",
+       "status": "IR",
+       "part": "Shoulder",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Jordan Whittington",
+       "status": "IR",
+       "part": "Back"
+      },
+      {
+       "name": "Matthew Caldwell",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Poona Ford",
+       "status": "IR",
+       "part": "Triceps",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Puka Nacua",
+       "status": "IR",
+       "part": "Knee - MCL",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Terrance Ferguson",
+       "status": "IR",
+       "part": "Ankle",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Warren McClendon Jr.",
+       "status": "IR",
+       "part": "Triceps",
+       "notes": "Ruptured"
+      },
+      {
+       "name": "Myles Garrett",
+       "status": "Questionable",
+       "part": "Knee"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:59.378Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Dan Villari, Duplicate Player, Omar Speights, Bill Murray, Blake Grupe, Davante Adams, Davis Allen, Dean Connors, Dylan McMahon, Eddie Walls III, Ethan Evans, Jaylen Watson, Jordan Whittington, Matthew Caldwell, Poona Ford, Puka Nacua, Terrance Ferguson, Warren McClendon Jr. (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "close": {
+      "hrOdds": -120,
+      "fair": 0.4998,
+      "books": 15,
+      "at": "2026-12-26T01:10:22.785Z"
+     },
+     "clv": -0.0656,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 14,
+      "stat": "14 yds",
+      "at": "2026-12-26T10:10:23.162Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": -115,
+    "at": "2026-12-26T10:10:23.162Z"
+   }
+  },
+  {
+   "cid": "2026-12-25|plus100|nba|1|20261225-OKL-MIN:LaMelo Ball:STEALS:under:1.5+20261225-SAS-NYK:Jalen Brunson:THREE_POINTS_MADE:under:2.5",
+   "cat": "plus100",
+   "sport": "nba",
+   "n": 1,
+   "set": "main",
+   "odds": 138,
+   "postedAt": "2026-12-25T15:00:46.048Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261225-OKL-MIN",
+     "feedGame": "20261225-OKL-MIN",
+     "espnGame": "401909100",
+     "start": "2026-12-26T01:00:00.000+00:00",
+     "market": "STEALS",
+     "side": "under",
+     "line": 1.5,
+     "player": "LaMelo Ball",
+     "playerId": "2e4ed3c0-7a79-4ea1-832e-34b30ee4b5b3",
+     "espnId": "4432816",
+     "team": "MIN",
+     "opp": "OKC",
+     "away": "OKC",
+     "homeTeam": "MIN",
+     "awayName": "Thunder",
+     "homeName": "Timberwolves",
+     "homeAway": "home",
+     "hrOdds": -200,
+     "hrSid": "5848741406056776104",
+     "fair": 0.629,
+     "ev": -0.0565,
+     "books": 12,
+     "sharp": 3,
+     "spread": 0.0154,
+     "alt": false,
+     "hits10": 10,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 14,
+     "seasonGames": 24,
+     "l10Avg": 0.6,
+     "seasonAvg": 1.4,
+     "l10": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "min5": [
+      31,
+      35,
+      32,
+      39,
+      30
+     ],
+     "oppRank": {
+      "rank": 3,
+      "of": 30,
+      "pg": 0.8,
+      "gp": 29,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "linkSid": "5848741406056776104",
+     "oddsNow": -200,
+     "linkAt": "2026-12-26T00:50:26.814Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-25T15:00:46.048Z",
+       "line": 1.5,
+       "odds": -200
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T19:30:28.961Z",
+       "line": 1.5,
+       "odds": -225,
+       "dir": "price steeper",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T20:30:28.462Z",
+       "line": 1.5,
+       "odds": -260,
+       "dir": "price steeper",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T21:30:31.594Z",
+       "line": 0.5,
+       "odds": 175,
+       "dir": "line down",
+       "harder": true
+      },
+      {
+       "ev": "move",
+       "at": "2026-12-25T22:30:26.818Z",
+       "line": 1.5,
+       "odds": -200,
+       "dir": "line up",
+       "harder": false
+      }
+     ],
+     "trend": "Steals down: 0.6 a game in his last 10, was 1.9 in the 14 before. Why: minutes 27.5 to 32.4, 2.5 to 0.7 steals per 36 min; shots taken 14.9 to 18.9 a game.",
+     "watchInj": [
+      {
+       "name": "Anthony Edwards",
+       "status": "Out",
+       "part": "Knee",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Bones Hyland",
+       "status": "Out",
+       "part": "Ankle",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Joan Beringer",
+       "status": "Out",
+       "part": "Knee",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Terrence Shannon Jr.",
+       "status": "Out",
+       "part": "Wrist",
+       "notes": "Bruise"
+      },
+      {
+       "name": "Donte DiVincenzo",
+       "status": "GTD",
+       "part": "Achilles",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Jonathan Kuminga",
+       "status": "GTD",
+       "part": "Foot"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:46.770Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Anthony Edwards, Bones Hyland, Joan Beringer, Terrence Shannon Jr. (+2 day-to-day)"
+     ],
+     "watchV": 3,
+     "close": {
+      "hrOdds": -200,
+      "fair": 0.6283,
+      "books": 12,
+      "at": "2026-12-25T23:50:22.736Z"
+     },
+     "clv": -0.0575,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 2,
+      "stat": "2 stl",
+      "at": "2026-12-26T04:00:34.801Z"
+     }
+    },
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261225-SAS-NYK",
+     "feedGame": "20261225-SAS-NYK",
+     "espnGame": "401909097",
+     "start": "2026-12-25T17:00:00.000+00:00",
+     "market": "THREE_POINTS_MADE",
+     "side": "under",
+     "line": 2.5,
+     "player": "Jalen Brunson",
+     "playerId": "4681d39b-31a0-4fd8-93d8-90bb88558e3e",
+     "espnId": "3934672",
+     "team": "NYK",
+     "opp": "SAS",
+     "away": "SAS",
+     "homeTeam": "NYK",
+     "awayName": "Spurs",
+     "homeName": "Knicks",
+     "homeAway": "home",
+     "hrOdds": -170,
+     "hrSid": "4893112612283351455",
+     "fair": 0.5914,
+     "ev": -0.0608,
+     "books": 20,
+     "sharp": 4,
+     "spread": 0.0085,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 17,
+     "seasonGames": 29,
+     "l10Avg": 1.5,
+     "seasonAvg": 2.4,
+     "l10": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1,
+      1,
+      1
+     ],
+     "min5": [
+      38,
+      37,
+      39,
+      36,
+      37
+     ],
+     "oppRank": {
+      "rank": 3,
+      "of": 30,
+      "pg": 1.6,
+      "gp": 32,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "linkSid": "4893112612283351455",
+     "oddsNow": -170,
+     "linkAt": "2026-12-25T16:50:22.810Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-25T15:00:46.048Z",
+       "line": 2.5,
+       "odds": -170
+      }
+     ],
+     "trend": "Threes down: 1.5 a game in his last 10, was 2.9 in the 19 before. Why: not minutes, which held about the same (34.6 to 36.6); he's doing less with it (3 to 1.5 threes per 36 min); threes tried 7.5 to 5.5 a game.",
+     "watchInj": [
+      {
+       "name": "Landry Shamet",
+       "status": "Out",
+       "part": "Calf"
+      },
+      {
+       "name": "Miles McBride",
+       "status": "Out",
+       "part": "Groin"
+      },
+      {
+       "name": "Mohamed Diawara",
+       "status": "Out",
+       "part": "Calf",
+       "notes": "Strain"
+      },
+      {
+       "name": "Jordan Clarkson",
+       "status": "GTD",
+       "part": "Foot",
+       "notes": "Plantar Fasciitis"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:46.770Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Landry Shamet, Miles McBride, Mohamed Diawara (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "close": {
+      "hrOdds": -170,
+      "fair": 0.5946,
+      "books": 20,
+      "at": "2026-12-25T15:50:21.173Z"
+     },
+     "clv": -0.0556,
+     "clvLogged": true,
+     "result": {
+      "res": "W",
+      "actual": 1,
+      "stat": "1 3PM",
+      "at": "2026-12-25T20:00:45.312Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 138,
+    "at": "2026-12-26T04:00:34.801Z"
+   }
+  },
+  {
+   "cid": "2026-12-25|plus100|nfl|1|20261225-BUF-DEN:James Cook:ANYTIME_TOUCHDOWN:over:0.5+20261225-GB-CHI:Zavion Thomas:RECEPTIONS:over:0.5",
+   "cat": "plus100",
+   "sport": "nfl",
+   "n": 1,
+   "set": "main",
+   "odds": 138,
+   "postedAt": "2026-12-25T15:00:46.048Z",
+   "legs": [
+    {
+     "sport": "nfl",
+     "kind": "player",
+     "gameId": "20261225-BUF-DEN",
+     "feedGame": "2026_16_BUF_DEN",
+     "espnGame": "401873142",
+     "start": "2026-12-25T21:30:00.000+00:00",
+     "market": "ANYTIME_TOUCHDOWN",
+     "side": "over",
+     "line": 0.5,
+     "player": "James Cook",
+     "playerId": "ec5e5d6e-28cb-4bde-b6ee-3a3bc71e7e4b",
+     "team": "BUF",
+     "opp": "DEN",
+     "away": "BUF",
+     "homeTeam": "DEN",
+     "awayName": "Bills",
+     "homeName": "Broncos",
+     "homeAway": "away",
+     "hrOdds": -170,
+     "hrSid": "7204425062364086661",
+     "fair": null,
+     "ev": null,
+     "books": 0,
+     "sharp": 0,
+     "spread": null,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 4,
+     "n5": 5,
+     "seasonHits": 12,
+     "seasonGames": 14,
+     "l10Avg": 1.1,
+     "seasonAvg": 1,
+     "l10": [
+      0,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+     ],
+     "oppRank": {
+      "rank": 24,
+      "of": 32,
+      "pg": 2.1,
+      "gp": 14,
+      "src": "nflverse weekly stats",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "linkSid": "7204425062364086661",
+     "oddsNow": -170,
+     "linkAt": "2026-12-25T21:20:22.883Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-25T15:00:46.048Z",
+       "line": 0.5,
+       "odds": -170
+      }
+     ],
+     "watchInj": [
+      {
+       "name": "Keleki Latu",
+       "status": "Out",
+       "part": "Thumb"
+      },
+      {
+       "name": "Landon Jackson",
+       "status": "Out",
+       "part": "Concussion"
+      },
+      {
+       "name": "Dee Alford",
+       "status": "IR",
+       "part": "Forearm",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Dorian Strong",
+       "status": "PUP",
+       "part": "Neck"
+      },
+      {
+       "name": "Greg Gaines",
+       "status": "IR",
+       "part": "Ankle"
+      },
+      {
+       "name": "Joshua Palmer",
+       "status": "IR",
+       "part": "Hamstring"
+      },
+      {
+       "name": "Zane Durant",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Greg Rousseau",
+       "status": "Questionable",
+       "part": "Knee"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:59.378Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Keleki Latu, Landon Jackson, Dee Alford, Dorian Strong, Greg Gaines, Joshua Palmer, Zane Durant (+1 day-to-day)"
+     ],
+     "watchV": 3,
+     "close": {
+      "hrOdds": -170,
+      "fair": null,
+      "books": 0,
+      "at": "2026-12-25T20:20:21.869Z"
+     },
+     "clv": null,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 TD",
+      "at": "2026-12-26T10:10:23.162Z"
+     }
+    },
+    {
+     "sport": "nfl",
+     "kind": "player",
+     "gameId": "20261225-GB-CHI",
+     "feedGame": "2026_16_GB_CHI",
+     "espnGame": "401873141",
+     "start": "2026-12-25T18:00:00.000+00:00",
+     "market": "RECEPTIONS",
+     "side": "over",
+     "line": 0.5,
+     "player": "Zavion Thomas",
+     "playerId": "4953ce79-3151-46f9-87cf-d32bb59241e3",
+     "team": "CHI",
+     "opp": "GB",
+     "away": "GB",
+     "homeTeam": "CHI",
+     "awayName": "Packers",
+     "homeName": "Bears",
+     "homeAway": "home",
+     "hrOdds": -200,
+     "hrSid": "5105915086415987080",
+     "fair": 0.6235,
+     "ev": -0.0647,
+     "books": 20,
+     "sharp": 4,
+     "spread": 0.0076,
+     "alt": false,
+     "hits10": 7,
+     "n10": 10,
+     "hits5": 4,
+     "n5": 5,
+     "seasonHits": 8,
+     "seasonGames": 12,
+     "l10Avg": 1.1,
+     "seasonAvg": 1,
+     "l10": [
+      1,
+      2,
+      0,
+      2,
+      1,
+      1,
+      0,
+      3,
+      1,
+      0
+     ],
+     "oppRank": {
+      "rank": 14,
+      "of": 32,
+      "pg": 20.6,
+      "gp": 14,
+      "src": "nflverse weekly stats",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "linkSid": "5105915086415987080",
+     "oddsNow": -200,
+     "linkAt": "2026-12-25T17:50:28.796Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-25T15:00:46.048Z",
+       "line": 0.5,
+       "odds": -200
+      }
+     ],
+     "watchInj": [
+      {
+       "name": "Buddy Johnson",
+       "status": "Out",
+       "part": "Hamstring"
+      },
+      {
+       "name": "Clark Phillips III",
+       "status": "Out",
+       "part": "Knee"
+      },
+      {
+       "name": "Kyler Gordon",
+       "status": "Out",
+       "part": "Hamstring",
+       "notes": "Strain"
+      },
+      {
+       "name": "Braxton Jones",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Brittain Brown",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Coby Bryant",
+       "status": "IR",
+       "part": "Knee",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Cole Kmet",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Dayo Odeyingbo",
+       "status": "IR",
+       "part": "Quadriceps"
+      },
+      {
+       "name": "Devin Bush",
+       "status": "IR",
+       "part": "Knee - ACL",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Elijah Hicks",
+       "status": "IR",
+       "part": "Toe"
+      },
+      {
+       "name": "Josh Blackwell",
+       "status": "IR",
+       "part": "Ankle"
+      },
+      {
+       "name": "Kentavius Street",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Nephi Sewell",
+       "status": "IR",
+       "part": "Concussion"
+      },
+      {
+       "name": "Nikola Kalinic",
+       "status": "IR",
+       "part": "Knee"
+      },
+      {
+       "name": "Ozzy Trapilo",
+       "status": "IR",
+       "part": "Foot"
+      },
+      {
+       "name": "Stephen Carlson",
+       "status": "IR",
+       "part": "Knee - ACL",
+       "notes": "Surgery"
+      },
+      {
+       "name": "Tony Fields II",
+       "status": "IR",
+       "part": "Undisclosed"
+      },
+      {
+       "name": "Zavier Scott",
+       "status": "IR",
+       "part": "Wrist"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:59.378Z",
+     "watchBase": [],
+     "watch": [
+      "Teammates out: Buddy Johnson, Clark Phillips III, Kyler Gordon, Braxton Jones, Brittain Brown, Coby Bryant, Cole Kmet, Dayo Odeyingbo, Devin Bush, Elijah Hicks, Josh Blackwell, Kentavius Street, Nephi Sewell, Nikola Kalinic, Ozzy Trapilo, Stephen Carlson, Tony Fields II, Zavier Scott"
+     ],
+     "watchV": 3,
+     "close": {
+      "hrOdds": -200,
+      "fair": 0.6242,
+      "books": 20,
+      "at": "2026-12-25T16:50:22.810Z"
+     },
+     "clv": -0.0637,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 0,
+      "stat": "0 rec",
+      "at": "2026-12-26T10:10:23.162Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": 138,
+    "at": "2026-12-26T10:10:23.162Z"
+   }
+  },
+  {
+   "cid": "2026-12-25|potd|nba|2|20261225-DEN-GSW:Christian Braun:POINTS:under:11.5",
+   "cat": "potd",
+   "sport": "nba",
+   "n": 2,
+   "set": "main",
+   "odds": -125,
+   "postedAt": "2026-12-26T01:00:33.357Z",
+   "legs": [
+    {
+     "sport": "nba",
+     "kind": "player",
+     "gameId": "20261225-DEN-GSW",
+     "feedGame": "20261225-DEN-GSW",
+     "espnGame": "401909101",
+     "start": "2026-12-26T03:30:00.000+00:00",
+     "market": "POINTS",
+     "side": "under",
+     "line": 11.5,
+     "player": "Christian Braun",
+     "playerId": "28dc4561-6e7a-484f-afbd-5f17cd936533",
+     "espnId": "4431767",
+     "team": "DEN",
+     "opp": "GSW",
+     "away": "DEN",
+     "homeTeam": "GSW",
+     "awayName": "Nuggets",
+     "homeName": "Warriors",
+     "homeAway": "away",
+     "hrOdds": -125,
+     "hrSid": "6536822580041613707",
+     "fair": 0.5163,
+     "ev": -0.0706,
+     "books": 17,
+     "sharp": 3,
+     "spread": 0.0126,
+     "alt": false,
+     "hits10": 9,
+     "n10": 10,
+     "hits5": 5,
+     "n5": 5,
+     "seasonHits": 15,
+     "seasonGames": 27,
+     "l10Avg": 9.1,
+     "seasonAvg": 12.3,
+     "l10": [
+      9,
+      4,
+      9,
+      6,
+      9,
+      19,
+      10,
+      7,
+      7,
+      11
+     ],
+     "min5": [
+      18,
+      19,
+      33,
+      33,
+      32
+     ],
+     "oppRank": {
+      "rank": 11,
+      "of": 30,
+      "pg": 14.8,
+      "gp": 29,
+      "src": "ESPN game logs, per player with 20+ minutes",
+      "per": "player",
+      "scale": "1 = best matchup for the side taken"
+     },
+     "trend": "Points down: 9.1 a game in his last 10, was 14.2 in the 17 before. Why: both less minutes (33.5 to 29.3) and less per minute (15.2 to 11.2 points per 36 min); shots taken 10.6 to 7.2 a game.",
+     "watchInj": [
+      {
+       "name": "DeMar DeRozan",
+       "status": "Out",
+       "part": "Personal"
+      },
+      {
+       "name": "Spencer Jones",
+       "status": "Out",
+       "part": "Thumb",
+       "notes": "Sprain"
+      },
+      {
+       "name": "Trevon Brazile",
+       "status": "Out",
+       "part": "Thumb",
+       "notes": "Sprain"
+      }
+     ],
+     "watchInjAt": "2026-12-25T11:00:46.770Z",
+     "watchBase": [
+      "Minutes down: 23.3 a game in his last 3, was 31.9"
+     ],
+     "watch": [
+      "Minutes down: 23.3 a game in his last 3, was 31.9",
+      "Teammates out: DeMar DeRozan, Spencer Jones, Trevon Brazile"
+     ],
+     "watchV": 3,
+     "linkSid": "6536822580041613707",
+     "oddsNow": -125,
+     "linkAt": "2026-12-26T03:20:22.498Z",
+     "trail": [
+      {
+       "ev": "posted",
+       "at": "2026-12-26T01:00:33.357Z",
+       "line": 11.5,
+       "odds": -125
+      }
+     ],
+     "close": {
+      "hrOdds": -125,
+      "fair": 0.5163,
+      "books": 17,
+      "at": "2026-12-26T02:20:22.813Z"
+     },
+     "clv": -0.0706,
+     "clvLogged": true,
+     "result": {
+      "res": "L",
+      "actual": 13,
+      "stat": "13 pts",
+      "at": "2026-12-26T06:30:27.849Z"
+     }
+    }
+   ],
+   "counted": {
+    "posted": true,
+    "graded": true
+   },
+   "result": {
+    "res": "L",
+    "odds": -125,
+    "at": "2026-12-26T06:30:27.849Z"
+   }
+  }
+ ],
+ "runs": {
+  "split": "2026-12-25T05:00:31.912Z",
+  "snap07": "2026-12-25T12:00:33.025Z",
+  "morningBy": {
+   "nba": "2026-12-25T12:00:33.025Z",
+   "nhl": "2026-12-25T12:00:33.025Z",
+   "nfl": "2026-12-25T12:00:33.025Z"
+  },
+  "morning": "2026-12-25T12:00:33.025Z",
+  "ticketsBy": {
+   "nba": "2026-12-25T15:00:46.048Z",
+   "nhl": "2026-12-25T15:00:46.048Z",
+   "nfl": "2026-12-25T15:00:46.048Z"
+  },
+  "tickets": "2026-12-25T15:00:46.048Z",
+  "snap13": "2026-12-25T18:00:45.698Z",
+  "snap18": "2026-12-25T23:00:31.656Z"
+ },
+ "status": {
+  "potd": {
+   "nba": "posted",
+   "nfl": "posted"
+  },
+  "plus100": {
+   "nba": "chain_done",
+   "nfl": "posted"
+  },
+  "plus250": {}
+ },
+ "slate": {
+  "nba": "games",
+  "nhl": "none",
+  "nfl": "games"
+ },
+ "archive": {
+  "1300": {
+   "nfl": {
+    "rows": 4107,
+    "entries": 1644,
+    "bytes": 2107461
+   },
+   "nba": {
+    "rows": 1704,
+    "entries": 985,
+    "bytes": 950627
+   },
+   "epl": {
+    "rows": 937,
+    "entries": 782,
+    "bytes": 279258
+   }
+  },
+  "1800": {
+   "nfl": {
+    "rows": 4219,
+    "entries": 1697,
+    "bytes": 2024947
+   },
+   "nba": {
+    "rows": 1826,
+    "entries": 1038,
+    "bytes": 988474
+   },
+   "epl": {
+    "rows": 949,
+    "entries": 790,
+    "bytes": 282076
+   }
+  },
+  "0700": {
+   "nfl": {
+    "rows": 4109,
+    "entries": 1632,
+    "bytes": 2079606
+   },
+   "nba": {
+    "rows": 1666,
+    "entries": 985,
+    "bytes": 940378
+   },
+   "epl": {
+    "rows": 950,
+    "entries": 798,
+    "bytes": 282374
+   }
+  }
+ },
+ "starts": {
+  "nfl": [
+   "2026-12-25T18:00:00.000+00:00",
+   "2026-12-25T21:30:00.000+00:00",
+   "2026-12-26T01:15:00.000+00:00",
+   "2026-12-26T21:30:00.000+00:00",
+   "2026-12-27T01:00:00.000+00:00",
+   "2026-12-27T18:00:00.000+00:00",
+   "2026-12-27T21:05:00.000+00:00",
+   "2026-12-27T21:25:00.000+00:00",
+   "2026-12-28T01:20:00.000+00:00",
+   "2026-12-29T01:15:00.000+00:00"
+  ],
+  "nba": [
+   "2026-12-25T17:00:00.000+00:00",
+   "2026-12-25T19:30:00.000+00:00",
+   "2026-12-25T22:00:00.000+00:00",
+   "2026-12-26T01:00:00.000+00:00",
+   "2026-12-26T03:30:00.000+00:00"
+  ],
+  "epl": [
+   "2026-12-26T12:30:00.000+00:00",
+   "2026-12-26T15:00:00.000+00:00",
+   "2026-12-26T17:30:00.000+00:00",
+   "2026-12-26T20:00:00.000+00:00",
+   "2026-12-27T14:00:00.000+00:00",
+   "2026-12-27T16:30:00.000+00:00",
+   "2026-12-27T19:00:00.000+00:00",
+   "2026-12-29T19:30:00.000+00:00",
+   "2026-12-29T20:15:00.000+00:00",
+   "2026-12-30T19:30:00.000+00:00",
+   "2026-12-30T20:15:00.000+00:00"
+  ]
+ },
+ "linesUp": {
+  "nba": "2026-12-25T12:00:33.025Z",
+  "nfl": "2026-12-25T12:00:33.025Z"
+ },
+ "closes": {
+  "1120": {
+   "nba": {
+    "rows": 312,
+    "entries": 181,
+    "bytes": 183908
+   }
+  },
+  "1128": {
+   "nba": {
+    "rows": 310,
+    "entries": 181,
+    "bytes": 188512
+   }
+  },
+  "1130": {
+   "nba": {
+    "rows": 310,
+    "entries": 181,
+    "bytes": 188512
+   }
+  },
+  "1140": {
+   "nba": {
+    "rows": 310,
+    "entries": 181,
+    "bytes": 188512
+   }
+  },
+  "1150": {
+   "nba": {
+    "rows": 310,
+    "entries": 181,
+    "bytes": 188512
+   }
+  },
+  "1220": {
+   "nfl": {
+    "rows": 349,
+    "entries": 128,
+    "bytes": 170096
+   }
+  },
+  "1230": {
+   "nfl": {
+    "rows": 349,
+    "entries": 128,
+    "bytes": 170096
+   }
+  },
+  "1240": {
+   "nfl": {
+    "rows": 356,
+    "entries": 128,
+    "bytes": 170759
+   }
+  },
+  "1250": {
+   "nfl": {
+    "rows": 356,
+    "entries": 128,
+    "bytes": 170759
+   }
+  },
+  "1350": {
+   "nba": {
+    "rows": 402,
+    "entries": 234,
+    "bytes": 215373
+   }
+  },
+  "1400": {
+   "nba": {
+    "rows": 402,
+    "entries": 234,
+    "bytes": 215371
+   }
+  },
+  "1410": {
+   "nba": {
+    "rows": 402,
+    "entries": 234,
+    "bytes": 215371
+   }
+  },
+  "1420": {
+   "nba": {
+    "rows": 402,
+    "entries": 234,
+    "bytes": 215371
+   }
+  },
+  "1550": {
+   "nfl": {
+    "rows": 330,
+    "entries": 126,
+    "bytes": 142298
+   }
+  },
+  "1600": {
+   "nfl": {
+    "rows": 330,
+    "entries": 126,
+    "bytes": 142295
+   }
+  },
+  "1610": {
+   "nfl": {
+    "rows": 330,
+    "entries": 126,
+    "bytes": 142295
+   }
+  },
+  "1620": {
+   "nfl": {
+    "rows": 330,
+    "entries": 126,
+    "bytes": 142295
+   },
+   "nba": {
+    "rows": 391,
+    "entries": 227,
+    "bytes": 204726
+   }
+  },
+  "1630": {
+   "nba": {
+    "rows": 410,
+    "entries": 232,
+    "bytes": 206480
+   }
+  },
+  "1631": {
+   "nba": {
+    "rows": 410,
+    "entries": 232,
+    "bytes": 206479
+   }
+  },
+  "1640": {
+   "nba": {
+    "rows": 410,
+    "entries": 232,
+    "bytes": 206479
+   }
+  },
+  "1650": {
+   "nba": {
+    "rows": 410,
+    "entries": 232,
+    "bytes": 206479
+   }
+  },
+  "1920": {
+   "nba": {
+    "rows": 348,
+    "entries": 212,
+    "bytes": 193266
+   }
+  },
+  "1930": {
+   "nfl": {
+    "rows": 328,
+    "entries": 122,
+    "bytes": 163639
+   },
+   "nba": {
+    "rows": 348,
+    "entries": 212,
+    "bytes": 193266
+   }
+  },
+  "1940": {
+   "nfl": {
+    "rows": 332,
+    "entries": 122,
+    "bytes": 164415
+   },
+   "nba": {
+    "rows": 348,
+    "entries": 212,
+    "bytes": 193266
+   }
+  },
+  "1950": {
+   "nfl": {
+    "rows": 332,
+    "entries": 122,
+    "bytes": 164415
+   },
+   "nba": {
+    "rows": 348,
+    "entries": 212,
+    "bytes": 193266
+   }
+  },
+  "2000": {
+   "nfl": {
+    "rows": 332,
+    "entries": 122,
+    "bytes": 164412
+   }
+  },
+  "2010": {
+   "nfl": {
+    "rows": 329,
+    "entries": 122,
+    "bytes": 168278
+   }
+  },
+  "2150": {
+   "nba": {
+    "rows": 359,
+    "entries": 203,
+    "bytes": 216756
+   }
+  },
+  "2200": {
+   "nba": {
+    "rows": 359,
+    "entries": 203,
+    "bytes": 216754
+   }
+  },
+  "2210": {
+   "nba": {
+    "rows": 359,
+    "entries": 203,
+    "bytes": 216754
+   }
+  },
+  "2220": {
+   "nba": {
+    "rows": 359,
+    "entries": 203,
+    "bytes": 216754
+   }
+  }
+ }
+}
