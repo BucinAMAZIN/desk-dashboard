@@ -66,12 +66,12 @@ export function streakFlags({ stateDir, ledgerDir, from, label = null }) {
   const cache = new Map();
   const legs = [];
   const blank = () => ({ w: 0, l: 0, pending: 0, units: 0 });
-  const totals = { flagged: blank(), unflagged: blank(), by_cat: { potd: { flagged: blank(), unflagged: blank() }, plus100: { flagged: blank(), unflagged: blank() } } };
+  const totals = { flagged: blank(), unflagged: blank(), by_cat: { potd: { flagged: blank(), unflagged: blank() }, plus100: { flagged: blank(), unflagged: blank() }, mainline: { flagged: blank(), unflagged: blank() } } };
   for (const date of days) {
     let day;
     try { day = JSON.parse(readFileSync(`${stateDir}/days/${date}.json`, "utf8")); } catch { continue; }
     for (const i of day.items ?? []) {
-      if (!["potd", "plus100"].includes(i.cat) || i.set === "alt") continue;
+      if (!["potd", "plus100", "mainline"].includes(i.cat) || i.set === "alt") continue;
       i.legs.forEach((l, k) => {
         if (l.kind !== "player" || !l.player) return;
         const prev = prevLine(ledgerDir, ledgerDates, cache, l.sport, date, l.player, l.market, l.side);
@@ -93,7 +93,7 @@ export function streakFlags({ stateDir, ledgerDir, from, label = null }) {
     since: from,
     rule: "Flagged when Hard Rock made the bet harder than the player's last posted line: line moved against the side, or same line with the price 3+ points of win chance steeper. Data only.",
     flagged: r2(totals.flagged), unflagged: r2(totals.unflagged),
-    by_cat: { potd: { flagged: r2(totals.by_cat.potd.flagged), unflagged: r2(totals.by_cat.potd.unflagged) }, plus100: { flagged: r2(totals.by_cat.plus100.flagged), unflagged: r2(totals.by_cat.plus100.unflagged) } },
+    by_cat: { potd: { flagged: r2(totals.by_cat.potd.flagged), unflagged: r2(totals.by_cat.potd.unflagged) }, plus100: { flagged: r2(totals.by_cat.plus100.flagged), unflagged: r2(totals.by_cat.plus100.unflagged) }, mainline: { flagged: r2(totals.by_cat.mainline.flagged), unflagged: r2(totals.by_cat.mainline.unflagged) } },
     legs: legs.sort((a, b) => b.date.localeCompare(a.date)),
   };
 }

@@ -10,7 +10,7 @@ import { makeFeeds } from "./lib/feeds.mjs";
 import { save as saveArchive, pack } from "./lib/archive.mjs";
 import { buildTeams, TEAMS_V } from "./lib/teams.mjs";
 import { loadAllowed, oppRank } from "./lib/enrich.mjs";
-import { RULE_IDS, legDay, edgePicks, potd, plus100, plus250, fails250, replacementLeg } from "./lib/pickers.mjs";
+import { RULE_IDS, legDay, edgePicks, potd, plus100, mainline, plus250, fails250, replacementLeg } from "./lib/pickers.mjs";
 import { BLOCKING, appLabel, injuryOf, loadInjuries } from "./lib/injuries.mjs";
 import { gradeDay } from "./lib/ledger.mjs";
 import { trendOf } from "./lib/trend.mjs";
@@ -90,9 +90,9 @@ function writeJson(f, v, indent) {
   writeFileSync(f, JSON.stringify(v, null, indent) + "\n");
 }
 const dayFile = (date) => `${STATE}/days/${date}.json`;
-const readDay = (date) => readJson(dayFile(date), { date, items: [], runs: {}, status: { potd: {}, plus100: {}, plus250: {} }, slate: {} });
+const readDay = (date) => readJson(dayFile(date), { date, items: [], runs: {}, status: { potd: {}, plus100: {}, mainline: {}, plus250: {} }, slate: {} });
 /** Each line set keeps its own posted / none-qualified notes. Main uses the original status block. */
-const statusOf = (day, set) => (set === "alt" ? (day.statusAlt ??= { potd: {}, plus100: {}, plus250: {} }) : day.status);
+const statusOf = (day, set) => (set === "alt" ? (day.statusAlt ??= { potd: {}, plus100: {}, mainline: {}, plus250: {} }) : day.status);
 
 // ---------- Linemate + ESPN, loaded once per sport per run ----------
 const rowsCache = new Map();
@@ -335,6 +335,13 @@ async function buildTickets(day) {
       const st = statusOf(day, set);
       const t = plus100(pool, now);
       if (t) { addItem(day, "plus100", sport, t.legs, {}, set); st.plus100[sport] = "posted"; } else st.plus100[sport] = "none_qualified";
+      // Mainline Parlay (Dec 28): main lines only, so the main set alone; the day's POTD player stays out.
+      if (set === "main") {
+        const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === set).flatMap((i) => i.legs);
+        const m = mainline(pool, now, { avoid });
+        st.mainline ??= {};
+        if (m) { addItem(day, "mainline", sport, m.legs, {}, set); st.mainline[sport] = "posted"; } else st.mainline[sport] = "none_qualified";
+      }
       if (!PLUS250_ON) continue;
       const { ticket, eligible } = plus250(pool, now);
       if (ticket) { addItem(day, "plus250", sport, ticket.legs, { rule: RULE_IDS.plus250 }, set); st.plus250[sport] = "posted"; }
@@ -345,8 +352,10 @@ async function buildTickets(day) {
 
 /** After a POTD or +100 settles, the next one in the chain comes from a game not used yet that starts 10+ minutes from now. */
 async function buildChains(day) {
-  for (const set of SETS) for (const cat of ["potd", "plus100"]) {
+  for (const set of SETS) for (const cat of ["potd", "plus100", "mainline"]) {
+    if (cat === "mainline" && set !== "main") continue;
     const st = statusOf(day, set);
+    st[cat] ??= {};
     for (const sport of PICK_SPORTS) {
       const mine = day.items.filter((i) => i.cat === cat && i.sport === sport && setOf(i) === set);
       if (!mine.length || st[cat][sport] === "chain_done") continue;
@@ -354,7 +363,8 @@ async function buildChains(day) {
       if (!last.result || last.result.res === "V") continue;
       const used = new Set(mine.flatMap((i) => i.legs.map((l) => l.gameId)));
       const cands = (await candidatesFor(sport)).filter((c) => inSet(c, set));
-      const next = cat === "potd" ? potd(cands, now, used, 10) : plus100(cands, now, used, 10);
+      const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === set).flatMap((i) => i.legs);
+      const next = cat === "potd" ? potd(cands, now, used, 10) : cat === "mainline" ? mainline(cands, now, { usedGames: used, avoid, minLead: 10 }) : plus100(cands, now, used, 10);
       if (!next) { st[cat][sport] = "chain_done"; continue; }
       addItem(day, cat, sport, cat === "potd" ? [next] : next.legs, {}, set);
     }
@@ -366,7 +376,7 @@ async function buildChains(day) {
 // before it's swapped?" "And then I want to know whether it hit or lost." Each posted POTD, +100 and Edge leg keeps a trail: posted, every line or price move with its direction,
 // when Hard Rock pulled it, when it came back, and the swap. The swap entry keeps the pulled leg's trail, when the
 // original was listed again, and how the pulled original and the swapped-in leg graded. Data only: picks, swap rules and the record never read it.
-const TRAILED = new Set(["potd", "plus100", "edge"]);
+const TRAILED = new Set(["potd", "plus100", "mainline", "edge"]);
 const impliedP = (o) => (o == null ? null : o < 0 ? -o / (-o + 100) : 100 / (o + 100));
 function trailOf(l, i) {
   return (l.trail ??= [{ ev: "posted", at: l.swappedInAt ?? i.postedAt ?? now.toISOString(), line: l.line, odds: l.hrOdds }]);
@@ -457,14 +467,16 @@ async function refreshLinks(day) {
 const SWAP_PULLED = "on";
 async function swapPulled(day) {
   for (const i of day.items) {
-    if (!["potd", "plus100"].includes(i.cat) || i.result) continue;
+    if (!["potd", "plus100", "mainline"].includes(i.cat) || i.result) continue;
     const out = i.legs.find((l) => l.pulled && !l.result && Date.parse(l.start) > now.getTime());
     if (!out) { delete i.swapIdea; continue; }
-    const cands = (await candidatesFor(i.sport)).filter((c) => inSet(c, setOf(i)));
+    // A Mainline swap never brings in the day's Play of the Day player (Dec 28).
+    const potdLegs = i.cat === "mainline" ? day.items.filter((x) => x.cat === "potd" && x.sport === i.sport && setOf(x) === setOf(i)).flatMap((x) => x.legs) : [];
+    const cands = (await candidatesFor(i.sport)).filter((c) => inSet(c, setOf(i)) && !potdLegs.some((l) => l.player === c.player && l.gameId === c.gameId));
     const kept = i.legs.filter((l) => l !== out);
     const c = replacementLeg(i.cat, cands, now, kept, out);
     i.swapIdea = c
-      ? { out: pickText(out), in: pickText(c), odds: fmtOdds(c.hrOdds), hits: `${c.hits10}/${c.n10}`, ticket: i.cat === "plus100" ? fmtOdds(american(kept.reduce((a, l) => a * dec(l.hrOdds), dec(c.hrOdds)))) : null, game: gameText(c), at: now.toISOString() }
+      ? { out: pickText(out), in: pickText(c), odds: fmtOdds(c.hrOdds), hits: `${c.hits10}/${c.n10}`, ticket: i.cat !== "potd" ? fmtOdds(american(kept.reduce((a, l) => a * dec(l.hrOdds), dec(c.hrOdds)))) : null, game: gameText(c), at: now.toISOString() }
       : { out: pickText(out), in: null, at: now.toISOString() };
     if (SWAP_PULLED === "on" && c) {
       const at = i.legs.indexOf(out);
@@ -496,7 +508,7 @@ async function offerSwapBack(day) {
     // Only the newest swap counts, and only an automatic one (a pulled leg replaced). After a swap back the
     // card offers nothing until Hard Rock pulls a leg again; then the auto swap runs and the offer can return (Jasen, Dec 21).
     const w = i.swaps?.at(-1);
-    if (!["potd", "plus100"].includes(i.cat) || i.result || !w || w.manual || /^you swapped back/.test(w.why ?? "")) { delete i.swapBack; continue; }
+    if (!["potd", "plus100", "mainline"].includes(i.cat) || i.result || !w || w.manual || /^you swapped back/.test(w.why ?? "")) { delete i.swapBack; continue; }
     const inLeg = i.legs.find((l) => pickText(l) === w.in && !l.result);
     if (!inLeg) { delete i.swapBack; continue; }
     // Once the ticket's first game (or the original pick's game) starts, the offer closes but is kept, so a
@@ -645,7 +657,7 @@ async function closeAndGrade(day) {
 // ---------- writing data.json ----------
 const CAT = {
   legday: { cat: "LEG DAY", grp: "O" }, edge: { cat: "Edge", grp: "E" }, potd: { cat: "POTD", grp: "O" },
-  plus100: { cat: "Parlay +100", grp: "O" }, plus250: { cat: "+250", grp: "O" },
+  plus100: { cat: "Parlay +100", grp: "O" }, mainline: { cat: "Mainline", grp: "O" }, plus250: { cat: "+250", grp: "O" },
 };
 function rec(o) { o.pct = o.w + o.l ? Math.round((o.w / (o.w + o.l)) * 100) : 0; return o; }
 function bump(o, res, uu, pendingDelta = 0) {
@@ -665,7 +677,7 @@ function resultRows(i) {
   const base = { date: i.cid.slice(0, 10), sport, grp: c.grp, cat: c.cat, cid: i.cid, rule: RULE_IDS[i.cat], src: "collector" };
   const res = i.result?.res ?? "";
   const uu = i.result ? units(res, i.result.odds ?? i.odds) : 0;
-  if (i.legs.length === 1 && i.cat !== "plus250" && i.cat !== "plus100") {
+  if (i.legs.length === 1 && i.cat !== "plus250" && i.cat !== "plus100" && i.cat !== "mainline") {
     const pick = pickText(leg);
     return [{
       ...base, prop: i.cat === "edge" ? `${sport} ${FAM[leg.market] ?? leg.market}` : i.cat === "potd" ? `${sport} ${FAM[leg.market] ?? leg.market}` : pick,
@@ -680,6 +692,13 @@ function resultRows(i) {
       ...base, prop: `${sport} parlay`, pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), res, stat: res ? resWord[res] : "—", sub: legsTxt.join(" + "), leg: false, img: null, alt: i.legs.some((l) => l.alt),
       fam: "Parlay", uu, legs: i.legs.map((l) => ({ pick: pickText(l), result: l.result?.res ?? null, stat: l.result?.stat ?? "" })),
       display_label: "+100", display: { hidden: false, legacy: false, product: "plus100" },
+    }];
+  }
+  if (i.cat === "mainline") {
+    return [{
+      ...base, prop: `${sport} Mainline`, pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), res, stat: res ? resWord[res] : "—", sub: legsTxt.join(" + "), leg: false, img: null, alt: false,
+      fam: "Mainline", uu, legs: i.legs.map((l) => ({ pick: pickText(l), result: l.result?.res ?? null, stat: l.result?.stat ?? "" })),
+      display_label: "Mainline", display: { hidden: false, legacy: false, product: "mainline" },
     }];
   }
   const tid = `${base.date}|alt250|${BOARD_KEY[i.sport]}|${i.n}`;
@@ -738,6 +757,7 @@ function writeDesk(day, extra = null, set = "main") {
         data.record.chart.push([mmdd(i.cid.slice(0, 10)), last + (res === "W" ? 1 : -1)]);
       }
       if (i.cat === "potd") bump((data.record.overall.potd ??= blank()), res);
+      if (i.cat === "mainline") bump((data.record.overall.mainline ??= blank()), res);
       if (i.cat === "plus100") { bump((data.record.overall.parlay ??= blank()), res); for (const l of i.legs) if (l.result) bump((data.record.overall.legs ??= blank()), l.result.res); }
       if (i.cat === "edge") {
         const fam = `${sport} ${FAM[i.legs[0].market] ?? i.legs[0].market}`;
@@ -776,6 +796,11 @@ function writeDesk(day, extra = null, set = "main") {
         // Every POTD in the sport's chain, oldest first, so Today shows each follow-up as its own card (Jasen, Dec 21: "count them in the record").
         potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0], swapBackRow(i, i.legs[0], day.date)), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n, ...(i.swaps ? { swapped: swapText(i) } : {}) })),
         parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l, swapBackRow(t, l, day.date))), ...(t.swaps ? { swapped: swapText(t) } : {}) } : null,
+        // Mainline Parlay (Dec 28): 2 main-line legs, -115 to -225 each; follow-ups like +100's.
+        mainline_chain: mine("mainline").filter((i) => i.sport === sport).map((i) => {
+          const status = i.result ? resWord[i.result.res] : "Pending";
+          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: "Two Hard Rock main lines, -115 to -225 each, from different games; each hit 7+ of its last 10 at this line. Play of the Day player left out.", legs: i.legs.map((l) => playRow(l, swapBackRow(i, l, day.date))), ...(i.swaps ? { swapped: swapText(i) } : {}) };
+        }),
         // Every +100 ticket in the sport's chain, oldest first; a follow-up only exists when one qualified (Jasen, Dec 21).
         parlay_chain: mine("plus100").filter((i) => i.sport === sport).map((i) => {
           const status = i.result ? resWord[i.result.res] : "Pending";
@@ -875,7 +900,7 @@ if (!day.runs.split && !noPicks) {
     day.runs.ticketsBy = {};
     delete day.runs.morning;
     delete day.runs.tickets;
-    day.status = { potd: {}, plus100: {}, plus250: {} };
+    day.status = { potd: {}, plus100: {}, mainline: {}, plus250: {} };
     delete day.statusAlt;
   }
   day.runs.split = now.toISOString();

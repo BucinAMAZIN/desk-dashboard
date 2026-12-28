@@ -12,7 +12,7 @@ const share = (h, n) => (n ? h / n : 0);
 const GTD = new Set(["Questionable", "GTD", "DTD"]);
 export const gtdOver = (c) => c.side === "over" && GTD.has(c.injury?.status);
 
-export const RULE_IDS = { legday: "collector-legday-v1", edge: "collector-edge-v1", potd: "collector-potd-v1", plus100: "collector-plus100-v1", plus250: "collector-plus250-v1" };
+export const RULE_IDS = { legday: "collector-legday-v1", edge: "collector-edge-v1", potd: "collector-potd-v1", plus100: "collector-plus100-v1", mainline: "collector-mainline-v1", plus250: "collector-plus250-v1" };
 
 /** LEG DAY: up to 10 props a sport, Hard Rock -105 to -135, 4%+ edge, scored Edge 45 / hit rate 25 / matchup 15 / role 10 / news 5. */
 export function legDay(cands, now) {
@@ -118,6 +118,31 @@ export function plus100(cands, now, usedGames = new Set(), minLead = 20) {
 }
 
 /**
+ * MAINLINE PARLAY (Jasen, Dec 28, voice: "a parlay that plays off the lines. Not the alt lines." "Two is good. But it
+ * can range anywhere from like minus 115 to minus 225"; "the play of the day would remain separate"): 2 legs from
+ * Hard Rock's main lines only, each -115 to -225, from 2 different games, never the day's Play of the Day player.
+ * Legs need the +100 floor (7+ of the last 10 at the exact line) and are ranked the POTD way: hit count, then an
+ * easier matchup (rank 20 or better), then last 5, then price edge. The best leg goes first and the best leg from
+ * another game joins it.
+ */
+export const MAINLINE_LO = -225, MAINLINE_HI = -115, MAINLINE_MIN_HITS10 = 7;
+const mlRank = (a, b) => b.hits10 - a.hits10 || (b.oppRank?.rank <= 20) - (a.oppRank?.rank <= 20) || (b.hits5 ?? 0) - (a.hits5 ?? 0) || (b.ev ?? -1) - (a.ev ?? -1);
+export function mainlineOk(c, now, minLead = 20) {
+  return c.kind === "player" && c.hrSid && c.alt !== true && leadOk(c, now, minLead) && !gtdOver(c)
+    && c.hrOdds <= MAINLINE_HI && c.hrOdds >= MAINLINE_LO && c.n10 === 10 && c.hits10 >= MAINLINE_MIN_HITS10;
+}
+export function mainline(cands, now, { usedGames = new Set(), avoid = [], minLead = 20 } = {}) {
+  const skip = (c) => avoid.some((l) => l.player === c.player && l.gameId === c.gameId);
+  const pool = cands.filter((c) => mainlineOk(c, now, minLead) && !usedGames.has(c.gameId) && !skip(c)).sort(mlRank);
+  const first = pool[0];
+  if (!first) return null;
+  const second = pool.find((c) => c.gameId !== first.gameId && c.player !== first.player);
+  if (!second) return null;
+  const legs = [first, second];
+  return { legs, odds: american(price(legs)), dec: price(legs) };
+}
+
+/**
  * A swap for a leg Hard Rock pulled with no line left (Jasen, Dec 21). Same rules as the original pick:
  * POTD: the best POTD from a game the other legs don't use. +100: the best +100 leg that keeps the ticket +100 to +140
  * with the legs that stay, from a game none of them uses. Null when nothing fits.
@@ -126,6 +151,8 @@ export function replacementLeg(cat, cands, now, kept, pulled) {
   const usedGames = new Set(kept.map((l) => l.gameId));
   const notPulled = (c) => !(c.gameId === pulled.gameId && c.player === pulled.player);
   if (cat === "potd") return potd(cands.filter(notPulled), now, usedGames, 20);
+  // Mainline swap: the best qualifying main-line leg from a game the kept leg doesn't use (same as +100's handling).
+  if (cat === "mainline") return cands.filter((c) => notPulled(c) && mainlineOk(c, now, 20) && !usedGames.has(c.gameId) && !kept.some((l) => l.player === c.player)).sort(mlRank)[0] ?? null;
   if (cat !== "plus100") return null;
   const keptDec = kept.reduce((a, l) => a * dec(l.hrOdds), 1);
   const pool = cands.filter((c) => notPulled(c) && !gtdOver(c) && c.kind === "player" && c.hrSid && leadOk(c, now, 20) && !usedGames.has(c.gameId)
