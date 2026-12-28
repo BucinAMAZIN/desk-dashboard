@@ -346,7 +346,7 @@ async function buildTickets(day) {
     for (const set of SETS) {
       const pool = cands.filter((c) => inSet(c, set));
       const st = statusOf(day, set);
-      const t = plus100(freshPlayers(cands.filter((c) => inPool(c, "plus100", set, day.date)), playersInPlays(day, set)), now);
+      const t = plus100(freshPlayers(cands.filter((c) => inPool(c, "plus100", set, day.date)), playersInPlays(day, set)), now, undefined, undefined, { alt: set === "main" && day.date >= P100_ALT_FROM });
       if (t) { addItem(day, "plus100", sport, t.legs, {}, set); st.plus100[sport] = "posted"; } else st.plus100[sport] = "none_qualified";
       if (!PLUS250_ON) continue;
       const { ticket, eligible } = plus250(pool, now);
@@ -389,7 +389,7 @@ async function buildChains(day) {
       const used = new Set(mine.flatMap((i) => i.legs.map((l) => l.gameId)));
       const cands = freshPlayers((await candidatesFor(sport)).filter((c) => inPool(c, cat, set, day.date)), playersInPlays(day, set));
       const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === set).flatMap((i) => i.legs);
-      const next = cat === "potd" ? potd(cands, now, used, 10) : cat === "mainline" ? mainline(cands, now, { usedGames: used, avoid, minLead: 10 }) : plus100(cands, now, used, 10);
+      const next = cat === "potd" ? potd(cands, now, used, 10) : cat === "mainline" ? mainline(cands, now, { usedGames: used, avoid, minLead: 10 }) : plus100(cands, now, used, 10, { alt: set === "main" && day.date >= P100_ALT_FROM });
       if (!next) { st[cat][sport] = "chain_done"; continue; }
       addItem(day, cat, sport, cat === "potd" ? [next] : next.legs, {}, set);
     }
@@ -505,7 +505,7 @@ async function swapPulled(day) {
     const others = playersInPlays(day, setOf(i), i);
     const cands = (await candidatesFor(i.sport)).filter((c) => inPool(c, i.cat, setOf(i), day.date) && !potdLegs.some((l) => l.player === c.player && l.gameId === c.gameId) && !(c.player && others.has(c.player)));
     const kept = i.legs.filter((l) => l !== out);
-    const c = replacementLeg(i.cat, cands, now, kept, out);
+    const c = replacementLeg(i.cat, cands, now, kept, out, { alt: i.cat === "plus100" && setOf(i) === "main" && day.date >= P100_ALT_FROM });
     i.swapIdea = c
       ? { out: pickText(out), in: pickText(c), odds: fmtOdds(c.hrOdds), hits: `${c.hits10}/${c.n10}`, ticket: i.cat !== "potd" ? fmtOdds(american(kept.reduce((a, l) => a * dec(l.hrOdds), dec(c.hrOdds)))) : null, game: gameText(c), at: now.toISOString() }
       : { out: pickText(out), in: null, at: now.toISOString() };
@@ -826,7 +826,7 @@ function writeDesk(day, extra = null, set = "main") {
         potd: p ? { ...playRow(p.legs[0], swapBackRow(p, p.legs[0], day.date)), why_src: `POTD #${p.n}`, name: `POTD #${p.n}`, ...(p.swaps ? { swapped: swapText(p) } : {}) } : null,
         // Every POTD in the sport's chain, oldest first, so Today shows each follow-up as its own card (Jasen, Dec 21: "count them in the record").
         potd_chain: mine("potd").filter((i) => i.sport === sport).map((i) => ({ ...playRow(i.legs[0], swapBackRow(i, i.legs[0], day.date)), why_src: `POTD #${i.n}`, name: `POTD #${i.n}`, n: i.n, ...(i.swaps ? { swapped: swapText(i) } : {}) })),
-        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: t.legs.every((l) => l.alt) ? "Each leg is a Hard Rock alt line that hit 7+ of its last 10 at this exact line; combined +100 to +140." : "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l, swapBackRow(t, l, day.date))), ...(t.swaps ? { swapped: swapText(t) } : {}) } : null,
+        parlay: t ? { pick: `${t.legs.length}-leg`, odds: fmtOdds(t.odds), game: "", status: tStatus, desc: `${t.legs.length}-leg ${fmtOdds(t.odds)} — ${tStatus}${t.n > 1 ? ` · #${t.n}` : ""}`, why: t.legs.every((l) => l.alt) ? "Each leg is a Hard Rock alt line, -225 to -500, that hit 7+ of its last 10 at this exact line; the ticket pays -110 or better." : "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: t.legs.map((l) => playRow(l, swapBackRow(t, l, day.date))), ...(t.swaps ? { swapped: swapText(t) } : {}) } : null,
         // Mainline Parlay (Dec 28): 2 main-line legs, -115 to -225 each; follow-ups like +100's.
         mainline_chain: mine("mainline").filter((i) => i.sport === sport).map((i) => {
           const status = i.result ? resWord[i.result.res] : "Pending";
@@ -835,7 +835,7 @@ function writeDesk(day, extra = null, set = "main") {
         // Every +100 ticket in the sport's chain, oldest first; a follow-up only exists when one qualified (Jasen, Dec 21).
         parlay_chain: mine("plus100").filter((i) => i.sport === sport).map((i) => {
           const status = i.result ? resWord[i.result.res] : "Pending";
-          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: i.legs.every((l) => l.alt) ? "Each leg is a Hard Rock alt line that hit 7+ of its last 10 at this exact line; combined +100 to +140." : "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: i.legs.map((l) => playRow(l, swapBackRow(i, l, day.date))), ...(i.swaps ? { swapped: swapText(i) } : {}) };
+          return { pick: `${i.legs.length}-leg`, odds: fmtOdds(i.odds), game: "", status, n: i.n, desc: `${i.legs.length}-leg ${fmtOdds(i.odds)} — ${status}`, why: i.legs.every((l) => l.alt) ? "Each leg is a Hard Rock alt line, -225 to -500, that hit 7+ of its last 10 at this exact line; the ticket pays -110 or better." : "Each leg hit 7+ of its last 10 at this exact line; combined +100 to +140.", legs: i.legs.map((l) => playRow(l, swapBackRow(i, l, day.date))), ...(i.swaps ? { swapped: swapText(i) } : {}) };
         }),
       };
     }

@@ -122,15 +122,19 @@ function build(pool, sizes, lo, hi, oneGame, score) {
 }
 
 /** +100: 2-3 legs, any real Hard Rock line down to -500, 7+ of the last 10 at the exact line, combined +100 to +140. */
-export function plus100(cands, now, usedGames = new Set(), minLead = 20) {
+// Alt-line +100 (Jasen, Dec 28, voice): legs "from minus 225 to 500", 2 or 3 of them, and the ticket pays -110 "at
+// minimum" with no top ("Plus 100 to whatever it is. It doesn't matter."). Used from Dec 29.
+export const P100_ALT = { legLo: -500, legHi: -225, ticketMin: 1 + 100 / 110, ticketMax: Infinity };
+const p100Leg = (c, alt) => c.hrOdds >= -500 && (!alt || c.hrOdds <= P100_ALT.legHi);
+export function plus100(cands, now, usedGames = new Set(), minLead = 20, { alt = false } = {}) {
   const pool = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId) && !gtdOver(c)
-    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && sweetSpot("plus100", c))
+    && p100Leg(c, alt) && c.n10 === 10 && c.hits10 >= 7 && sweetSpot("plus100", c))
     .sort((a, b) => b.hits10 - a.hits10 || b.hits5 - a.hits5 || (b.ev ?? -1) - (a.ev ?? -1));
   // One line per player: his best one.
   const seen = new Set();
   const uniq = pool.filter((c) => !seen.has(`${c.gameId}|${c.player}`) && seen.add(`${c.gameId}|${c.player}`));
   const oneGame = new Set(cands.map((c) => c.gameId)).size === 1;
-  return build(uniq, [2, 3], 2.0, 2.4, oneGame, (c) => share(c.hits10, c.n10) + 0.5 * share(c.hits5, c.n5) + (c.ev ?? 0));
+  return build(uniq, [2, 3], alt ? P100_ALT.ticketMin : 2.0, alt ? P100_ALT.ticketMax : 2.4, oneGame, (c) => share(c.hits10, c.n10) + 0.5 * share(c.hits5, c.n5) + (c.ev ?? 0));
 }
 
 /**
@@ -163,7 +167,7 @@ export function mainline(cands, now, { usedGames = new Set(), avoid = [], minLea
  * POTD: the best POTD from a game the other legs don't use. +100: the best +100 leg that keeps the ticket +100 to +140
  * with the legs that stay, from a game none of them uses. Null when nothing fits.
  */
-export function replacementLeg(cat, cands, now, kept, pulled) {
+export function replacementLeg(cat, cands, now, kept, pulled, { alt = false } = {}) {
   const usedGames = new Set(kept.map((l) => l.gameId));
   const notPulled = (c) => !(c.gameId === pulled.gameId && c.player === pulled.player);
   if (cat === "potd") return potd(cands.filter(notPulled), now, usedGames, 20);
@@ -172,8 +176,8 @@ export function replacementLeg(cat, cands, now, kept, pulled) {
   if (cat !== "plus100") return null;
   const keptDec = kept.reduce((a, l) => a * dec(l.hrOdds), 1);
   const pool = cands.filter((c) => notPulled(c) && !gtdOver(c) && c.kind === "player" && c.hrSid && leadOk(c, now, 20) && !usedGames.has(c.gameId)
-    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && sweetSpot("plus100", c) && !kept.some((l) => l.player === c.player))
-    .filter((c) => { const d = keptDec * dec(c.hrOdds); return d >= 2.0 && d <= 2.4; })
+    && p100Leg(c, alt) && c.n10 === 10 && c.hits10 >= 7 && sweetSpot("plus100", c) && !kept.some((l) => l.player === c.player))
+    .filter((c) => { const d = keptDec * dec(c.hrOdds); return alt ? d >= P100_ALT.ticketMin : d >= 2.0 && d <= 2.4; })
     .sort((a, b) => (share(b.hits10, b.n10) + 0.5 * share(b.hits5, b.n5) + (b.ev ?? 0)) - (share(a.hits10, a.n10) + 0.5 * share(a.hits5, a.n5) + (a.ev ?? 0)));
   return pool[0] ?? null;
 }
