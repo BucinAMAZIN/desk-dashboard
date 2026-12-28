@@ -294,6 +294,15 @@ function addItem(day, cat, sport, legs, extra = {}, set = "main") {
   return item;
 }
 
+// One player, one play (Jasen, Dec 28: "We cannot play the same player in any of these plays"). A player already in a
+// Play of the Day, +100 or Mainline ticket that day (follow-ups included) is never picked for another one, by a new
+// pick, a follow-up or a forced swap.
+const PLAYS = new Set(["potd", "plus100", "mainline"]);
+function playersInPlays(day, set, skip = null) {
+  return new Set(day.items.filter((i) => PLAYS.has(i.cat) && setOf(i) === set && i !== skip).flatMap((i) => i.legs.map((l) => l.player)).filter(Boolean));
+}
+const freshPlayers = (cands, used) => cands.filter((c) => !c.player || !used.has(c.player));
+
 /** Morning picks, one sport at a time. A sport whose games are ahead but whose props aren't posted yet (Linemate often
  * has no NHL board at 7 AM) is tried again on every run until its lines show up, instead of being marked "no games". */
 async function buildMorning(day) {
@@ -315,7 +324,7 @@ async function buildMorning(day) {
       const st = statusOf(day, set);
       if (PROPS_ON) for (const c of legDay(pool, now)) addItem(day, "legday", sport, [c], { rank: c.rank }, set);
       for (const c of edgePicks(pool, now)) addItem(day, "edge", sport, [c], {}, set);
-      const p = potd(pool, now);
+      const p = potd(freshPlayers(pool, playersInPlays(day, set)), now);
       if (p) { addItem(day, "potd", sport, [p], {}, set); st.potd[sport] = "posted"; } else st.potd[sport] = "none_qualified";
     }
   }
@@ -333,7 +342,7 @@ async function buildTickets(day) {
     for (const set of SETS) {
       const pool = cands.filter((c) => inSet(c, set));
       const st = statusOf(day, set);
-      const t = plus100(pool, now);
+      const t = plus100(freshPlayers(pool, playersInPlays(day, set)), now);
       if (t) { addItem(day, "plus100", sport, t.legs, {}, set); st.plus100[sport] = "posted"; } else st.plus100[sport] = "none_qualified";
       if (!PLUS250_ON) continue;
       const { ticket, eligible } = plus250(pool, now);
@@ -356,7 +365,7 @@ async function buildMainline(day) {
     if (!cands.length) continue;
     done[sport] = now.toISOString();
     const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === "main").flatMap((i) => i.legs);
-    const m = mainline(cands.filter((c) => inSet(c, "main")), now, { avoid });
+    const m = mainline(freshPlayers(cands.filter((c) => inSet(c, "main")), playersInPlays(day, "main")), now, { avoid });
     if (m) { addItem(day, "mainline", sport, m.legs, {}, "main"); st.mainline[sport] = "posted"; log(`  mainline ${sport}: ${m.legs.map(pickText).join(" + ")} (${fmtOdds(m.odds)})`); }
     else st.mainline[sport] = "none_qualified";
   }
@@ -374,7 +383,7 @@ async function buildChains(day) {
       const last = mine[mine.length - 1];
       if (!last.result || last.result.res === "V") continue;
       const used = new Set(mine.flatMap((i) => i.legs.map((l) => l.gameId)));
-      const cands = (await candidatesFor(sport)).filter((c) => inSet(c, set));
+      const cands = freshPlayers((await candidatesFor(sport)).filter((c) => inSet(c, set)), playersInPlays(day, set));
       const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === set).flatMap((i) => i.legs);
       const next = cat === "potd" ? potd(cands, now, used, 10) : cat === "mainline" ? mainline(cands, now, { usedGames: used, avoid, minLead: 10 }) : plus100(cands, now, used, 10);
       if (!next) { st[cat][sport] = "chain_done"; continue; }
@@ -423,7 +432,7 @@ async function checkPulled(day) {
       const listed = inGame.has(`${l.gameId}|${l.player}`);
       const it = byLeg.get(l);
       if (!has && !l.pulled) { l.pulled = now.toISOString(); l.pulledHow = listed ? "Hard Rock no longer prices this prop" : "No book lists this player's props any more"; changed = true; log(`  pulled: ${pickText(l)} (${l.pulledHow})`); if (it && TRAILED.has(it.cat)) trailOf(l, it).push({ ev: "pulled", at: now.toISOString(), why: l.pulledHow }); }
-      else if (has && l.pulled) { delete l.pulled; delete l.pulledHow; changed = true; if (it && TRAILED.has(it.cat)) trailOf(l, it).push({ ev: "back", at: now.toISOString() }); }
+      else if (has && l.pulled && !l.dupe) { delete l.pulled; delete l.pulledHow; changed = true; if (it && TRAILED.has(it.cat)) trailOf(l, it).push({ ev: "back", at: now.toISOString() }); }
     }
   }
   return changed;
@@ -480,11 +489,17 @@ const SWAP_PULLED = "on";
 async function swapPulled(day) {
   for (const i of day.items) {
     if (!["potd", "plus100", "mainline"].includes(i.cat) || i.result) continue;
+    // One player, one play (Dec 28): a leg whose player is already in a play posted earlier that day is swapped out
+    // like a pulled leg, before his game starts. The earlier play keeps him.
+    const earlier = new Set(day.items.filter((x) => x !== i && PLAYS.has(x.cat) && setOf(x) === setOf(i) && Date.parse(x.postedAt ?? 0) < Date.parse(i.postedAt ?? 0)).flatMap((x) => x.legs.map((l) => l.player)).filter(Boolean));
+    const dupe = i.legs.find((l) => l.player && earlier.has(l.player) && !l.result && Date.parse(l.start) > now.getTime());
+    if (dupe && !dupe.pulled) { dupe.pulled = now.toISOString(); dupe.pulledHow = "Same player is already in another play today"; dupe.dupe = true; log(`  same player in two plays: ${pickText(dupe)} (${i.cat} ${i.sport} #${i.n})`); }
     const out = i.legs.find((l) => l.pulled && !l.result && Date.parse(l.start) > now.getTime());
     if (!out) { delete i.swapIdea; continue; }
     // A Mainline swap never brings in the day's Play of the Day player (Dec 28).
     const potdLegs = i.cat === "mainline" ? day.items.filter((x) => x.cat === "potd" && x.sport === i.sport && setOf(x) === setOf(i)).flatMap((x) => x.legs) : [];
-    const cands = (await candidatesFor(i.sport)).filter((c) => inSet(c, setOf(i)) && !potdLegs.some((l) => l.player === c.player && l.gameId === c.gameId));
+    const others = playersInPlays(day, setOf(i), i);
+    const cands = (await candidatesFor(i.sport)).filter((c) => inSet(c, setOf(i)) && !potdLegs.some((l) => l.player === c.player && l.gameId === c.gameId) && !(c.player && others.has(c.player)));
     const kept = i.legs.filter((l) => l !== out);
     const c = replacementLeg(i.cat, cands, now, kept, out);
     i.swapIdea = c
@@ -496,7 +511,7 @@ async function swapPulled(day) {
       i.odds = i.legs.length === 1 ? i.legs[0].hrOdds : american(i.legs.reduce((a, l) => a * dec(l.hrOdds), 1));
       const trail = [...trailOf(out, i), { ev: "swapped", at: now.toISOString(), in: pickText(i.legs[at]), inOdds: i.legs[at].hrOdds }];
       const { trail: _t, result: _r, ...outLeg } = out;
-      (i.swaps ??= []).push({ out: pickText(out), why: out.pulledHow ?? "Hard Rock pulled this prop", in: pickText(i.legs[at]), at: now.toISOString(), outLine: out.line, outOdds: out.hrOdds, trail, outLeg });
+      (i.swaps ??= []).push({ out: pickText(out), why: out.pulledHow ?? "Hard Rock pulled this prop", in: pickText(i.legs[at]), at: now.toISOString(), outLine: out.line, outOdds: out.hrOdds, trail, outLeg, ...(out.dupe ? { dupe: true } : {}) });
       delete i.swapIdea;
       log(`  swapped ${i.cid}: ${i.swaps.at(-1).out} -> ${i.swaps.at(-1).in} (ticket ${fmtOdds(i.odds)})`);
       continue;
@@ -520,7 +535,7 @@ async function offerSwapBack(day) {
     // Only the newest swap counts, and only an automatic one (a pulled leg replaced). After a swap back the
     // card offers nothing until Hard Rock pulls a leg again; then the auto swap runs and the offer can return (Jasen, Dec 21).
     const w = i.swaps?.at(-1);
-    if (!["potd", "plus100", "mainline"].includes(i.cat) || i.result || !w || w.manual || /^you swapped back/.test(w.why ?? "")) { delete i.swapBack; continue; }
+    if (!["potd", "plus100", "mainline"].includes(i.cat) || i.result || !w || w.manual || w.dupe || /^you swapped back/.test(w.why ?? "")) { delete i.swapBack; continue; }
     const inLeg = i.legs.find((l) => pickText(l) === w.in && !l.result);
     if (!inLeg) { delete i.swapBack; continue; }
     // Once the ticket's first game (or the original pick's game) starts, the offer closes but is kept, so a
