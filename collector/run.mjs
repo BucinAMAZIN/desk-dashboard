@@ -335,18 +335,30 @@ async function buildTickets(day) {
       const st = statusOf(day, set);
       const t = plus100(pool, now);
       if (t) { addItem(day, "plus100", sport, t.legs, {}, set); st.plus100[sport] = "posted"; } else st.plus100[sport] = "none_qualified";
-      // Mainline Parlay (Dec 28): main lines only, so the main set alone; the day's POTD player stays out.
-      if (set === "main") {
-        const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === set).flatMap((i) => i.legs);
-        const m = mainline(pool, now, { avoid });
-        st.mainline ??= {};
-        if (m) { addItem(day, "mainline", sport, m.legs, {}, set); st.mainline[sport] = "posted"; } else st.mainline[sport] = "none_qualified";
-      }
       if (!PLUS250_ON) continue;
       const { ticket, eligible } = plus250(pool, now);
       if (ticket) { addItem(day, "plus250", sport, ticket.legs, { rule: RULE_IDS.plus250 }, set); st.plus250[sport] = "posted"; }
       else st.plus250[sport] = `No +250 ticket passed every check today (${eligible} leg${eligible === 1 ? "" : "s"} passed on their own).`;
     }
+  }
+}
+
+/** Mainline Parlay (Jasen, Dec 28): built at 10 AM with +100, main lines only, the day's POTD player left out. */
+async function buildMainline(day) {
+  const done = (day.runs.mainlineBy ??= {});
+  const st = statusOf(day, "main");
+  st.mainline ??= {};
+  for (const sport of PICK_SPORTS) {
+    if (done[sport]) continue;
+    const games = await gamesFor(sport, today);
+    if (!games.some((g) => g.state === "pre")) { done[sport] = now.toISOString(); continue; }
+    const cands = await candidatesFor(sport);
+    if (!cands.length) continue;
+    done[sport] = now.toISOString();
+    const avoid = day.items.filter((i) => i.cat === "potd" && i.sport === sport && setOf(i) === "main").flatMap((i) => i.legs);
+    const m = mainline(cands.filter((c) => inSet(c, "main")), now, { avoid });
+    if (m) { addItem(day, "mainline", sport, m.legs, {}, "main"); st.mainline[sport] = "posted"; log(`  mainline ${sport}: ${m.legs.map(pickText).join(" + ")} (${fmtOdds(m.odds)})`); }
+    else st.mainline[sport] = "none_qualified";
   }
 }
 
@@ -1061,6 +1073,7 @@ if (!noPicks) {
   if (day.runs.tickets && !day.runs.ticketsBy) day.runs.ticketsBy = Object.fromEntries(PICK_SPORTS.map((k) => [k, day.runs.tickets]));
   if (hour >= 7 && PICK_SPORTS.some((k) => !day.runs.morningBy?.[k])) { await buildMorning(day); day.runs.morning ??= now.toISOString(); }
   if (hour >= 10 && PICK_SPORTS.some((k) => !day.runs.ticketsBy?.[k])) { await buildTickets(day); day.runs.tickets ??= now.toISOString(); }
+  if (hour >= 10 && PICK_SPORTS.some((k) => !day.runs.mainlineBy?.[k])) await buildMainline(day);
 }
 
 // 4. Closing prices and grades, for yesterday's late games too.
