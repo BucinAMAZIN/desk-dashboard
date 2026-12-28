@@ -12,7 +12,23 @@ const share = (h, n) => (n ? h / n : 0);
 const GTD = new Set(["Questionable", "GTD", "DTD"]);
 export const gtdOver = (c) => c.side === "over" && GTD.has(c.injury?.status);
 
-export const RULE_IDS = { legday: "collector-legday-v1", edge: "collector-edge-v1", potd: "collector-potd-v1", plus100: "collector-plus100-v1", mainline: "collector-mainline-v1", plus250: "collector-plus250-v1" };
+// Sweet spot (Jasen, Dec 28: "All four"). Picked on Dec 15-22 and checked on Dec 23-27 before going live:
+//  - NBA Play of the Day: unders only, 8+ of 10, on points, rebounds, points + rebounds + assists or threes;
+//  - NFL Play of the Day: unders only, against one of the 10 best matchups for that bet (7+ of 10);
+//  - NFL +100: only legs that pass the NFL rule;
+//  - Mainline: NBA legs unders only at 9+ of 10, NFL legs follow the NFL rule.
+// Follow-ups and forced swaps use the same rules. NHL and NBA +100 are unchanged.
+const NBA_POTD_MARKETS = new Set(["POINTS", "REBOUNDS", "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS", "THREE_POINTS_MADE"]);
+const nflSweet = (c) => c.side === "under" && c.oppRank?.rank != null && c.oppRank.rank <= 10;
+export function sweetSpot(cat, c) {
+  if (c.sport === "nba" && cat === "potd") return c.side === "under" && c.hits10 >= 8 && NBA_POTD_MARKETS.has(c.market);
+  if (c.sport === "nba" && cat === "mainline") return c.side === "under" && c.hits10 >= 9;
+  if (c.sport === "nfl" && (cat === "potd" || cat === "plus100" || cat === "mainline")) return nflSweet(c);
+  return true;
+}
+const potdFloor = (c) => (c.sport === "nfl" ? 7 : POTD_MIN_HITS10);
+
+export const RULE_IDS = { legday: "collector-legday-v1", edge: "collector-edge-v1", potd: "collector-potd-v2", plus100: "collector-plus100-v1", mainline: "collector-mainline-v2", plus250: "collector-plus250-v1" };
 
 /** LEG DAY: up to 10 props a sport, Hard Rock -105 to -135, 4%+ edge, scored Edge 45 / hit rate 25 / matchup 15 / role 10 / news 5. */
 export function legDay(cands, now) {
@@ -74,8 +90,8 @@ export const POTD_MIN_HITS10 = 8;
 
 export function potd(cands, now, usedGames = new Set(), minLead = 20) {
   const ok = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId) && !gtdOver(c)
-    && c.hrOdds <= -105 && c.hrOdds >= -135 && c.n10 === 10 && c.hits10 >= POTD_MIN_HITS10
-    && !(fam(c.sport) === "basketball" && STAT_BAN_BASKETBALL.has(c.market)));
+    && c.hrOdds <= -105 && c.hrOdds >= -135 && c.n10 === 10 && c.hits10 >= potdFloor(c)
+    && !(fam(c.sport) === "basketball" && STAT_BAN_BASKETBALL.has(c.market)) && sweetSpot("potd", c));
   ok.sort((a, b) => b.hits10 - a.hits10 || (b.oppRank?.rank <= 20) - (a.oppRank?.rank <= 20) || (b.hits5 ?? 0) - (a.hits5 ?? 0) || (b.ev ?? -1) - (a.ev ?? -1));
   return ok[0] ?? null;
 }
@@ -108,7 +124,7 @@ function build(pool, sizes, lo, hi, oneGame, score) {
 /** +100: 2-3 legs, any real Hard Rock line down to -500, 7+ of the last 10 at the exact line, combined +100 to +140. */
 export function plus100(cands, now, usedGames = new Set(), minLead = 20) {
   const pool = cands.filter((c) => c.kind === "player" && c.hrSid && leadOk(c, now, minLead) && !usedGames.has(c.gameId) && !gtdOver(c)
-    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7)
+    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && sweetSpot("plus100", c))
     .sort((a, b) => b.hits10 - a.hits10 || b.hits5 - a.hits5 || (b.ev ?? -1) - (a.ev ?? -1));
   // One line per player: his best one.
   const seen = new Set();
@@ -129,7 +145,7 @@ export const MAINLINE_LO = -225, MAINLINE_HI = -115, MAINLINE_MIN_HITS10 = 7;
 const mlRank = (a, b) => b.hits10 - a.hits10 || (b.oppRank?.rank <= 20) - (a.oppRank?.rank <= 20) || (b.hits5 ?? 0) - (a.hits5 ?? 0) || (b.ev ?? -1) - (a.ev ?? -1);
 export function mainlineOk(c, now, minLead = 20) {
   return c.kind === "player" && c.hrSid && c.alt !== true && leadOk(c, now, minLead) && !gtdOver(c)
-    && c.hrOdds <= MAINLINE_HI && c.hrOdds >= MAINLINE_LO && c.n10 === 10 && c.hits10 >= MAINLINE_MIN_HITS10;
+    && c.hrOdds <= MAINLINE_HI && c.hrOdds >= MAINLINE_LO && c.n10 === 10 && c.hits10 >= MAINLINE_MIN_HITS10 && sweetSpot("mainline", c);
 }
 export function mainline(cands, now, { usedGames = new Set(), avoid = [], minLead = 20 } = {}) {
   const skip = (c) => avoid.some((l) => l.player === c.player && l.gameId === c.gameId);
@@ -156,7 +172,7 @@ export function replacementLeg(cat, cands, now, kept, pulled) {
   if (cat !== "plus100") return null;
   const keptDec = kept.reduce((a, l) => a * dec(l.hrOdds), 1);
   const pool = cands.filter((c) => notPulled(c) && !gtdOver(c) && c.kind === "player" && c.hrSid && leadOk(c, now, 20) && !usedGames.has(c.gameId)
-    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && !kept.some((l) => l.player === c.player))
+    && c.hrOdds >= -500 && c.n10 === 10 && c.hits10 >= 7 && sweetSpot("plus100", c) && !kept.some((l) => l.player === c.player))
     .filter((c) => { const d = keptDec * dec(c.hrOdds); return d >= 2.0 && d <= 2.4; })
     .sort((a, b) => (share(b.hits10, b.n10) + 0.5 * share(b.hits5, b.n5) + (b.ev ?? 0)) - (share(a.hits10, a.n10) + 0.5 * share(a.hits5, a.n5) + (a.ev ?? 0)));
   return pool[0] ?? null;
