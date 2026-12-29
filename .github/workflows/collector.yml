@@ -45,19 +45,12 @@ jobs:
             case "$LEDGER_DATE_IN" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) export COLLECTOR_LEDGER_DATE="$LEDGER_DATE_IN";; *) echo "ledger_date must be YYYY-MM-DD"; exit 1;; esac
           fi
           node collector/run.mjs
+      # A failed upload never stops the site from publishing: the step warns and the run goes on.
       - name: Save Linemate snapshots to this month's release
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ -d archive-out ] && [ -n "$(find archive-out -type f -name '*.json.gz' | head -1)" ]; then
-            tag="linemate-$(TZ=America/New_York date +%Y-%m)"
-            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Linemate snapshots $(TZ=America/New_York date +%Y-%m)" --notes "Linemate's whole board, saved three times a day by the ParlayBOT collector. File name: date_time-sport.json.gz (Eastern time)."
-            for f in $(find archive-out -type f -name '*.json.gz'); do
-              d=$(basename "$(dirname "$f")")
-              cp "$f" "archive-out/${d}_$(basename "$f")"
-              gh release upload "$tag" "archive-out/${d}_$(basename "$f")" --clobber
-            done
-          fi
+        run: collector/upload-archive.sh archive-out
       # This season and last season only: saved snapshots and graded files from older seasons are deleted.
       - name: Delete saved files from old seasons
         env:

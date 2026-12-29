@@ -1,5 +1,5 @@
 // Deletes saved Linemate snapshots and graded files from seasons no longer kept (Jasen's call, Dec 15, 2026:
-// this season and last season only, older ones deleted completely). Only monthly releases named linemate-YYYY-MM are touched.
+// this season and last season only, older ones deleted completely). Only monthly releases named linemate-YYYY-MM (and their overflow linemate-YYYY-MM-2, -3 ...) are touched.
 // Each file goes by its own date and sport; a release left empty is deleted with its tag.
 import { keepFrom, keeps, keepFromAll, SEASON_SPORTS } from "./lib/season.mjs";
 
@@ -7,7 +7,7 @@ const REPO = process.env.GITHUB_REPOSITORY ?? "BucinAMAZIN/desk-dashboard";
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
 const dry = process.argv.includes("--dry");
 const today = (process.env.COLLECTOR_NOW ? new Date(process.env.COLLECTOR_NOW) : new Date()).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const TAG = /^linemate-(\d{4})-(\d{2})$/;
+const TAG = /^linemate-(\d{4})-(\d{2})(?:-\d+)?$/; // a full month continues in linemate-YYYY-MM-2, -3 ...
 const ASSET = /^(\d{4}-\d{2}-\d{2})_.*-([a-z]+)\.json\.gz$/;
 
 async function gh(path, method = "GET") {

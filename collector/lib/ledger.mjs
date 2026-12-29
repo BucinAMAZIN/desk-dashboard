@@ -39,11 +39,27 @@ function unpackRows(entry) {
   };
 }
 
-async function listAssets(tag, token) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${tag}`, { headers: { accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) } });
-  if (r.status === 404) return [];
-  if (!r.ok) throw new Error(`release ${tag}: HTTP ${r.status}`);
-  return (await r.json()).assets ?? [];
+// A month's files live on linemate-YYYY-MM, and once that release holds 1000 files, on linemate-YYYY-MM-2, -3 and so on.
+async function listAssets(month, token) {
+  const headers = { accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) };
+  const get = async (path) => {
+    const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { headers });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+    return r.json();
+  };
+  const out = [];
+  for (let n = 1; n <= 9; n++) {
+    const tag = n === 1 ? `linemate-${month}` : `linemate-${month}-${n}`;
+    const rel = await get(`/releases/tags/${tag}`);
+    if (!rel) break;
+    for (let p = 1; ; p++) {
+      const page = (await get(`/releases/${rel.id}/assets?per_page=100&page=${p}`)) ?? [];
+      for (const a of page) out.push({ tag, name: a.name });
+      if (page.length < 100) break;
+    }
+  }
+  return out;
 }
 
 async function download(tag, name) {
@@ -63,9 +79,10 @@ const bucket = (odds) => {
  */
 export async function gradeDay({ date, stateDir, archiveDir, feeds, matchGame, unitOf, now, final = false, log = () => {} }) {
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? null;
-  const tags = [...new Set([`linemate-${date.slice(0, 7)}`, `linemate-${now.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).slice(0, 7)}`])];
-  const assets = [];
-  for (const tag of tags) for (const a of await listAssets(tag, token)) assets.push({ tag, name: a.name });
+  const months = [...new Set([date.slice(0, 7), now.toLocaleDateString("en-CA", { timeZone: "America/New_York" }).slice(0, 7)])];
+  const byName = new Map(); // one copy of each file, wherever it was saved
+  for (const month of months) for (const a of await listAssets(month, token)) if (!byName.has(a.name)) byName.set(a.name, a);
+  const assets = [...byName.values()];
   const counts = {};
   let pendingAll = 0;
   for (const sport of LEDGER_SPORTS) {
