@@ -135,12 +135,20 @@ function writeIndex(dir, sport, season, now) {
   for (const n of readdirSync(dir)) {
     if (!n.endsWith(".json") || n === "index.json") continue;
     const p = readJson(`${dir}/${n}`, null);
-    if (!p?.days?.length) continue;
+    if (!p) continue;
+    // A card filled only from the game log (no Hard Rock line graded yet) is listed with no record, so search finds it.
+    if (!p.days?.length) { if (p.name && p.hist?.d?.length) players.push([p.name, p.team ?? "", 0, 0, 0, 0, 0, 0, n.slice(0, -5), 0, p.hist.d[0]]); continue; }
     const [W, L, P, V, units, need] = totalsOf(p.days);
     players.push([p.name, p.team ?? "", W, L, P, V, units, need, n.slice(0, -5), p.days.length, p.days.at(-1).date]);
   }
   players.sort((a, b) => a[0].localeCompare(b[0]));
   writeFileSync(`${dir}/index.json`, JSON.stringify({ v: 1, sport, season, updated: now.toISOString(), cols: ["name", "team", "W", "L", "P", "V", "units", "needSum", "file", "days", "last"], players }));
+}
+
+/** Rebuild one season's index after player files changed outside grading. */
+export function rebuildIndex(parlayDir, sport, season, now) {
+  const dir = seasonDir(parlayDir, sport, season);
+  if (existsSync(dir)) writeIndex(dir, sport, season, now);
 }
 
 /**

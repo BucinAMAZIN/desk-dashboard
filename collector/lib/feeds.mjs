@@ -360,6 +360,10 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     return null;
   }
 
+  // Every game log read for today's candidates this run, so player cards can show what the picks saw (Dec 31).
+  const seenLogs = new Map();
+  const candidateLogs = () => [...seenLogs].map(([k, v]) => { const [sport, team, ...rest] = k.split("|"); return { sport, team, player: rest.join("|"), id: v.id ?? null, head: v.head ?? null, rows: v.rows }; });
+
   /** Each candidate tied to its game, with history against its exact line. */
   async function enrichAll(cands, gameList, matchGame) {
     const out = [];
@@ -384,6 +388,7 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
       if (hist.has(k)) continue;
       try { hist.set(k, await history(c)); } catch (e) { hist.set(k, null); if (fails++ < 5) log(`  history ${c.player}: ${e.message}`); }
     }
+    for (const [k, v] of hist) if (v?.rows?.length) seenLogs.set(k, v);
     for (const c of out) {
       if (c.kind !== "player") continue;
       const got = hist.get(`${c.sport}|${c.team}|${c.player}`);
@@ -793,5 +798,5 @@ export function makeFeeds({ stateDir, now, log = () => {}, rowsFor }) {
     for (const g of await nhlGames(date, now)) if (g.state === "post") { const b = await nhlBox(g.id); if (b?.final) out.push(b); }
     return out;
   }
-  return { games, enrichAll, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore, gameWeather, gamePace, teamRecords, nbaRecent, nhlFinals };
+  return { games, enrichAll, candidateLogs, gradeLeg, updateAllowed, nbaAllowed, playerDay, finalScore, gameWeather, gamePace, teamRecords, nbaRecent, nhlFinals };
 }

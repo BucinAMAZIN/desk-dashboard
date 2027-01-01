@@ -19,6 +19,7 @@ import { seasonBackfill, thinForPages } from "./lib/seasonfiles.mjs";
 import { dropOldCappers } from "./lib/drop-cappers.mjs";
 import { dropNcaa } from "./lib/drop-ncaa.mjs";
 import { fillRecentGames } from "./lib/histfill.mjs";
+import { fillCardsFromLogs } from "./lib/cardfill.mjs";
 import { fillSwapTrails } from "./lib/swaptrail.mjs";
 import { streakFlags } from "./lib/streakflag.mjs";
 
@@ -1127,6 +1128,8 @@ if (!noPicks && day.runs.morning) await buildChains(day);
 // 4b2. Player cards: every finished NBA and NHL game of the last three weeks, from ESPN box scores (Dec 26).
 if (process.env.COLLECTOR_NO_LEDGER !== "1" && !dry) {
   try { await fillRecentGames({ feeds, parlayDir: "parlay", stateDir: STATE, today, log }); } catch (e) { log(`  recent games: ${e.message}`); }
+  // Every game log the picks read this run goes on that player's card, so each card shows what the bot saw (Dec 31).
+  try { fillCardsFromLogs({ parlayDir: "parlay", logs: feeds.candidateLogs(), today, now, log }); } catch (e) { log(`  cards from game logs: ${e.message}`); }
 }
 
 // 4c. The Teams tab's file: tonight's team lines and what each side walks in with. Rebuilt with each full snapshot,
