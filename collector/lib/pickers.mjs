@@ -17,10 +17,15 @@ export const gtdOver = (c) => c.side === "over" && GTD.has(c.injury?.status);
 //  - NFL Play of the Day: unders only, against one of the 10 best matchups for that bet (7+ of 10);
 //  - NFL +100: only legs that pass the NFL rule;
 //  - Mainline: NBA legs unders only at 9+ of 10, NFL legs follow the NFL rule.
-// Follow-ups and forced swaps use the same rules. NHL and NBA +100 are unchanged.
+// Follow-ups and forced swaps use the same rules. NHL and NBA +100 are unchanged (apart from the NBA under 0.5 rule below).
 const NBA_POTD_MARKETS = new Set(["POINTS", "REBOUNDS", "POINTS_PLUS_ASSISTS_PLUS_REBOUNDS", "THREE_POINTS_MADE"]);
 const nflSweet = (c) => c.side === "under" && c.oppRank?.rank != null && c.oppRank.rank <= 10;
+// No NBA under 0.5 (Jasen, Dec 31: "Get him out of here", after Cody Williams U0.5 threes lost a Mainline swap):
+// one make loses the leg, and NBA main-line unders at 0.5 with 8+ of 10 went 9-17, -11.03u, Dec 15-30.
+// Applies to POTD, +100, Mainline, follow-ups and forced swaps. NHL under 0.5 legs are unchanged.
+export const nbaUnderHalf = (c) => c.sport === "nba" && c.side === "under" && Number(c.line) === 0.5;
 export function sweetSpot(cat, c) {
+  if (nbaUnderHalf(c)) return false;
   if (c.sport === "nba" && cat === "potd") return c.side === "under" && c.hits10 >= 8 && NBA_POTD_MARKETS.has(c.market);
   if (c.sport === "nba" && cat === "mainline") return c.side === "under" && c.hits10 >= 9;
   if (c.sport === "nfl" && (cat === "potd" || cat === "plus100" || cat === "mainline")) return nflSweet(c);
